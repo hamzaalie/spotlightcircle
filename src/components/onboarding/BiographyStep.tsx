@@ -127,6 +127,13 @@ export function BiographyStep({ data, onUpdate, onSubmit, onBack, loading }: Bio
             {generating ? "Generating..." : "✨ Generate with AI"}
           </Button>
         </div>
+        {generating && (
+          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-2">
+            <p className="text-sm text-yellow-700 font-medium">
+              ⏳ AI may take a minute to create your biography. Please wait...
+            </p>
+          </div>
+        )}
         <div className="bg-brand-teal-50 border border-brand-teal-200 rounded-lg p-3 mb-2">
           <p className="text-xs text-brand-teal-700">
             💡 <strong>Tip:</strong> Use AI to create a professional biography, then feel free to modify it to match your personal style and voice.

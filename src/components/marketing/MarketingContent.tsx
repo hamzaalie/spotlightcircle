@@ -212,58 +212,20 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
             </div>
 
             <div className="relative flex items-center justify-center">
-              {/* Decorative plant image background */}
+              {/* Decorative background */}
               <div className="absolute inset-0 opacity-20">
                 <div className="absolute bottom-0 right-0 w-48 h-48 bg-gradient-to-tl from-green-100 to-transparent rounded-full blur-3xl"></div>
               </div>
               
-              {/* Poster mockup on wooden stand */}
-              <div className="relative w-full max-w-xl">
-                <div className="bg-white rounded-lg shadow-2xl border-4 border-gray-200 p-6 w-full">
-                  <h3 className="text-center font-bold text-2xl text-gray-900 mb-4 leading-tight">
-                    Looking for<br />Trusted Professionals?
-                  </h3>
-                  
-                  {/* Professional profiles grid */}
-                  <div className="grid grid-cols-2 gap-3 mb-4">
-                    {[
-                      { name: 'Jason Smint', role: 'Nototor', emoji: '😊', color: 'bg-blue-400' },
-                      { name: 'Poor Jonnen', role: 'Attorney', emoji: '😊', color: 'bg-purple-400' },
-                      { name: 'Marty Clack', role: 'Pinurttyl annus', emoji: '😊', color: 'bg-pink-400' },
-                      { name: 'Marily Clack', role: 'Home Inspector', emoji: '😊', color: 'bg-amber-400' }
-                    ].map((prof, idx) => (
-                      <div key={idx} className="bg-gray-100 rounded-lg p-3 text-center border-2 border-gray-200">
-                        <div className={`w-16 h-16 ${prof.color} rounded-full mx-auto mb-2 flex items-center justify-center text-4xl`}>
-                          {prof.emoji}
-                        </div>
-                        <p className="text-xs font-bold text-gray-900 leading-tight">{prof.name}</p>
-                        <p className="text-[10px] text-gray-600 mt-0.5">{prof.role}</p>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* QR Code section */}
-                  <div className="text-center border-t-2 border-gray-200 pt-3">
-                    <p className="text-xs text-gray-700 mb-2 font-semibold">Scan for more trusted partners</p>
-                    <div className="w-28 h-28 bg-white border-4 border-brand-teal-600 mx-auto mb-2 flex items-center justify-center">
-                      {profile.qrCodeUrl ? (
-                        <img src={profile.qrCodeUrl} alt="QR Code" className="w-24 h-24" />
-                      ) : (
-                        <QrCode className="h-20 w-20 text-gray-400" />
-                      )}
-                    </div>
-                    <div className="flex items-center justify-center gap-2 text-brand-teal-600">
-                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M10 2a8 8 0 100 16 8 8 0 000-16zM8 10a2 2 0 114 0 2 2 0 01-4 0z"/>
-                      </svg>
-                      <p className="text-sm font-bold">Your Business</p>
-                    </div>
-                    <p className="text-xs text-gray-500 mt-0.5">& Your Logo</p>
-                  </div>
+              {/* Poster mockup image */}
+              <div className="relative w-full max-w-md">
+                <div className="bg-white rounded-xl shadow-2xl border-4 border-gray-100 overflow-hidden">
+                  <img 
+                    src="/images/ChatGPT Image Jan 19, 2026, 10_42_45 PM.png" 
+                    alt="Trusted Professionals Poster Example"
+                    className="w-full h-auto"
+                  />
                 </div>
-                
-                {/* Wooden stand effect */}
-                <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-full h-4 bg-gradient-to-b from-amber-600 to-amber-700 rounded-b-lg"></div>
               </div>
             </div>
           </div>

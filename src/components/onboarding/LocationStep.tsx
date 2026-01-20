@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label"
 
 interface LocationStepProps {
   data: {
+    address: string
     city: string
     state: string
     zipCode: string
@@ -24,30 +25,30 @@ export function LocationStep({ data, onUpdate, onNext, onBack }: LocationStepPro
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
-    if (!data.city || !data.zipCode) {
-      alert("Please fill in all required fields")
-      return
-    }
+    // No required fields - all are optional
 
-    // Geocode the location
-    setLoading(true)
-    try {
-      const response = await fetch(
-        `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
-          `${data.city}, ${data.state} ${data.zipCode}`
-        )}.json?access_token=${process.env.NEXT_PUBLIC_MAPBOX_TOKEN || ""}`
-      )
+    // Geocode the location if we have enough info
+    if (data.city || data.zipCode) {
+      setLoading(true)
+      try {
+        const addressParts = [data.address, data.city, data.state, data.zipCode].filter(Boolean)
+        const response = await fetch(
+          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
+            addressParts.join(", ")
+          )}.json?access_token=${process.env.NEXT_PUBLIC_MAPBOX_TOKEN || ""}`
+        )
       
-      const geocodeData = await response.json()
+        const geocodeData = await response.json()
       
-      if (geocodeData.features && geocodeData.features[0]) {
-        const [longitude, latitude] = geocodeData.features[0].center
-        onUpdate({ latitude, longitude })
+        if (geocodeData.features && geocodeData.features[0]) {
+          const [longitude, latitude] = geocodeData.features[0].center
+          onUpdate({ latitude, longitude })
+        }
+      } catch (error) {
+        console.error("Geocoding failed:", error)
+      } finally {
+        setLoading(false)
       }
-    } catch (error) {
-      console.error("Geocoding failed:", error)
-    } finally {
-      setLoading(false)
     }
 
     onNext()
@@ -56,13 +57,22 @@ export function LocationStep({ data, onUpdate, onNext, onBack }: LocationStepPro
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-2">
-        <Label htmlFor="city">City *</Label>
+        <Label htmlFor="address">Address</Label>
+        <Input
+          id="address"
+          value={data.address || ""}
+          onChange={(e) => onUpdate({ address: e.target.value })}
+          placeholder="123 Main Street"
+        />
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="city">City</Label>
         <Input
           id="city"
           value={data.city}
           onChange={(e) => onUpdate({ city: e.target.value })}
           placeholder="Los Angeles"
-          required
         />
       </div>
 
@@ -78,14 +88,13 @@ export function LocationStep({ data, onUpdate, onNext, onBack }: LocationStepPro
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="zipCode">ZIP Code *</Label>
+        <Label htmlFor="zipCode">ZIP Code</Label>
         <Input
           id="zipCode"
           value={data.zipCode}
           onChange={(e) => onUpdate({ zipCode: e.target.value })}
           placeholder="90001"
           pattern="^\d{5}(-\d{4})?$"
-          required
         />
         <p className="text-xs text-gray-500">
           This helps us show you on the map and connect you with nearby partners

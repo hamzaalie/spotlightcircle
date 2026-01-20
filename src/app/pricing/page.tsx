@@ -75,6 +75,9 @@ export default function PricingPage() {
                 <span className="text-5xl font-bold text-gray-900">$9.95</span>
                 <span className="text-gray-600 ml-2">/month</span>
               </div>
+              <div className="mt-3 text-lg font-bold text-purple-700 bg-purple-50 px-4 py-2 rounded-lg border border-purple-200">
+                + $19.95 one-time setup fee
+              </div>
             </CardHeader>
             <CardContent className="space-y-6">
               <ul className="space-y-4">
@@ -123,6 +126,9 @@ export default function PricingPage() {
               <p className="text-sm text-gray-600 mt-2">
                 Just $8.33/month - Save $19.45 annually
               </p>
+              <div className="mt-3 text-lg font-bold text-purple-700 bg-purple-50 px-4 py-2 rounded-lg border border-purple-200">
+                + $19.95 one-time setup fee
+              </div>
             </CardHeader>
             <CardContent className="space-y-6">
               <ul className="space-y-4">

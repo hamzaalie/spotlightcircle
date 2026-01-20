@@ -194,33 +194,9 @@ export default async function DashboardPage() {
         </div>
       </div>
 
-      {/* Two Column Layout: Invite Professionals (left) + Active Partners (right) (swapped) */}
+      {/* Two Column Layout: Active Partners (left) + Invite Professionals (right) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Invite Other Local Professionals (now left) */}
-        <Card>
-          <CardHeader className="bg-gray-50 border-b">
-            <CardTitle>Invite Other Local Professionals</CardTitle>
-            <p className="text-sm text-gray-600 mt-1">
-              Expand your Circle by inviting other, local, professionals. Choose from one below or go to the Directory.
-            </p>
-          </CardHeader>
-          <CardContent className="p-4">
-            {professionalsWithStatus.length === 0 ? (
-              <p className="text-gray-500 text-center py-8 text-sm">
-                No suggested professionals at the moment. Check back later!
-              </p>
-            ) : (
-              <InviteProfessionalsList professionals={professionalsWithStatus} />
-            )}
-            <div className="mt-4 pt-4 border-t">
-              <Button className="w-full bg-brand-teal-600 hover:bg-brand-teal-700" asChild>
-                <a href="/directory">Go to Directory</a>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Your Partner Referrals (now right) */}
+        {/* Your Active Partners (left) */}
         <Card>
           <CardHeader className="bg-gray-50 border-b">
             <CardTitle>Your Active Partners</CardTitle>
@@ -268,6 +244,30 @@ export default async function DashboardPage() {
                 })}
               </div>
             )}
+          </CardContent>
+        </Card>
+
+        {/* Invite Other Local Professionals (right) */}
+        <Card>
+          <CardHeader className="bg-gray-50 border-b">
+            <CardTitle>Invite Other Local Professionals</CardTitle>
+            <p className="text-sm text-gray-600 mt-1">
+              Expand your Circle by inviting other, local, professionals. Choose from one below or go to the Directory.
+            </p>
+          </CardHeader>
+          <CardContent className="p-4">
+            {professionalsWithStatus.length === 0 ? (
+              <p className="text-gray-500 text-center py-8 text-sm">
+                No suggested professionals at the moment. Check back later!
+              </p>
+            ) : (
+              <InviteProfessionalsList professionals={professionalsWithStatus} />
+            )}
+            <div className="mt-4 pt-4 border-t">
+              <Button className="w-full bg-brand-teal-600 hover:bg-brand-teal-700" asChild>
+                <a href="/directory">Go to Directory</a>
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>

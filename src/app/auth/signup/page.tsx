@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 
 import { useState, useEffect, Suspense } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
+import { signIn } from "next-auth/react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -42,6 +43,7 @@ function SignUpPageContent({ router }: { router: ReturnType<typeof useRouter> })
     }
 
     try {
+      // Step 1: Create the account
       const res = await fetch("/api/auth/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -54,12 +56,30 @@ function SignUpPageContent({ router }: { router: ReturnType<typeof useRouter> })
         throw new Error(data.error || "Something went wrong")
       }
 
-      // If there's an invite, redirect to the invite page after signin
-      if (inviteId) {
-        router.push(`/auth/signin?registered=true&invite=${inviteId}`)
-      } else {
-        router.push("/auth/signin?registered=true")
+      // Step 2: Automatically sign in the user
+      const signInResult = await signIn("credentials", {
+        email,
+        password,
+        redirect: false,
+      })
+
+      if (signInResult?.error) {
+        // If auto-signin fails, redirect to signin page
+        if (inviteId) {
+          router.push(`/auth/signin?registered=true&invite=${inviteId}`)
+        } else {
+          router.push("/auth/signin?registered=true")
+        }
+        return
       }
+
+      // Step 3: Redirect to onboarding (or invite page)
+      if (inviteId) {
+        router.push(`/onboarding?invite=${inviteId}`)
+      } else {
+        router.push("/onboarding")
+      }
+      router.refresh()
     } catch (err: any) {
       setError(err.message)
     } finally {

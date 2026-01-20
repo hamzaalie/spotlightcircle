@@ -98,6 +98,7 @@ export function getPartnerInvitationEmail(
               <li>Track referral outcomes and analytics</li>
               <li>Build your own circle of partners</li>
             </ul>
+            <p><strong>To accept, please click the button below:</strong></p>
             <center>
               <a href="${inviteLink}" class="button">Accept Invitation</a>
             </center>

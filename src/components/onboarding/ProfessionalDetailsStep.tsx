@@ -116,7 +116,7 @@ export function ProfessionalDetailsStep({ data, onUpdate, onNext, onBack }: Prof
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="profession">Profession Category *</Label>
+        <Label htmlFor="profession">Professional Category</Label>
         <Select
           value={data.categoryId || ""}
           onValueChange={(value) => {
@@ -142,10 +142,15 @@ export function ProfessionalDetailsStep({ data, onUpdate, onNext, onBack }: Prof
         <p className="text-xs text-gray-500">
           Choose the category that best describes your profession
         </p>
+        <div className="mt-2 p-3 bg-brand-teal-50 border border-brand-teal-200 rounded-lg">
+          <p className="text-sm text-brand-teal-700">
+            If your Profession is not listed, please enter it in the "Sub-Category or Specialty" field below.
+          </p>
+        </div>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="professionTitle">Your Professional Title (Optional)</Label>
+        <Label htmlFor="professionTitle">Sub-Category or Specialty (Optional)</Label>
         <Input
           id="professionTitle"
           value={data.profession}
@@ -153,7 +158,7 @@ export function ProfessionalDetailsStep({ data, onUpdate, onNext, onBack }: Prof
           placeholder="e.g., Senior Real Estate Agent, Certified Financial Planner"
         />
         <p className="text-xs text-gray-500">
-          Add a specific title if you want to customize beyond the category
+          Add a specific sub-category or specialty to customize beyond the main category
         </p>
       </div>
 
@@ -227,7 +232,7 @@ export function ProfessionalDetailsStep({ data, onUpdate, onNext, onBack }: Prof
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="clientBaseSize">Estimated Client Base Size</Label>
+        <Label htmlFor="clientBaseSize">Estimated Number of Clients</Label>
         <Input
           id="clientBaseSize"
           type="number"

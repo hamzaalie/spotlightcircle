@@ -101,6 +101,7 @@ function SignInPageContent({ router }: { router: ReturnType<typeof useRouter> })
                 type="email"
                 placeholder="you@example.com"
                 required
+                autoComplete="email"
               />
             </div>
             <div className="space-y-2">
@@ -111,6 +112,7 @@ function SignInPageContent({ router }: { router: ReturnType<typeof useRouter> })
                 type="password"
                 placeholder="••••••••"
                 required
+                autoComplete="current-password"
               />
             </div>
           </CardContent>

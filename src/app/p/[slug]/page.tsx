@@ -197,34 +197,25 @@ export default async function PublicProfilePage({ params }: PublicProfilePagePro
                   </div>
                   
                   <div className="flex-1 pt-4">
+                    {/* Company Name first */}
                     {profile.companyName && (
                       <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
                         {profile.companyName}
                       </h1>
                     )}
-                    <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-1">
-                      {profile.firstName} {profile.lastName}
-                    </h2>
+                    {/* Profession second */}
                     {profile.profession && (
-                      <p className="text-lg text-gray-600 font-medium mb-3">{profile.profession}</p>
+                      <p className="text-xl text-brand-teal-600 font-semibold mb-2">{profile.profession}</p>
+                    )}
+                    {/* Name third (if provided) */}
+                    {(profile.firstName || profile.lastName) && (
+                      <h2 className="text-lg text-gray-700 mb-3">
+                        {profile.firstName} {profile.lastName}
+                      </h2>
                     )}
                     
-                    {/* Badges */}
+                    {/* Badges - Only profession and partner connection badges */}
                     <div className="flex flex-wrap gap-2 mb-4">
-                      {profile.profession && (
-                        <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100 border border-blue-300">
-                          <Briefcase className="h-3 w-3 mr-1" />
-                          {profile.profession}
-                        </Badge>
-                      )}
-                      <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100 border border-blue-300">
-                        <CheckCircle2 className="h-3 w-3 mr-1" />
-                        Trusted
-                      </Badge>
-                      <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100 border border-blue-300">
-                        <ShieldCheck className="h-3 w-3 mr-1" />
-                        Verified
-                      </Badge>
                       {!isOwnProfile && isPartner && (
                         <Badge className="bg-green-100 text-green-700 hover:bg-green-100 border border-green-300">
                           <CheckCircle2 className="h-3 w-3 mr-1" />
@@ -255,15 +246,10 @@ export default async function PublicProfilePage({ params }: PublicProfilePagePro
                             <span>{location}</span>
                           </div>
                         )}
-                        {profile.website && (
-                          <a href={profile.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-brand-teal-600 hover:text-brand-teal-700 font-medium">
-                            <Globe className="h-4 w-4" /><span>Visit Website</span>
-                          </a>
-                        )}
                       </div>
                     )}
                     
-                    {/* Location visible to all */}
+                    {/* Location visible to all (but not website) */}
                     {!isOwnProfile && !isPartner && (
                       <div className="space-y-2">
                         {location && (
@@ -271,11 +257,6 @@ export default async function PublicProfilePage({ params }: PublicProfilePagePro
                             <MapPin className="h-4 w-4 text-brand-teal-600" />
                             <span>{location}</span>
                           </div>
-                        )}
-                        {profile.website && (
-                          <a href={profile.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-brand-teal-600 hover:text-brand-teal-700 font-medium">
-                            <Globe className="h-4 w-4" /><span>Visit Website</span>
-                          </a>
                         )}
                       </div>
                     )}
@@ -299,24 +280,6 @@ export default async function PublicProfilePage({ params }: PublicProfilePagePro
                       </div>
                     )}
                     
-                    {/* Login prompt for non-authenticated users */}
-                    {!isOwnProfile && !session?.user?.id && (
-                      <div className="mt-6 pt-4 border-t border-gray-200">
-                        <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-                          <h3 className="font-semibold text-gray-900 mb-2">
-                            Want to connect with this professional?
-                          </h3>
-                          <p className="text-sm text-gray-600 mb-3">
-                            Sign in to send partnership requests and access referrals.
-                          </p>
-                          <Link href="/auth/signin">
-                            <Button className="w-full bg-brand-teal-500 hover:bg-brand-teal-600 text-white">
-                              Sign In to Connect
-                            </Button>
-                          </Link>
-                        </div>
-                      </div>
-                    )}
                   </div>
                 </div>
               </div>
@@ -333,6 +296,58 @@ export default async function PublicProfilePage({ params }: PublicProfilePagePro
                 </div>
               </div>
             </div>
+
+            {/* Options for non-authenticated users - Two boxes for Client or Professional */}
+            {!isOwnProfile && !session?.user?.id && (
+              <div className="mt-8 pt-8 border-t border-gray-200 mb-12">
+                <h3 className="text-xl font-semibold text-gray-900 mb-6 text-center">
+                  How can we help you?
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                  {/* Option 1: Potential Client */}
+                  <Link href={`/contact/${profile.referralSlug}?type=client`} className="group">
+                    <div className="relative bg-gradient-to-br from-white to-blue-50 border-2 border-blue-100 rounded-xl p-6 text-center transition-all duration-300 hover:shadow-lg hover:border-blue-300 hover:-translate-y-1 cursor-pointer h-full">
+                      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-blue-600/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                      <div className="relative">
+                        <div className="w-14 h-14 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                          <Mail className="h-7 w-7 text-blue-600" />
+                        </div>
+                        <h4 className="font-bold text-gray-900 mb-2 text-lg">
+                          I'm a Potential Client
+                        </h4>
+                        <p className="text-sm text-gray-500 mb-4 leading-relaxed">
+                          Connect with this professional for their services
+                        </p>
+                        <div className="inline-flex items-center justify-center w-full py-2.5 px-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-medium rounded-lg group-hover:from-blue-700 group-hover:to-blue-800 transition-all duration-300 shadow-sm group-hover:shadow-md">
+                          Contact Professional
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                  
+                  {/* Option 2: Potential Professional Partner */}
+                  <Link href={`/contact/${profile.referralSlug}?type=partner`} className="group">
+                    <div className="relative bg-gradient-to-br from-white to-brand-teal-50 border-2 border-brand-teal-100 rounded-xl p-6 text-center transition-all duration-300 hover:shadow-lg hover:border-brand-teal-300 hover:-translate-y-1 cursor-pointer h-full">
+                      <div className="absolute inset-0 bg-gradient-to-br from-brand-teal-500/5 to-brand-teal-600/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                      <div className="relative">
+                        <div className="w-14 h-14 bg-gradient-to-br from-brand-teal-100 to-brand-teal-200 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                          <Users className="h-7 w-7 text-brand-teal-600" />
+                        </div>
+                        <h4 className="font-bold text-gray-900 mb-2 text-lg">
+                          I'm a Professional
+                        </h4>
+                        <p className="text-sm text-gray-500 mb-4 leading-relaxed">
+                          Join this Circle and exchange referrals
+                        </p>
+                        <div className="inline-flex items-center justify-center w-full py-2.5 px-4 bg-gradient-to-r from-brand-teal-600 to-brand-teal-700 text-white font-medium rounded-lg group-hover:from-brand-teal-700 group-hover:to-brand-teal-800 transition-all duration-300 shadow-sm group-hover:shadow-md">
+                          Request Partnership
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                </div>
+              </div>
+            )}
 
             {/* About Section */}
             <div className="space-y-6 mb-8">

@@ -30,6 +30,8 @@ interface ImportResult {
   email: string
   name: string
   error?: string
+  note?: string
+  autoFilled?: string[]
 }
 
 interface ImportSummary {
@@ -137,19 +139,32 @@ export default function CSVImportClient() {
               setCurrentBatch(i + 1)
               
               try {
+                const controller = new AbortController()
+                const timeoutId = setTimeout(() => controller.abort(), 120000) // 2 minute timeout per batch
+
                 const response = await fetch('/api/admin/import/professionals', {
                   method: 'POST',
                   headers: {
                     'Content-Type': 'application/json',
                   },
                   body: JSON.stringify({ professionals: batches[i] }),
+                  signal: controller.signal,
                 })
 
-                const data = await response.json()
+                clearTimeout(timeoutId)
 
                 if (!response.ok) {
-                  throw new Error(data.error || 'Batch import failed')
+                  const errorText = await response.text()
+                  let errorData
+                  try {
+                    errorData = JSON.parse(errorText)
+                  } catch {
+                    errorData = { error: errorText || `HTTP ${response.status}` }
+                  }
+                  throw new Error(errorData.error || 'Batch import failed')
                 }
+
+                const data = await response.json()
 
                 // Accumulate results
                 allResults = [...allResults, ...data.results]
@@ -164,14 +179,19 @@ export default function CSVImportClient() {
               } catch (batchError) {
                 console.error(`Error in batch ${i + 1}:`, batchError)
                 // Continue with next batch even if one fails
-                const batchResults: ImportResult[] = batches[i].map(prof => ({
+                const batchResults: ImportResult[] = batches[i].map((prof: any) => ({
                   success: false,
-                  email: prof.Email || 'unknown',
-                  name: `${prof['First Name'] || ''} ${prof['Last Name'] || ''}`.trim() || 'Unknown',
+                  email: prof.email || 'unknown',
+                  name: `${prof.firstName || ''} ${prof.lastName || ''}`.trim() || 'Unknown',
                   error: batchError instanceof Error ? batchError.message : 'Batch processing failed'
                 }))
                 allResults = [...allResults, ...batchResults]
                 failureCount += batches[i].length
+
+                // Update progress even on error
+                const processed = (i + 1) * BATCH_SIZE
+                setProcessedCount(Math.min(processed, professionals.length))
+                setProgress(Math.round((processed / professionals.length) * 100))
               }
             }
 
@@ -250,12 +270,12 @@ export default function CSVImportClient() {
           <div className="space-y-2 text-sm text-gray-700">
             <p className="font-medium">Required CSV Columns:</p>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li><strong>Email</strong> - Professional's email address (required, must be unique)</li>
-              <li><strong>First Name</strong> - First name (required)</li>
-              <li><strong>Last Name</strong> - Last name (required)</li>
-              <li><strong>City</strong> - City (required)</li>
-              <li><strong>Zip Code</strong> - Postal code (required)</li>
-              <li><strong>Title</strong> - Job title/profession (required)</li>
+              <li><strong>Email</strong> - Professional's email address (must be unique)</li>
+              <li><strong>First Name</strong> - First name</li>
+              <li><strong>Last Name</strong> - Last name</li>
+              <li><strong>City</strong> - City</li>
+              <li><strong>Zip Code</strong> - Postal code</li>
+              <li><strong>Title</strong> - Job title/profession</li>
             </ul>
             
             <p className="font-medium mt-4">Optional Columns:</p>
@@ -269,6 +289,14 @@ export default function CSVImportClient() {
               <li>Sub Category - Professional category</li>
             </ul>
           </div>
+
+          <Alert className="border-blue-200 bg-blue-50">
+            <AlertCircle className="h-4 w-4 text-blue-600" />
+            <AlertDescription className="text-blue-800">
+              <strong>Auto-fill enabled:</strong> Missing required fields (name, profession, city, zip code, email) will be 
+              automatically filled with placeholder values to ensure all records are imported successfully.
+            </AlertDescription>
+          </Alert>
 
           <Alert>
             <AlertCircle className="h-4 w-4" />
@@ -419,6 +447,16 @@ export default function CSVImportClient() {
               </div>
             </div>
 
+            {results && results.filter(r => r.autoFilled?.length).length > 0 && (
+              <Alert className="mb-4 border-amber-200 bg-amber-50">
+                <AlertCircle className="h-4 w-4 text-amber-600" />
+                <AlertDescription className="text-amber-800">
+                  <strong>{results.filter(r => r.autoFilled?.length).length}</strong> records had missing fields that were auto-filled with placeholder values.
+                  You may want to review and update these profiles.
+                </AlertDescription>
+              </Alert>
+            )}
+
             <Button onClick={reset} className="w-full">
               Import Another File
             </Button>
@@ -441,18 +479,25 @@ export default function CSVImportClient() {
                 <div
                   key={idx}
                   className={`flex items-center justify-between p-3 rounded-lg ${
-                    result.success ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'
+                    result.success 
+                      ? result.autoFilled?.length 
+                        ? 'bg-amber-50 border border-amber-200' 
+                        : 'bg-green-50 border border-green-200' 
+                      : 'bg-red-50 border border-red-200'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     {result.success ? (
-                      <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0" />
+                      <CheckCircle className={`h-5 w-5 flex-shrink-0 ${result.autoFilled?.length ? 'text-amber-600' : 'text-green-600'}`} />
                     ) : (
                       <XCircle className="h-5 w-5 text-red-600 flex-shrink-0" />
                     )}
                     <div>
                       <p className="font-medium text-sm">{result.name}</p>
                       <p className="text-xs text-gray-600">{result.email}</p>
+                      {result.note && (
+                        <p className="text-xs text-amber-600 mt-0.5">⚠️ {result.note}</p>
+                      )}
                     </div>
                   </div>
                   {result.error && (

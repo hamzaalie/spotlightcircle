@@ -48,6 +48,7 @@ function OnboardingPageContent({ router }: { router: ReturnType<typeof useRouter
     clientBaseSize: "",
     
     // Location
+    address: "",
     city: "",
     state: "",
     zipCode: "",

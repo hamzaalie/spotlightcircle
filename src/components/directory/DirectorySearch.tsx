@@ -294,11 +294,21 @@ export default function DirectorySearch({
                         </div>
                       )}
                     </div>
-                    <h3 className="font-bold text-lg text-gray-900">
-                      {prof.firstName} {prof.lastName}
-                    </h3>
+                    {/* Company Name first */}
+                    {prof.companyName && (
+                      <h3 className="font-bold text-lg text-gray-900">
+                        {prof.companyName}
+                      </h3>
+                    )}
+                    {/* Profession second */}
                     {prof.profession && (
                       <p className="text-brand-teal-600 font-medium">{prof.profession}</p>
+                    )}
+                    {/* City, State third */}
+                    {(prof.city || prof.state) && (
+                      <p className="text-sm text-gray-500">
+                        {[prof.city, prof.state].filter(Boolean).join(", ")}
+                      </p>
                     )}
                     {/* Membership Badge */}
                     {prof.user.subscription?.status === 'ACTIVE' ? (
@@ -309,30 +319,6 @@ export default function DirectorySearch({
                     ) : (
                       <div className="mt-2 inline-flex items-center gap-1 px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full border border-gray-300">
                         Directory Member
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Details */}
-                  <div className="space-y-2 mb-4">
-                    {prof.companyName && (
-                      <div className="flex items-center gap-2 text-sm text-gray-600">
-                        <Building2 className="h-4 w-4 flex-shrink-0" />
-                        <span className="truncate">{prof.companyName}</span>
-                      </div>
-                    )}
-                    {(prof.city || prof.state) && (
-                      <div className="flex items-center gap-2 text-sm text-gray-600">
-                        <MapPin className="h-4 w-4 flex-shrink-0" />
-                        <span className="truncate">
-                          {[prof.city, prof.state].filter(Boolean).join(", ")}
-                        </span>
-                      </div>
-                    )}
-                    {prof.services && prof.services.length > 0 && (
-                      <div className="flex items-center gap-2 text-sm text-gray-600">
-                        <Briefcase className="h-4 w-4 flex-shrink-0" />
-                        <span className="truncate">{prof.services.join(", ")}</span>
                       </div>
                     )}
                   </div>
@@ -352,6 +338,19 @@ export default function DirectorySearch({
                         View Profile
                       </Button>
                     </Link>
+                    {/* Claim Profile for non-members */}
+                    {prof.user.subscription?.status !== 'ACTIVE' && (
+                      <div className="text-center pt-2 border-t border-gray-100 mt-2">
+                        <p className="text-xs text-gray-500 mb-2">
+                          If this is your profile, click below to join Spotlight Circles
+                        </p>
+                        <Link href="/auth/signup">
+                          <Button variant="outline" size="sm" className="w-full">
+                            Claim Profile
+                          </Button>
+                        </Link>
+                      </div>
+                    )}
                   </div>
                 </CardContent>
               </Card>

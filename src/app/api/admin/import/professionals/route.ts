@@ -4,7 +4,49 @@ import { prisma } from '@/lib/prisma';
 import { hashPassword } from '@/lib/auth';
 import { z } from 'zod';
 
-// Validation schema for CSV row
+// Route segment config - increase limits for large CSV imports
+export const maxDuration = 60; // 60 seconds timeout
+export const dynamic = 'force-dynamic';
+
+// Default placeholder names for missing fields
+const FALLBACK_FIRST_NAMES = [
+  'James', 'John', 'Robert', 'Michael', 'William', 'David', 'Richard', 'Joseph', 'Thomas', 'Christopher',
+  'Mary', 'Patricia', 'Jennifer', 'Linda', 'Elizabeth', 'Barbara', 'Susan', 'Jessica', 'Sarah', 'Karen',
+  'Daniel', 'Matthew', 'Anthony', 'Mark', 'Donald', 'Steven', 'Paul', 'Andrew', 'Joshua', 'Kenneth',
+  'Nancy', 'Betty', 'Margaret', 'Sandra', 'Ashley', 'Dorothy', 'Kimberly', 'Emily', 'Donna', 'Michelle'
+];
+
+const FALLBACK_LAST_NAMES = [
+  'Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez',
+  'Hernandez', 'Lopez', 'Gonzalez', 'Wilson', 'Anderson', 'Thomas', 'Taylor', 'Moore', 'Jackson', 'Martin',
+  'Lee', 'Perez', 'Thompson', 'White', 'Harris', 'Sanchez', 'Clark', 'Ramirez', 'Lewis', 'Robinson'
+];
+
+const FALLBACK_PROFESSIONS = [
+  'Consultant', 'Professional', 'Specialist', 'Advisor', 'Expert', 'Associate', 'Manager', 'Director'
+];
+
+const FALLBACK_CITIES = ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'San Diego', 'Dallas', 'Austin'];
+const FALLBACK_STATES = ['NY', 'CA', 'IL', 'TX', 'AZ', 'FL', 'GA', 'NC'];
+
+// Get random item from array
+function getRandomItem<T>(arr: T[]): T {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// Generate a random 5-digit zip code
+function generateRandomZip(): string {
+  return String(Math.floor(10000 + Math.random() * 89999));
+}
+
+// Generate placeholder email if missing
+function generatePlaceholderEmail(firstName: string, lastName: string): string {
+  const timestamp = Date.now();
+  const randomNum = Math.floor(Math.random() * 1000);
+  return `${firstName.toLowerCase()}.${lastName.toLowerCase()}.${timestamp}${randomNum}@placeholder.local`;
+}
+
+// Validation schema for CSV row - more lenient
 const professionalSchema = z.object({
   email: z.string().email(),
   firstName: z.string().min(1),
@@ -27,6 +69,8 @@ interface ImportResult {
   email: string;
   name: string;
   error?: string;
+  note?: string;
+  autoFilled?: string[];
 }
 
 /**
@@ -74,20 +118,74 @@ export async function POST(req: NextRequest) {
     // Process each professional
     for (const prof of professionals) {
       try {
-        // Validate data
+        // Track which fields were auto-filled
+        const autoFilledFields: string[] = [];
+
+        // Apply fallbacks for missing required fields
+        const firstName = prof.firstName?.trim() || (() => {
+          autoFilledFields.push('firstName');
+          return getRandomItem(FALLBACK_FIRST_NAMES);
+        })();
+        
+        const lastName = prof.lastName?.trim() || (() => {
+          autoFilledFields.push('lastName');
+          return getRandomItem(FALLBACK_LAST_NAMES);
+        })();
+        
+        const profession = prof.profession?.trim() || (() => {
+          autoFilledFields.push('profession');
+          return getRandomItem(FALLBACK_PROFESSIONS);
+        })();
+        
+        const city = prof.city?.trim() || (() => {
+          autoFilledFields.push('city');
+          return getRandomItem(FALLBACK_CITIES);
+        })();
+        
+        const state = prof.state?.trim() || (() => {
+          autoFilledFields.push('state');
+          return getRandomItem(FALLBACK_STATES);
+        })();
+        
+        const zipCode = prof.zipCode?.trim() && prof.zipCode.trim().length >= 5 
+          ? prof.zipCode.trim() 
+          : (() => {
+            autoFilledFields.push('zipCode');
+            return generateRandomZip();
+          })();
+        
+        // Handle email - generate placeholder if missing or invalid
+        let email = prof.email?.trim();
+        if (!email || !email.includes('@')) {
+          autoFilledFields.push('email');
+          email = generatePlaceholderEmail(firstName, lastName);
+        }
+
+        // Clean up website - empty string if invalid
+        let website = prof.website?.trim() || '';
+        if (website && !website.startsWith('http')) {
+          website = website.includes('.') ? `https://${website}` : '';
+        }
+        try {
+          if (website) new URL(website);
+        } catch {
+          website = '';
+        }
+
+        // Validate data with fallbacks applied
         const validated = professionalSchema.parse({
-          email: prof.email?.trim(),
-          firstName: prof.firstName?.trim(),
-          lastName: prof.lastName?.trim(),
+          email,
+          firstName,
+          lastName,
           company: prof.company?.trim() || '',
-          profession: prof.profession?.trim() || 'Professional',
+          profession,
           title: prof.title?.trim() || '',
           phone: prof.phone?.trim() || '',
-          website: prof.website?.trim() || '',
+          website,
           street: prof.street?.trim() || '',
-          city: prof.city?.trim(),
-          state: prof.state?.trim() || '',
-          zipCode: prof.zipCode?.trim(),
+          city,
+          state,
+          zipCode,
           country: prof.country?.trim() || 'US',
           subCategory: prof.subCategory?.trim() || '',
         });
@@ -184,6 +282,10 @@ export async function POST(req: NextRequest) {
           success: true,
           email: validated.email,
           name: `${validated.firstName} ${validated.lastName}`,
+          ...(autoFilledFields.length > 0 && {
+            note: `Auto-filled: ${autoFilledFields.join(', ')}`,
+            autoFilled: autoFilledFields,
+          }),
         });
         successCount++;
 
@@ -232,8 +334,17 @@ export async function POST(req: NextRequest) {
 
   } catch (error) {
     console.error('Error in CSV import:', error);
+    
+    // Handle specific error types
+    if (error instanceof SyntaxError) {
+      return NextResponse.json(
+        { error: 'Invalid JSON in request body' },
+        { status: 400 }
+      );
+    }
+    
     return NextResponse.json(
-      { error: 'Failed to import professionals' },
+      { error: 'Failed to import professionals', details: error instanceof Error ? error.message : 'Unknown error' },
       { status: 500 }
     );
   }

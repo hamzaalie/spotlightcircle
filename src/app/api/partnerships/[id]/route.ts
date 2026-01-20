@@ -95,10 +95,20 @@ export async function PATCH(
     // Verify user is the receiver (either by ID or by email for pending invitations)
     const isReceiver = partnership.receiverId === session.user.id || 
                       partnership.invitedEmail === session.user.email
+    
+    // Check if user is the initiator (they can't accept their own invitation)
+    const isInitiator = partnership.initiatorId === session.user.id
+
+    if (isInitiator) {
+      return NextResponse.json(
+        { error: "You cannot respond to your own invitation" },
+        { status: 403 }
+      )
+    }
 
     if (!isReceiver) {
       return NextResponse.json(
-        { error: "You can only respond to invitations sent to you" },
+        { error: "You can only respond to invitations sent to you. Please make sure you are signed in with the correct account." },
         { status: 403 }
       )
     }

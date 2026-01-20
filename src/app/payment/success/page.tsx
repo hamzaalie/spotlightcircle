@@ -84,10 +84,26 @@ function SuccessContent() {
     confirmSubscription()
   }, [])
 
-  const handleGoToDashboard = () => {
-    // If there's an invite, redirect to accept it
+  const handleGoToDashboard = async () => {
+    // If there's an invite, try to automatically accept it
     if (inviteId) {
-      router.push(`/invite/${inviteId}`)
+      try {
+        const res = await fetch(`/api/partnerships/${inviteId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: "ACCEPTED" }),
+        })
+        
+        if (res.ok) {
+          // Successfully accepted, go to dashboard partners
+          router.push('/dashboard/partners')
+          return
+        }
+      } catch (error) {
+        console.error("Error accepting invite:", error)
+      }
+      // If auto-accept fails, just go to dashboard
+      router.push('/dashboard')
     } else {
       router.push('/dashboard')
     }
@@ -148,7 +164,7 @@ function SuccessContent() {
                   className="w-full bg-brand-gold-400 hover:bg-brand-gold-500"
                   disabled={!subscriptionActive}
                 >
-                  {!subscriptionActive ? "Activating..." : inviteId ? "Accept Partnership Invitation" : "Go to Dashboard"}
+                  {!subscriptionActive ? "Activating..." : inviteId ? "Accept Partnership & Go to Dashboard" : "Go to Dashboard"}
                 </Button>
                 {subscriptionActive && !inviteId && (
                   <Link href="/dashboard/partners/invite">

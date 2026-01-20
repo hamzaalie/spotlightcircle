@@ -121,8 +121,11 @@ function SubscribePageContent({ router }: { router: ReturnType<typeof useRouter>
                     </span>
                     <span className="text-gray-600 ml-2 text-lg">{plan.period}</span>
                   </div>
-                  <div className="text-sm text-gray-600">
+                  <div className="text-lg font-bold text-purple-700 bg-purple-50 px-3 py-2 rounded-lg border border-purple-200">
                     + {plan.setupFee} one-time setup fee
+                  </div>
+                  <div className="text-sm text-gray-600 bg-gray-50 px-3 py-2 rounded-lg border border-gray-200">
+                    <strong>Total today:</strong> {plan.id === "monthly" ? "$29.90" : "$119.90"} ({plan.setupFee} setup + {plan.price})
                   </div>
                   {plan.savings && (
                     <Badge variant="outline" className="text-green-600 border-green-600">
