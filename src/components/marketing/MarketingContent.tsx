@@ -41,9 +41,9 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
       </div>
 
       {/* Two Options Side by Side */}
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="grid md:grid-cols-2 gap-8 items-start">
         {/* Option 1: Share Your Referral Link or QR Code */}
-        <Card className="border-none shadow-lg">
+        <Card className="border-none shadow-lg overflow-hidden">
           <CardHeader className="bg-gray-100 border-b-2 border-gray-200">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-full bg-brand-teal-600 text-white flex items-center justify-center font-bold text-xl">
@@ -52,7 +52,7 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
               <CardTitle className="text-xl text-gray-800">Share Your Referral Link or QR Code</CardTitle>
             </div>
           </CardHeader>
-          <CardContent className="pt-8 bg-gray-50">
+          <CardContent className="pt-8 bg-gray-50 pb-8">
             <p className="text-lg text-gray-700 mb-6">Your personal Spotlight Circles page link and QR code work everywhere:</p>
             
             <div className="grid grid-cols-1 gap-3 mb-8">
@@ -135,7 +135,7 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
         </Card>
 
         {/* Option 2: Create a Poster */}
-        <Card className="border-none shadow-lg">
+        <Card className="border-none shadow-lg overflow-hidden">
           <CardHeader className="bg-gray-100 border-b-2 border-gray-200">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-full bg-brand-teal-600 text-white flex items-center justify-center font-bold text-xl">
@@ -146,7 +146,7 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
               </CardTitle>
             </div>
           </CardHeader>
-          <CardContent className="pt-8 bg-gray-50">
+          <CardContent className="pt-8 bg-gray-50 pb-8">
             <p className="text-lg text-gray-700 mb-6">Bring value to your customers while they wait.</p>
 
             {/* Poster mockup image */}
@@ -175,7 +175,7 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
       </div>
 
       {/* What to Expect When You Share */}
-      <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+      <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200 relative z-10">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-green-800">
             <Check className="h-6 w-6" />
