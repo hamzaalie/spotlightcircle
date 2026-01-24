@@ -43,7 +43,7 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
       {/* Two Options Side by Side */}
       <div className="grid md:grid-cols-2 gap-8">
         {/* Option 1: Share Your Referral Link or QR Code */}
-        <Card className="border-none shadow-lg h-full">
+        <Card className="border-none shadow-lg">
           <CardHeader className="bg-gray-100 border-b-2 border-gray-200">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-full bg-brand-teal-600 text-white flex items-center justify-center font-bold text-xl">
@@ -52,7 +52,7 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
               <CardTitle className="text-xl text-gray-800">Share Your Referral Link or QR Code</CardTitle>
             </div>
           </CardHeader>
-          <CardContent className="pt-8 bg-gray-50 flex flex-col h-full">
+          <CardContent className="pt-8 bg-gray-50">
             <p className="text-lg text-gray-700 mb-6">Your personal Spotlight Circles page link and QR code work everywhere:</p>
             
             <div className="grid grid-cols-1 gap-3 mb-8">
@@ -100,7 +100,7 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
               )}
             </div>
 
-            <div className="flex flex-col gap-3 mt-auto">
+            <div className="flex flex-col gap-3">
               <Button
                 onClick={handleCopyLink}
                 size="lg"
@@ -135,7 +135,7 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
         </Card>
 
         {/* Option 2: Create a Poster */}
-        <Card className="border-none shadow-lg h-full">
+        <Card className="border-none shadow-lg">
           <CardHeader className="bg-gray-100 border-b-2 border-gray-200">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-full bg-brand-teal-600 text-white flex items-center justify-center font-bold text-xl">
@@ -146,11 +146,11 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
               </CardTitle>
             </div>
           </CardHeader>
-          <CardContent className="pt-8 bg-gray-50 flex flex-col h-full">
+          <CardContent className="pt-8 bg-gray-50">
             <p className="text-lg text-gray-700 mb-6">Bring value to your customers while they wait.</p>
 
             {/* Poster mockup image */}
-            <div className="relative flex items-center justify-center flex-1 mb-6">
+            <div className="relative flex items-center justify-center mb-6">
               <div className="relative w-full max-w-sm">
                 <div className="bg-white rounded-xl shadow-2xl border-4 border-gray-100 overflow-hidden">
                   <img 
@@ -162,7 +162,7 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
               </div>
             </div>
 
-            <div className="mt-auto">
+            <div>
               <Link href="/dashboard/poster">
                 <Button size="lg" className="w-full bg-brand-teal-600 hover:bg-brand-teal-700 text-base font-medium h-12">
                   <Printer className="h-5 w-5 mr-2" />
