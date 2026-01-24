@@ -33,192 +33,125 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
 
   return (
     <div className="max-w-7xl mx-auto space-y-8 p-6">
-      {/* Why This Step Matters Section */}
-      <div className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-lg p-6">
-        <div className="flex items-start gap-3 mb-4">
-          <Lightbulb className="h-6 w-6 text-brand-teal-700 flex-shrink-0 mt-1" />
-          <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Why this step matters</h2>
-            <p className="text-gray-700 mb-4">Clients often ask: "Do you know someone good for...?"</p>
-          </div>
-        </div>
-        
-        <div className="grid md:grid-cols-2 gap-4">
-          <div className="space-y-2">
-            <p className="text-gray-700">This page answers that question instantly.</p>
-            <p className="text-gray-700">Members who share their Circle receive up to <span className="font-bold text-2xl text-brand-teal-700">5× more referrals</span> — more chances to connect, more leads that fit.</p>
-            <div className="flex flex-wrap gap-4 mt-2">
-              <span className="text-gray-700">• No ads</span>
-              <span className="text-gray-700">• No selling</span>
-            </div>
-            <p className="text-gray-700 italic">Just trusted introductions</p>
-          </div>
-        </div>
+      {/* Header Section */}
+      <div className="text-center py-6">
+        <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
+          Easily Share Trusted Referrals – Online or In Person
+        </h1>
       </div>
 
-      {/* Step 1: Share Your Referral Link or QR Code */}
-      <Card className="border-none shadow-lg">
-        <CardHeader className="bg-gray-100 border-b-2 border-gray-200">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-brand-teal-600 text-white flex items-center justify-center font-bold text-xl">
-              1
+      {/* Two Options Side by Side */}
+      <div className="grid md:grid-cols-2 gap-8">
+        {/* Option 1: Share Your Referral Link or QR Code */}
+        <Card className="border-none shadow-lg h-full">
+          <CardHeader className="bg-gray-100 border-b-2 border-gray-200">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-brand-teal-600 text-white flex items-center justify-center font-bold text-xl">
+                1
+              </div>
+              <CardTitle className="text-xl text-gray-800">Share Your Referral Link or QR Code</CardTitle>
             </div>
-            <CardTitle className="text-2xl text-gray-800">Share Your Referral Link or <span className="font-semibold">Copy QR Code</span> Anywhere Clients See You</CardTitle>
-          </div>
-        </CardHeader>
-        <CardContent className="pt-8 bg-gray-50">
-          <div className="grid md:grid-cols-[1.5fr,1fr] gap-8">
-            <div>
-              <p className="text-lg text-gray-700 mb-6">Your personal Spotlight Circles page link and QR code work everywhere:</p>
-              
-              <div className="grid grid-cols-2 gap-x-8 gap-y-3 mb-8">
-                <div className="flex items-center gap-2">
-                  <Check className="h-5 w-5 text-brand-teal-600 flex-shrink-0" />
-                  <span className="text-base text-gray-700">Website (Trusted Partners page)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check className="h-5 w-5 text-brand-teal-600 flex-shrink-0" />
-                  <span className="text-base text-gray-700">Email signature</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check className="h-5 w-5 text-brand-teal-600 flex-shrink-0" />
-                  <span className="text-base text-gray-700">Email signature</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check className="h-5 w-5 text-brand-teal-600 flex-shrink-0" />
-                  <span className="text-base text-gray-700">Invoices & statements</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check className="h-5 w-5 text-brand-teal-600 flex-shrink-0" />
-                  <span className="text-base text-gray-700">Invoices & statements</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check className="h-5 w-5 text-brand-teal-600 flex-shrink-0" />
-                  <span className="text-base text-gray-700">Business cards</span>
-                </div>
+          </CardHeader>
+          <CardContent className="pt-8 bg-gray-50 flex flex-col h-full">
+            <p className="text-lg text-gray-700 mb-6">Your personal Spotlight Circles page link and QR code work everywhere:</p>
+            
+            <div className="grid grid-cols-1 gap-3 mb-8">
+              <div className="flex items-center gap-2">
+                <Check className="h-5 w-5 text-brand-teal-600 flex-shrink-0" />
+                <span className="text-base text-gray-700">Website (Trusted Partners page)</span>
               </div>
-
-              <div className="bg-amber-50 border-l-4 border-amber-400 rounded-r-lg p-5 mb-6">
-                <p className="text-base text-gray-800 mb-2">
-                  <strong className="font-bold">Pro tip:</strong> Add one simple line to your signature:
-                </p>
-                <p className="text-base text-gray-700 italic font-medium">
-                  "Trusted professionals I recommend →"
-                </p>
+              <div className="flex items-center gap-2">
+                <Check className="h-5 w-5 text-brand-teal-600 flex-shrink-0" />
+                <span className="text-base text-gray-700">Email signature</span>
               </div>
-
-              <div className="flex gap-3">
-                <Button
-                  onClick={handleCopyLink}
-                  size="lg"
-                  className="flex-1 bg-brand-teal-600 hover:bg-brand-teal-700 text-base font-medium h-12"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-5 w-5 mr-2" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-5 w-5 mr-2" />
-                      Copy Referral Link
-                    </>
-                  )}
-                </Button>
-                {profile.qrCodeUrl && (
-                  <Button
-                    asChild
-                    size="lg"
-                    className="flex-1 bg-brand-teal-600 hover:bg-brand-teal-700 text-base font-medium h-12"
-                  >
-                    <a href={profile.qrCodeUrl} download>
-                      <QrCode className="h-5 w-5 mr-2" />
-                      Copy QR Code
-                    </a>
-                  </Button>
-                )}
+              <div className="flex items-center gap-2">
+                <Check className="h-5 w-5 text-brand-teal-600 flex-shrink-0" />
+                <span className="text-base text-gray-700">Invoices & statements</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Check className="h-5 w-5 text-brand-teal-600 flex-shrink-0" />
+                <span className="text-base text-gray-700">Business cards</span>
               </div>
             </div>
 
-            <div className="flex items-center justify-center">
+            <div className="bg-amber-50 border-l-4 border-amber-400 rounded-r-lg p-5 mb-6">
+              <p className="text-base text-gray-800 mb-2">
+                <strong className="font-bold">Pro tip:</strong> Add one simple line to your signature:
+              </p>
+              <p className="text-base text-gray-700 italic font-medium">
+                "Trusted professionals I recommend →"
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center mb-6">
               {profile.qrCodeUrl ? (
                 <div className="border-8 border-white rounded-xl shadow-2xl bg-white p-2">
                   <img
                     src={profile.qrCodeUrl}
                     alt="QR Code"
-                    className="w-56 h-56"
+                    className="w-40 h-40"
                   />
                 </div>
               ) : (
-                <div className="border-8 border-white rounded-xl shadow-2xl bg-gray-100 p-8 text-center w-64 h-64 flex flex-col items-center justify-center">
-                  <QrCode className="h-32 w-32 text-gray-400 mb-2" />
+                <div className="border-8 border-white rounded-xl shadow-2xl bg-gray-100 p-6 text-center w-48 h-48 flex flex-col items-center justify-center">
+                  <QrCode className="h-24 w-24 text-gray-400 mb-2" />
                   <p className="text-sm text-gray-500">QR Code will appear here</p>
                 </div>
               )}
             </div>
-          </div>
-        </CardContent>
-      </Card>
 
-      {/* Step 2: Multipurpose In-Office Promotion */}
-      <Card className="border-none shadow-lg">
-        <CardHeader className="bg-gray-100 border-b-2 border-gray-200">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-brand-teal-600 text-white flex items-center justify-center font-bold text-xl">
-              2
+            <div className="flex flex-col gap-3 mt-auto">
+              <Button
+                onClick={handleCopyLink}
+                size="lg"
+                className="w-full bg-brand-teal-600 hover:bg-brand-teal-700 text-base font-medium h-12"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-5 w-5 mr-2" />
+                    Copied!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-5 w-5 mr-2" />
+                    Copy Referral Link
+                  </>
+                )}
+              </Button>
+              {profile.qrCodeUrl && (
+                <Button
+                  asChild
+                  size="lg"
+                  className="w-full bg-brand-teal-600 hover:bg-brand-teal-700 text-base font-medium h-12"
+                >
+                  <a href={profile.qrCodeUrl} download>
+                    <QrCode className="h-5 w-5 mr-2" />
+                    Copy QR Code
+                  </a>
+                </Button>
+              )}
             </div>
-            <div>
-              <CardTitle className="text-2xl text-gray-800">
+          </CardContent>
+        </Card>
+
+        {/* Option 2: Create a Poster */}
+        <Card className="border-none shadow-lg h-full">
+          <CardHeader className="bg-gray-100 border-b-2 border-gray-200">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-brand-teal-600 text-white flex items-center justify-center font-bold text-xl">
+                2
+              </div>
+              <CardTitle className="text-xl text-gray-800">
                 Create a Poster for your Lobby or Waiting Room
               </CardTitle>
             </div>
-          </div>
-        </CardHeader>
-        <CardContent className="pt-8 bg-gray-50">
-          <div className="grid md:grid-cols-[1fr,1.3fr] gap-8">
-            <div>
-              <p className="text-lg text-gray-700 mb-6">Bring value to your customers while they wait.</p>
-              
-              <div className="grid grid-cols-2 gap-x-6 gap-y-3 mb-6">
-                <div className="flex items-center gap-2">
-                  <Check className="h-5 w-5 text-brand-teal-600 flex-shrink-0" />
-                  <span className="text-base text-gray-700">Lobby poster</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check className="h-5 w-5 text-brand-teal-600 flex-shrink-0" />
-                  <span className="text-base text-gray-700">Brochures</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check className="h-5 w-5 text-brand-teal-600 flex-shrink-0" />
-                  <span className="text-base text-gray-700">Simple <span className="italic">and effective</span> awareness</span>
-                </div>
+          </CardHeader>
+          <CardContent className="pt-8 bg-gray-50 flex flex-col h-full">
+            <p className="text-lg text-gray-700 mb-6">Bring value to your customers while they wait.</p>
 
-                <div className="flex items-center gap-2">
-                  <Check className="h-5 w-5 text-brand-teal-600 flex-shrink-0" />
-                  <span className="text-base text-gray-700">Business cards</span>
-                </div>
-              </div>
-
-              <p className="text-base text-gray-700 mb-6 font-medium">
-                Invoices, statements, and receipts—highly visible
-              </p>
-
-              <Link href="/dashboard/poster">
-                <Button size="lg" className="w-full bg-brand-teal-600 hover:bg-brand-teal-700 text-base font-medium h-12">
-                  <Printer className="h-5 w-5 mr-2" />
-                  Create In-Office Materials
-                </Button>
-              </Link>
-            </div>
-
-            <div className="relative flex items-center justify-center">
-              {/* Decorative background */}
-              <div className="absolute inset-0 opacity-20">
-                <div className="absolute bottom-0 right-0 w-48 h-48 bg-gradient-to-tl from-green-100 to-transparent rounded-full blur-3xl"></div>
-              </div>
-              
-              {/* Poster mockup image */}
-              <div className="relative w-full max-w-md">
+            {/* Poster mockup image */}
+            <div className="relative flex items-center justify-center flex-1 mb-6">
+              <div className="relative w-full max-w-sm">
                 <div className="bg-white rounded-xl shadow-2xl border-4 border-gray-100 overflow-hidden">
                   <img 
                     src="/images/ChatGPT Image Jan 19, 2026, 10_42_45 PM.png" 
@@ -228,9 +161,18 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
                 </div>
               </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
+
+            <div className="mt-auto">
+              <Link href="/dashboard/poster">
+                <Button size="lg" className="w-full bg-brand-teal-600 hover:bg-brand-teal-700 text-base font-medium h-12">
+                  <Printer className="h-5 w-5 mr-2" />
+                  Create a Poster
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
 
       {/* What to Expect When You Share */}
       <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">

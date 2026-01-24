@@ -308,7 +308,7 @@ export default function PosterGenerator() {
           <CardHeader>
             <CardTitle>Preview</CardTitle>
             <CardDescription>
-              Preview your poster before downloading (Letter size: 8.5" × 11")
+              Preview your poster before downloading. Various poster sizes available.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -387,31 +387,27 @@ function NetworkTemplate({ data }: { data: PosterData }) {
   // Use person's full name
   const personName = `${data.profile.firstName} ${data.profile.lastName}`;
 
-  // Show real partners if available, otherwise show placeholders
-  let professionals = [];
-  if (data.partners && data.partners.length > 0) {
-    professionals = data.partners.slice(0, 4);
-  } else {
-    professionals = Array(4).fill(null).map(() => ({
-      name: "Professional Name",
-      profession: "Their Profession",
-      companyName: "Company Name",
+  // Show real partners if available, otherwise show placeholders with "Add more referral" message
+  const totalSlots = 4;
+  const actualPartners = data.partners && data.partners.length > 0 ? data.partners.slice(0, totalSlots) : [];
+  const emptySlots = totalSlots - actualPartners.length;
+  
+  const professionals = [
+    ...actualPartners,
+    ...Array(emptySlots).fill(null).map(() => ({
+      name: null,
+      profession: null,
+      companyName: null,
       photo: null,
       city: null,
       state: null,
-    }));
-  }
+      isEmpty: true,
+    }))
+  ];
 
   return (
     <div className="h-full bg-white px-6 py-8 flex flex-col items-center justify-start">
-      {/* Company Name or Name Header */}
-      <div className="flex flex-col items-center mb-3">
-        <div className="bg-[#0A2540] text-white px-6 py-2 rounded-lg inline-block">
-          <h1 className="text-lg font-bold">{data.profile.companyName || personName}</h1>
-        </div>
-      </div>
-
-      {/* Title Section */}
+      {/* Title Section - No company button at top */}
       <div className="text-center mb-4">
         <h2 className="text-2xl font-bold text-[#0A2540] mb-2">
           Trusted Referral Partners of<br />{data.profile.companyName || personName}
@@ -423,37 +419,49 @@ function NetworkTemplate({ data }: { data: PosterData }) {
 
       {/* Professional Cards Grid */}
       <div className="grid grid-cols-2 gap-4 mb-6 w-full max-w-3xl">
-        {professionals.map((pro, idx) => (
+        {professionals.map((pro: any, idx) => (
           <div key={idx} className="bg-white border border-gray-200 rounded-lg overflow-hidden flex flex-row min-h-[140px]">
             {/* Photo - Left side */}
             <div className="w-28 h-full bg-gray-100 flex items-center justify-center flex-shrink-0">
-              {pro.photo ? (
+              {pro.isEmpty ? (
+                <div className="w-16 h-16 bg-gray-200 rounded flex items-center justify-center">
+                  <span className="text-gray-400 text-2xl">+</span>
+                </div>
+              ) : pro.photo ? (
                 <img src={pro.photo} alt={pro.name} className="w-full h-full object-cover" />
               ) : (
                 <div className="w-16 h-16 bg-gray-300 rounded" />
               )}
             </div>
             {/* Info - Right side */}
-            <div className="p-3 flex-1 flex flex-col">
-              <h3 className="font-bold text-gray-900 text-sm mb-0.5 leading-tight">{pro.name}</h3>
-              {pro.companyName && (
-                <p className="text-xs font-medium text-gray-700 mb-1 leading-tight">{pro.companyName}</p>
-              )}
-              <div className="bg-gray-50 px-2 py-1 rounded mb-1">
-                <p className="text-xs text-gray-600 leading-tight">Specialties: {pro.profession}</p>
-              </div>
-              {(pro.city || pro.state) && (
-                <p className="text-xs text-gray-600 leading-tight">
-                  {pro.city && pro.state ? `${pro.city}, ${pro.state}` : pro.city || pro.state}
+            <div className="p-3 flex-1 flex flex-col justify-center">
+              {pro.isEmpty ? (
+                <p className="text-sm text-gray-500 italic text-center">
+                  Add more referrals to complete the Poster
                 </p>
+              ) : (
+                <>
+                  <h3 className="font-bold text-gray-900 text-sm mb-0.5 leading-tight">{pro.name}</h3>
+                  {pro.companyName && (
+                    <p className="text-xs font-medium text-gray-700 mb-1 leading-tight">{pro.companyName}</p>
+                  )}
+                  <div className="bg-gray-50 px-2 py-1 rounded mb-1">
+                    <p className="text-xs text-gray-600 leading-tight">Specialties: {pro.profession}</p>
+                  </div>
+                  {(pro.city || pro.state) && (
+                    <p className="text-xs text-gray-600 leading-tight">
+                      {pro.city && pro.state ? `${pro.city}, ${pro.state}` : pro.city || pro.state}
+                    </p>
+                  )}
+                </>
               )}
             </div>
           </div>
         ))}
       </div>
 
-      {/* Why We Refer Section */}
-      <div className="border border-gray-300 rounded-lg p-4 mb-6 w-full max-w-3xl text-left">
+      {/* Why We Refer Section - Just a title, no outlined box */}
+      <div className="mb-6 w-full max-w-3xl text-left">
         <h2 className="text-lg font-bold text-[#0A2540] mb-2">Why We Refer</h2>
         <p className="text-sm text-gray-700 leading-relaxed">
           We only recommend professionals we <span className="font-semibold">personally</span> know and trust.<br />
@@ -461,18 +469,17 @@ function NetworkTemplate({ data }: { data: PosterData }) {
         </p>
       </div>
 
-      {/* QR Code Section */}
+      {/* QR Code Section - Updated message */}
       {data.qrCode && (
         <div className="w-full max-w-3xl flex items-center justify-between mt-auto">
           <div className="flex flex-col items-start">
-            <button className="bg-[#D4AF37] text-white px-6 py-2 rounded font-bold text-base mb-1 cursor-default" disabled>
-              Scan the QR code or<br />Enter Website address (URL)
-            </button>
+            <p className="text-sm text-gray-700 mb-2 max-w-xs">
+              To reach our Referral Partners, scan the QR code or enter the link below
+            </p>
             <span className="text-xs text-gray-600">{data.profileUrl}</span>
           </div>
           <div className="bg-white p-2 border border-gray-300 rounded">
             <img src={data.qrCode} alt="QR Code" className="w-24 h-24" />
-            <div className="text-xs text-gray-500 text-center mt-1">Scan for Details</div>
           </div>
         </div>
       )}

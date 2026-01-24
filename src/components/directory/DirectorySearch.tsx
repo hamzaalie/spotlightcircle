@@ -57,7 +57,8 @@ export default function DirectorySearch({
   states,
   initialProfessionals,
 }: DirectorySearchProps) {
-  const [professionals, setProfessionals] = useState<Professional[]>(initialProfessionals)
+  const [professionals, setProfessionals] = useState<Professional[]>([])
+  const [hasSearched, setHasSearched] = useState(false)
   const [loading, setLoading] = useState(false)
   const [viewMode, setViewMode] = useState<"grid" | "map">("grid")
   const [filters, setFilters] = useState({
@@ -70,6 +71,7 @@ export default function DirectorySearch({
 
   const handleSearch = async () => {
     setLoading(true)
+    setHasSearched(true)
     try {
       const params = new URLSearchParams()
       if (filters.profession !== "all") params.append("profession", filters.profession)
@@ -99,12 +101,13 @@ export default function DirectorySearch({
       zipCode: "",
       search: "",
     })
-    setProfessionals(initialProfessionals)
+    setProfessionals([])
+    setHasSearched(false)
   }
 
   useEffect(() => {
     const debounce = setTimeout(() => {
-      if (filters.search) {
+      if (filters.search || filters.profession !== "all" || filters.state !== "all" || filters.city || filters.zipCode) {
         handleSearch()
       }
     }, 500)
@@ -132,13 +135,13 @@ export default function DirectorySearch({
               <Label htmlFor="search">Search Keywords</Label>
               <Input
                 id="search"
-                placeholder="Name, company, or services..."
+                placeholder="Name, company, profession, or services..."
                 value={filters.search}
                 onChange={(e) => setFilters({ ...filters, search: e.target.value })}
               />
             </div>
 
-            {/* Profession Filter */}
+            {/* Profession Filter - Dropdown and Input */}
             <div className="space-y-2">
               <Label htmlFor="profession">Profession</Label>
               <Select
@@ -230,6 +233,7 @@ export default function DirectorySearch({
       </Card>
 
       {/* Results */}
+      {hasSearched && (
       <div>
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-2xl font-bold text-gray-900">
@@ -360,6 +364,7 @@ export default function DirectorySearch({
           </>
         )}
       </div>
+      )}
     </div>
   )
 }

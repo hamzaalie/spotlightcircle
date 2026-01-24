@@ -36,10 +36,10 @@ export default function DashboardNav({ user, pendingInvitations = 0 }: Dashboard
   }> = [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
     { name: "Share With Clients", href: "/dashboard/marketing", icon: Mail },
-    { name: "Profile", href: "/dashboard/my-profile", icon: UserIcon },
-    { name: "Partners", href: "/dashboard/partners", icon: Users, badge: pendingInvitations },
-    { name: "Referrals", href: "/dashboard/referrals", icon: Link2 },
-    { name: "Referral Requests", href: "/dashboard/referral-requests", icon: UserPlus },
+    { name: "My Profile", href: "/dashboard/my-profile", icon: UserIcon },
+    { name: "My Partners", href: "/dashboard/partners", icon: Users, badge: pendingInvitations },
+    { name: "Referrals Received", href: "/dashboard/referrals", icon: Link2 },
+    { name: "Client Referral Requests", href: "/dashboard/referral-requests", icon: UserPlus },
     { name: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
     { name: "Poster", href: "/dashboard/poster", icon: Printer },
   ]

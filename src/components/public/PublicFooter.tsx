@@ -37,9 +37,9 @@ export function PublicFooter() {
             </p>
 
             <div className="flex flex-col gap-2 text-sm text-gray-600 mb-4">
-              <a href="mailto:support@spotlightcircles.com" className="flex items-center gap-2 hover:text-brand-teal-600 transition-colors">
+              <a href="mailto:info@spotlightcircles.com" className="flex items-center gap-2 hover:text-brand-teal-600 transition-colors">
                 <Mail size={16} />
-                support@spotlightcircles.com
+                info@spotlightcircles.com
               </a>
               <div className="flex items-center gap-2">
                 <MapPin size={16} />

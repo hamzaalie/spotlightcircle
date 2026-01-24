@@ -227,21 +227,13 @@ export default function AboutPage() {
                   Built by Professionals, for Professionals
                 </h2>
                 <p className="text-lg text-gray-600 leading-relaxed mb-6">
-                  "I spent 10 years in real estate watching talented professionals
-                  struggle to build and maintain referral networks. The tools available
-                  were either too complex, too expensive, or designed for enterprise
-                  sales teams—not for the trusted professionals who power local
-                  economies.
+                  "I've spent my career working alongside talented professionals and watching how difficult it can be to build and sustain meaningful referral relationships. The tools available were often too complex, too expensive, or designed for enterprise sales teams—not for the trusted professionals who power local economies.
                 </p>
                 <p className="text-lg text-gray-600 leading-relaxed mb-6">
-                  Spotlight Circles is my answer to that problem. It's the platform I
-                  wish I had when I was building my own network. Every feature is
-                  battle-tested, every workflow is designed for speed, and every line
-                  of code prioritizes trust and transparency.
+                  Spotlight Circles is my answer to that problem. It's the platform I wish existed when I was building my own network. Every feature is practical, every workflow is designed for speed, and every line of code prioritizes trust and transparency.
                 </p>
                 <p className="text-lg text-gray-600 leading-relaxed">
-                  If you're a professional who believes in the power of relationships,
-                  I built this for you."
+                  If you're a professional who believes in the power of relationships, I built this for you."
                 </p>
                 <div className="mt-6 pt-6 border-t border-gray-200">
                   <p className="text-gray-900 font-semibold text-lg">Spotlight Circles Team</p>

@@ -14,34 +14,51 @@ export async function GET(req: NextRequest) {
 
     // Build where clause
     const where: any = {}
+    const andConditions: any[] = []
 
+    // Profession filter - use contains for flexible matching
     if (profession && profession !== "all") {
-      where.profession = profession
+      andConditions.push({
+        profession: {
+          contains: profession,
+          mode: "insensitive",
+        }
+      })
     }
 
     if (state && state !== "all") {
-      where.state = state
+      andConditions.push({ state: state })
     }
 
     if (city) {
-      where.city = {
-        contains: city,
-        mode: "insensitive",
-      }
+      andConditions.push({
+        city: {
+          contains: city,
+          mode: "insensitive",
+        }
+      })
     }
 
     if (zipCode) {
-      where.zipCode = zipCode
+      andConditions.push({ zipCode: zipCode })
     }
 
+    // Search across multiple fields
     if (search) {
-      where.OR = [
-        { firstName: { contains: search, mode: "insensitive" } },
-        { lastName: { contains: search, mode: "insensitive" } },
-        { profession: { contains: search, mode: "insensitive" } },
-        { companyName: { contains: search, mode: "insensitive" } },
-        { services: { contains: search, mode: "insensitive" } },
-      ]
+      andConditions.push({
+        OR: [
+          { firstName: { contains: search, mode: "insensitive" } },
+          { lastName: { contains: search, mode: "insensitive" } },
+          { profession: { contains: search, mode: "insensitive" } },
+          { companyName: { contains: search, mode: "insensitive" } },
+          { services: { hasSome: [search] } },
+          { biography: { contains: search, mode: "insensitive" } },
+        ]
+      })
+    }
+
+    if (andConditions.length > 0) {
+      where.AND = andConditions
     }
 
     const professionals = await prisma.profile.findMany({
@@ -50,6 +67,11 @@ export async function GET(req: NextRequest) {
         user: {
           select: {
             id: true,
+            subscription: {
+              select: {
+                status: true,
+              },
+            },
           },
         },
       },

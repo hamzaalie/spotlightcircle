@@ -44,30 +44,32 @@ export default function PricingPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 
         {/* Setup Fee Banner */}
-        <Card className="mb-12 bg-gradient-to-r from-purple-50 to-blue-50 border-brand-teal-200">
-          <CardContent className="pt-6">
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-16 h-16 bg-brand-teal-100 rounded-full flex items-center justify-center">
-                <span className="text-3xl">💎</span>
+        <div className="max-w-5xl mx-auto mb-12">
+          <Card className="bg-gradient-to-r from-purple-50 to-blue-50 border-brand-teal-200">
+            <CardContent className="pt-6">
+              <div className="flex items-start gap-4">
+                <div className="flex-shrink-0 w-16 h-16 bg-brand-teal-100 rounded-full flex items-center justify-center">
+                  <span className="text-3xl">💎</span>
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-2xl font-bold text-brand-teal-900 mb-2">
+                    One-Time Setup Fee: $19.95
+                  </h3>
+                  <p className="text-brand-teal-700">
+                    New members pay a one-time $19.95 setup fee to join our exclusive network. 
+                    This ensures we maintain a community of serious, committed professionals 
+                    who are invested in building quality partnerships.
+                  </p>
+                </div>
               </div>
-              <div className="flex-1">
-                <h3 className="text-2xl font-bold text-brand-teal-900 mb-2">
-                  One-Time Setup Fee: $19.95
-                </h3>
-                <p className="text-brand-teal-700">
-                  New members pay a one-time $19.95 setup fee to join our exclusive network. 
-                  This ensures we maintain a community of serious, committed professionals 
-                  who are invested in building quality partnerships.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        </div>
 
         {/* Pricing Plans */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-16">
           {/* Monthly Plan */}
-          <Card className="hover:shadow-xl transition-shadow">
+          <Card className="hover:shadow-xl transition-shadow flex flex-col">
             <CardHeader>
               <CardTitle className="text-2xl">Monthly Plan</CardTitle>
               <CardDescription>Perfect for getting started</CardDescription>
@@ -75,11 +77,14 @@ export default function PricingPage() {
                 <span className="text-5xl font-bold text-gray-900">$9.95</span>
                 <span className="text-gray-600 ml-2">/month</span>
               </div>
+              <p className="text-sm text-gray-600 mt-2 invisible">
+                Placeholder for alignment
+              </p>
               <div className="mt-3 text-lg font-bold text-purple-700 bg-purple-50 px-4 py-2 rounded-lg border border-purple-200">
                 + $19.95 one-time setup fee
               </div>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-6 flex-1 flex flex-col">
               <ul className="space-y-4">
                 {[
                   "Unlimited partner invitations",
@@ -98,19 +103,21 @@ export default function PricingPage() {
                 ))}
               </ul>
 
-              <Link href="/auth/signup">
-                <Button className="w-full bg-gray-900 hover:bg-gray-800 text-lg py-6 mt-8">
-                  Get Started
-                </Button>
-              </Link>
-              <p className="text-xs text-center text-gray-500 mt-3">
-                Cancel anytime
-              </p>
+              <div className="mt-auto pt-6">
+                <Link href="/auth/signup">
+                  <Button className="w-full bg-gray-900 hover:bg-gray-800 text-lg py-6">
+                    Get Started
+                  </Button>
+                </Link>
+                <p className="text-xs text-center text-gray-500 mt-3">
+                  Cancel anytime
+                </p>
+              </div>
             </CardContent>
           </Card>
 
           {/* Annual Plan */}
-          <Card className="border-2 border-brand-teal-500 relative hover:shadow-xl transition-shadow">
+          <Card className="border-2 border-brand-teal-500 relative hover:shadow-xl transition-shadow flex flex-col">
             <div className="absolute -top-4 left-1/2 -translate-x-1/2">
               <span className="bg-brand-teal-500 text-white text-sm font-semibold px-4 py-1.5 rounded-full">
                 BEST VALUE - Save $19.45
@@ -130,7 +137,7 @@ export default function PricingPage() {
                 + $19.95 one-time setup fee
               </div>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-6 flex-1 flex flex-col">
               <ul className="space-y-4">
                 {[
                   "All Monthly Plan features",
@@ -138,8 +145,6 @@ export default function PricingPage() {
                   "Priority support",
                   "Early access to new features",
                   "Advanced analytics",
-                  "Partner gap analysis",
-                  "Client forecasting",
                   "Automated follow-ups",
                 ].map((feature, idx) => (
                   <li key={idx} className="flex items-start gap-3">
@@ -149,14 +154,16 @@ export default function PricingPage() {
                 ))}
               </ul>
 
-              <Link href="/auth/signup">
-                <Button className="w-full bg-brand-gold-400 hover:bg-brand-gold-500 text-lg py-6 mt-8">
-                  Get Started - Save $19.45
-                </Button>
-              </Link>
-              <p className="text-xs text-center text-gray-500 mt-3">
-                Cancel anytime
-              </p>
+              <div className="mt-auto pt-6">
+                <Link href="/auth/signup">
+                  <Button className="w-full bg-brand-gold-400 hover:bg-brand-gold-500 text-lg py-6">
+                    Get Started - Save $19.45
+                  </Button>
+                </Link>
+                <p className="text-xs text-center text-gray-500 mt-3">
+                  Cancel anytime
+                </p>
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -241,15 +248,6 @@ export default function PricingPage() {
               <p className="text-gray-600">
                 We accept all major credit cards (Visa, Mastercard, American Express, Discover) 
                 through our secure payment processor, Stripe.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-semibold text-lg text-gray-900 mb-2">
-                Can I cancel my subscription?
-              </h3>
-              <p className="text-gray-600">
-                Yes, you can cancel your subscription at any time from your account settings. You'll continue to have access until the end of your current billing period.
               </p>
             </div>
 
