@@ -202,22 +202,35 @@ export default function HomePage() {
     <div className="min-h-screen bg-white">
       <PublicNav />
 
-      {/* Hero Banner Section */}
+      {/* Hero Video Section */}
+      <section className="relative pt-16 lg:pt-20">
+        <div className="w-full">
+          <video
+            className="w-full h-auto object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+          >
+            <source src="/images/Lovable App.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </section>
+
+      {/* Hero Banner Section - COMMENTED OUT
       <section className="relative pt-24 pb-16 lg:pt-28 lg:pb-20 overflow-hidden bg-gradient-to-br from-brand-teal-50 to-brand-gold-50">
-        {/* Dotted Background Pattern */}
         <div className="absolute inset-0" style={{
           backgroundImage: 'radial-gradient(circle, rgba(74, 144, 164, 0.15) 2px, transparent 2px)',
           backgroundSize: '50px 50px'
         }}></div>
 
-        {/* Floating Shapes */}
         <div className="absolute top-20 left-20 w-32 h-32 bg-brand-teal-200/40 rounded-full blur-3xl"></div>
         <div className="absolute top-40 right-40 w-48 h-48 bg-brand-gold-200/40 rounded-full blur-3xl"></div>
         <div className="absolute bottom-32 left-1/3 w-40 h-40 bg-brand-teal-100/40 rounded-full blur-3xl"></div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-[60%_40%] gap-12 lg:gap-8 items-center">
-            {/* Left Side - Featured Professional */}
             <div className="order-2 lg:order-1">
               <div className="inline-block mb-8">
                 <span className="text-xs font-semibold text-brand-teal-600 bg-brand-teal-500/10 px-5 py-2.5 rounded-full border border-brand-teal-500/30 uppercase tracking-wider">
@@ -237,7 +250,6 @@ export default function HomePage() {
                 Generate referrals through trusted, non-competing partners – without the cost of expensive advertising.
               </p>
 
-              {/* Featured Professional Card - Rotating */}
               <div className="bg-white border border-gray-200 rounded-2xl p-5 max-w-lg shadow-lg transition-all duration-500">
                 <div className="flex items-center justify-between gap-6">
                   <div className="flex items-center gap-4">
@@ -286,9 +298,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Side - Animated Circle Formation with Photos */}
             <div className="order-1 lg:order-2 relative h-[450px] lg:h-[550px] flex items-center justify-center">
-              {/* SVG Layer for Dotted Lines */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
                 {circleProfessionals.map((_, index) => {
                   const angle = (index * 360) / 6 - 90
@@ -317,7 +327,6 @@ export default function HomePage() {
               </svg>
 
               {circleProfessionals.map((professional, index) => {
-                // Calculate circle position for 6 professionals
                 const angle = (index * 360) / 6
                 const radius = 180
                 const x = Math.cos((angle - 90) * (Math.PI / 180)) * radius
@@ -351,7 +360,6 @@ export default function HomePage() {
                 )
               })}
 
-              {/* Center Circle with Photo */}
               <div 
                 className="absolute z-20 bg-white rounded-full shadow-2xl p-2 transition-all duration-1000 w-28 h-28 lg:w-36 lg:h-36"
                 style={{
@@ -366,16 +374,15 @@ export default function HomePage() {
                     alt="Host" 
                     className="w-full h-full object-cover object-center"
                   />
-                  {/* Live Indicator */}
                   <div className="absolute bottom-1 right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
                 </div>
-                {/* Pulse Ring behind center */}
                 <div className="absolute inset-0 rounded-full border-2 border-brand-teal-200 animate-ping opacity-20 -z-10"></div>
               </div>
             </div>
           </div>
         </div>
       </section>
+      END Hero Banner Section - COMMENTED OUT */}
 
       {/* Why Referrals Section */}
       <section className="py-20 lg:py-32 bg-gray-50">
