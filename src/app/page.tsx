@@ -204,7 +204,7 @@ export default function HomePage() {
 
       {/* Hero Video Section */}
       <section className="relative pt-20 lg:pt-24 pb-16 lg:pb-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[95rem] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-[2rem] overflow-hidden shadow-xl">
             <video
               className="w-full h-auto object-cover"
