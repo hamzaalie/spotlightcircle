@@ -203,18 +203,20 @@ export default function HomePage() {
       <PublicNav />
 
       {/* Hero Video Section */}
-      <section className="relative pt-16 lg:pt-20">
-        <div className="w-full">
-          <video
-            className="w-full h-auto object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-          >
-            <source src="/images/Lovable App.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+      <section className="relative pt-20 lg:pt-24 pb-16 lg:pb-20 bg-gradient-to-b from-gray-900 to-gray-800">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl overflow-hidden shadow-2xl">
+            <video
+              className="w-full h-auto object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+            >
+              <source src="/images/Lovable App V2.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
         </div>
       </section>
 
