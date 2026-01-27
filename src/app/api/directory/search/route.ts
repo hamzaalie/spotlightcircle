@@ -81,9 +81,22 @@ export async function GET(req: NextRequest) {
       take: 100,
     })
 
+    // Sort to prioritize Spotlight Members (active subscriptions) first
+    const sortedProfessionals = professionals.sort((a, b) => {
+      const aIsSubscribed = a.user?.subscription?.status === 'active'
+      const bIsSubscribed = b.user?.subscription?.status === 'active'
+      
+      // Members first
+      if (aIsSubscribed && !bIsSubscribed) return -1
+      if (!aIsSubscribed && bIsSubscribed) return 1
+      
+      // Within same subscription status, sort by createdAt desc
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    })
+
     return NextResponse.json({
-      professionals,
-      count: professionals.length,
+      professionals: sortedProfessionals,
+      count: sortedProfessionals.length,
     })
   } catch (error: any) {
     console.error("Directory search error:", error)
