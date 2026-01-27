@@ -203,7 +203,7 @@ export default function HomePage() {
       <PublicNav />
 
       {/* Hero Video Section */}
-      <section className="relative pt-28 lg:pt-32 pb-16 lg:pb-20 bg-white">
+      <section className="relative pt-28 lg:pt-32 pb-28 lg:pb-32 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-[2rem] overflow-hidden shadow-xl">
             <video
