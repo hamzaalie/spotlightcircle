@@ -83,8 +83,8 @@ export async function GET(req: NextRequest) {
 
     // Sort to prioritize Spotlight Members (active subscriptions) first
     const sortedProfessionals = professionals.sort((a, b) => {
-      const aIsSubscribed = a.user?.subscription?.status === 'active'
-      const bIsSubscribed = b.user?.subscription?.status === 'active'
+      const aIsSubscribed = a.user?.subscription?.status === 'ACTIVE'
+      const bIsSubscribed = b.user?.subscription?.status === 'ACTIVE'
       
       // Members first
       if (aIsSubscribed && !bIsSubscribed) return -1
