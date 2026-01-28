@@ -19,18 +19,24 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
         onClick={() => setIsOpen(!isOpen)}
         className="w-full p-6 text-left flex items-start justify-between gap-4"
       >
-        <h3 className="text-lg font-bold text-gray-900 flex-1 whitespace-nowrap overflow-hidden text-ellipsis">{question}</h3>
+        <h3 className="text-lg font-bold text-gray-900 flex-1">{question}</h3>
         <ChevronDown
           className={`w-5 h-5 text-brand-teal-400 flex-shrink-0 mt-1 transition-transform ${
             isOpen ? "rotate-180" : ""
           }`}
         />
       </button>
-      {isOpen && (
-        <div className="px-6 pb-6">
-          <p className="text-gray-600 leading-relaxed">{answer}</p>
+      <div 
+        className={`grid transition-all duration-300 ease-in-out ${
+          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="px-6 pb-6">
+            <p className="text-gray-600 leading-relaxed">{answer}</p>
+          </div>
         </div>
-      )}
+      </div>
     </div>
   )
 }
@@ -366,8 +372,8 @@ export default function ContactPage() {
               answer="Most professionals send their first referral within 7 days of onboarding. Our AI partner matching helps you identify high-quality connections immediately, and our templates make introductions fast."
             />
             <FAQItem 
-              question="Cancel anytime"
-              answer="If it's not the right fit, feel free to cancel anytime."
+              question="Can I cancel my subscription anytime?"
+              answer="Yes! There are no long-term contracts. If it's not the right fit, feel free to cancel anytime with no hidden fees."
             />
             <FAQItem 
               question="Can I invite partners who aren't using Spotlight Circles?"
