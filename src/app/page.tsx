@@ -213,7 +213,7 @@ export default function HomePage() {
               loop
               playsInline
             >
-              <source src="/images/Lovable App V2.mp4" type="video/mp4" />
+              <source src="/images/Homepage Video v.03.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           </div>
@@ -386,54 +386,7 @@ export default function HomePage() {
       </section>
       END Hero Banner Section - COMMENTED OUT */}
 
-      {/* Why Referrals Section */}
-      <section className="py-20 lg:py-32 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            {/* Left - Visual */}
-            <div className="relative">
-              <div className="relative bg-gradient-to-br from-brand-teal-50 to-brand-gold-50 rounded-3xl p-12 border border-gray-200 shadow-xl">
-                <div className="aspect-[4/3] bg-gradient-to-br from-brand-teal-100 to-brand-gold-100 rounded-2xl flex items-center justify-center">
-                  <TrendingUp className="w-32 h-32 text-brand-teal-500/50" />
-                </div>
-              </div>
-              {/* Floating badges */}
-              <div className="absolute -top-4 -right-4 bg-brand-teal-500 text-white px-6 py-3 rounded-full text-sm font-bold shadow-lg">
-                5X EFFECTIVE
-              </div>
-              <div className="absolute -bottom-4 -left-4 bg-brand-gold-500 text-white px-6 py-3 rounded-full text-sm font-bold shadow-lg">
-                NO AD SPEND
-              </div>
-            </div>
-
-            {/* Right - Content */}
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Why Referrals?
-              </h2>
-
-              <h3 className="text-2xl md:text-3xl font-bold mb-6 leading-relaxed">
-                <span className="text-brand-teal-600">Plain and Simple...</span>
-                <br />
-                Referrals Are <span className="text-brand-teal-600">5X More Effective</span> Than Ads
-              </h3>
-
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                Our AI platform makes referrals effortless—no work and, no ad spend.
-              </p>
-
-              <Link href="/auth/signup">
-                <Button className="bg-brand-gold-400 hover:bg-brand-gold-500 text-white px-8 py-6 rounded-full">
-                  Get Started
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Effortlessly Increase Client Reach Section */}
+      {/* Grow Your Reach Section */}
       <section className="py-24 bg-gray-50 relative overflow-hidden">
         {/* Subtle Background Patterns */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
@@ -444,10 +397,10 @@ export default function HomePage() {
               <BarChart3 className="w-6 h-6 text-brand-teal-600" />
             </div>
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
-              Effortlessly Increase Client Reach
+              Grow Your Reach—Without Ads
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Leverage the power of collective networks to exponentially grow your exposure without spending a dime on ads.
+              Turn the clients you already have into exponential growth<br />by connecting with trusted professionals.
             </p>
           </div>
 
@@ -464,10 +417,10 @@ export default function HomePage() {
                 </div>
                 <div className="pt-2">
                   <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    Start with 1,000 Clients
+                    Start With Your Clients
                   </h3>
                   <p className="text-gray-600 text-lg leading-relaxed">
-                    Your existing client base is your foundation. You start with what you already have.
+                    You already serve 1,000 trusted clients.<br />That's your foundation.
                   </p>
                 </div>
               </div>
@@ -484,10 +437,10 @@ export default function HomePage() {
                 </div>
                 <div className="pt-2">
                   <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    Add One Trusted Partner
+                    Add One Trusted Professional
                   </h3>
                   <p className="text-gray-600 text-lg leading-relaxed">
-                    Partner with a peer who has 1,000 clients. Now you both share exposure to <span className="font-bold text-brand-teal-600 bg-brand-teal-50 px-1 rounded">2,000 clients</span>.
+                    They bring their 1,000 clients.<br />Now you both reach <span className="font-bold text-brand-teal-600 bg-brand-teal-50 px-1 rounded">2,000</span>.
                   </p>
                 </div>
               </div>
@@ -504,12 +457,22 @@ export default function HomePage() {
                 </div>
                 <div className="pt-2">
                   <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    Connect with Nine More
+                    Build a Circle of 10
                   </h3>
                   <p className="text-gray-600 text-lg leading-relaxed">
-                    Scale your circle to 10 professionals. Your collective reach explodes to <span className="font-bold text-brand-teal-600 bg-brand-teal-50 px-1 rounded">10,000 clients</span>.
+                    Ten trusted professionals.<br /><span className="font-bold text-brand-teal-600 bg-brand-teal-50 px-1 rounded">10,000 shared clients</span>.
                   </p>
                 </div>
+              </div>
+
+              {/* Tagline */}
+              <div className="mt-8 pt-6 border-t border-gray-200">
+                <h4 className="text-2xl font-bold text-gray-900 mb-2">
+                  That's the Power of Spotlight Circles
+                </h4>
+                <p className="text-gray-600 text-lg">
+                  Real trust. Real referrals. No advertising.
+                </p>
               </div>
             </div>
 
@@ -801,41 +764,21 @@ xl font-bold text-gray-900 mb-4 text-center">
       {/* CTA Section */}
       <section className="py-20 lg:py-32 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative bg-gradient-to-r from-brand-teal-50 to-brand-gold-50 rounded-3xl p-12 lg:p-16 border border-gray-200 overflow-hidden">
-            {/* Background shapes */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-brand-teal-100/40 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-brand-gold-100/40 rounded-full blur-3xl"></div>
+          <div className="text-center">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              Create Your First Circle Today
+            </h2>
 
-            <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <div className="inline-block mb-6">
-                  <span className="text-sm font-semibold text-brand-teal-400 bg-brand-teal-500/10 px-4 py-2 rounded-full border border-brand-teal-500/20">
-                    START GROWING TODAY
-                  </span>
-                </div>
+            <p className="text-lg text-gray-600 mb-8 leading-relaxed max-w-2xl mx-auto">
+              Connect with trusted professionals, grow your referral network, and watch your business thrive—all without expensive advertising.
+            </p>
 
-                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                  Create your first circle today
-                </h2>
-
-                <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                  Connect with trusted professionals, grow your referral network, and watch your business thrive—all without expensive advertising.
-                </p>
-
-                <Link href="/auth/signup">
-                  <Button className="bg-brand-gold-400 hover:bg-brand-gold-500 text-white px-8 py-6 rounded-full text-lg">
-                    Get Started Now
-                    <ArrowRight className="ml-2 w-5 h-5" />
-                  </Button>
-                </Link>
-              </div>
-
-              <div className="relative hidden lg:block">
-                <div className="aspect-square bg-gradient-to-br from-brand-teal-100 to-brand-gold-100 rounded-3xl flex items-center justify-center border border-gray-200">
-                  <Users className="w-32 h-32 text-brand-teal-500/70" />
-                </div>
-              </div>
-            </div>
+            <Link href="/auth/signup">
+              <Button className="bg-brand-gold-400 hover:bg-brand-gold-500 text-white px-8 py-6 rounded-full text-lg">
+                Get Started Now
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -857,7 +800,7 @@ xl font-bold text-gray-900 mb-4 text-center">
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             {faqs.map((faq, index) => (
               <FAQItem key={index} question={faq.question} answer={faq.answer} />
             ))}

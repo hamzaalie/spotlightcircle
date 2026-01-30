@@ -8,7 +8,7 @@ export function PublicFooter() {
     product: [
       { name: "Features", href: "/#features" },
       { name: "How It Works", href: "/#how-it-works" },
-      { name: "Pricing", href: "/auth/signup" },
+      { name: "Pricing", href: "/pricing" },
     ],
     company: [
       { name: "About Us", href: "/about" },

@@ -366,7 +366,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             <FAQItem 
               question="How quickly can I start receiving referrals?"
               answer="Most professionals send their first referral within 7 days of onboarding. Our AI partner matching helps you identify high-quality connections immediately, and our templates make introductions fast."
