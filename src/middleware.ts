@@ -2,20 +2,30 @@ import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
 
 export default auth(async (req) => {
-  const isLoggedIn = !!req.auth
-  const userId = req.auth?.user?.id
+  // More robust check - user must have an actual user object with an id
+  const user = req.auth?.user
+  const isLoggedIn = !!(user && user.id)
+  const userId = user?.id
   const { pathname } = req.nextUrl
 
-  // Check if user has a profile (only if logged in)
-  let hasProfile = false
-  if (isLoggedIn && userId) {
-    // In middleware, we can't easily query DB, so we'll rely on profile route protection
-    // The onboarding page will check and redirect if profile exists
-    hasProfile = false // Will be checked on the page level
+  // Protect admin routes FIRST - redirect to signin if not logged in, or show unauthorized
+  if (pathname.startsWith('/admin')) {
+    if (!isLoggedIn) {
+      // Not logged in - redirect to signin with return URL
+      const signInUrl = new URL('/auth/signin', req.url)
+      signInUrl.searchParams.set('callbackUrl', pathname)
+      return NextResponse.redirect(signInUrl)
+    }
+    if (user?.role !== 'ADMIN') {
+      // Logged in but not admin - redirect to unauthorized page
+      return NextResponse.redirect(new URL('/unauthorized', req.url))
+    }
+    // User is admin, allow access
+    return NextResponse.next()
   }
 
   // Public routes
-  const publicRoutes = ['/', '/auth/signin', '/auth/signup', '/p/', '/r/']
+  const publicRoutes = ['/', '/auth/signin', '/auth/signup', '/p/', '/r/', '/unauthorized']
   const isPublicRoute = publicRoutes.some(route => pathname.startsWith(route))
 
   // Allow payment pages for authenticated users
@@ -39,27 +49,10 @@ export default auth(async (req) => {
     return NextResponse.redirect(signInUrl)
   }
 
-  // Protect admin routes - redirect to signin if not logged in, or show unauthorized
-  if (pathname.startsWith('/admin')) {
-    // Check if user is actually authenticated with a valid user ID
-    const isAuthenticated = isLoggedIn && req.auth?.user?.id
-    
-    if (!isAuthenticated) {
-      // Not logged in - redirect to signin with return URL
-      const signInUrl = new URL('/auth/signin', req.url)
-      signInUrl.searchParams.set('callbackUrl', pathname)
-      return NextResponse.redirect(signInUrl)
-    }
-    if (req.auth?.user?.role !== 'ADMIN') {
-      // Logged in but not admin - redirect to unauthorized page
-      return NextResponse.redirect(new URL('/unauthorized', req.url))
-    }
-  }
-
   // Redirect authenticated users away from auth pages
   if (isLoggedIn && pathname.startsWith('/auth/')) {
     // Redirect admins directly to admin panel
-    if (req.auth?.user?.role === 'ADMIN') {
+    if (user?.role === 'ADMIN') {
       return NextResponse.redirect(new URL('/admin', req.url))
     }
     
