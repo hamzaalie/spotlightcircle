@@ -41,7 +41,10 @@ export default auth(async (req) => {
 
   // Protect admin routes - redirect to signin if not logged in, or show unauthorized
   if (pathname.startsWith('/admin')) {
-    if (!isLoggedIn) {
+    // Check if user is actually authenticated with a valid user ID
+    const isAuthenticated = isLoggedIn && req.auth?.user?.id
+    
+    if (!isAuthenticated) {
       // Not logged in - redirect to signin with return URL
       const signInUrl = new URL('/auth/signin', req.url)
       signInUrl.searchParams.set('callbackUrl', pathname)
