@@ -2,7 +2,6 @@ import NextAuth from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
 import { PrismaAdapter } from "@auth/prisma-adapter"
 import { prisma } from "@/lib/prisma"
-import { verifyPassword } from "@/lib/auth"
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   adapter: PrismaAdapter(prisma) as any,
@@ -39,7 +38,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           return null
         }
 
-        const isPasswordValid = await verifyPassword(
+        // Dynamically import bcryptjs to avoid Edge Runtime issues
+        const bcrypt = await import('bcryptjs')
+        const isPasswordValid = await bcrypt.compare(
           credentials.password as string,
           user.password
         )
