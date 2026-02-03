@@ -8,6 +8,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   session: {
     strategy: "jwt",
   },
+  trustHost: true,
   pages: {
     signIn: "/auth/signin",
     signOut: "/auth/signout",
@@ -21,39 +22,44 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) {
+        try {
+          if (!credentials?.email || !credentials?.password) {
+            return null
+          }
+
+          const user = await prisma.user.findUnique({
+            where: {
+              email: credentials.email as string,
+            },
+            include: {
+              profile: true,
+            },
+          })
+
+          if (!user) {
+            return null
+          }
+
+          // Dynamically import bcryptjs to avoid Edge Runtime issues
+          const bcrypt = await import('bcryptjs')
+          const isPasswordValid = await bcrypt.compare(
+            credentials.password as string,
+            user.password
+          )
+
+          if (!isPasswordValid) {
+            return null
+          }
+
+          return {
+            id: user.id,
+            email: user.email,
+            role: user.role,
+            hasProfile: !!user.profile,
+          }
+        } catch (error) {
+          console.error("Auth error:", error)
           return null
-        }
-
-        const user = await prisma.user.findUnique({
-          where: {
-            email: credentials.email as string,
-          },
-          include: {
-            profile: true,
-          },
-        })
-
-        if (!user) {
-          return null
-        }
-
-        // Dynamically import bcryptjs to avoid Edge Runtime issues
-        const bcrypt = await import('bcryptjs')
-        const isPasswordValid = await bcrypt.compare(
-          credentials.password as string,
-          user.password
-        )
-
-        if (!isPasswordValid) {
-          return null
-        }
-
-        return {
-          id: user.id,
-          email: user.email,
-          role: user.role,
-          hasProfile: !!user.profile,
         }
       },
     }),
