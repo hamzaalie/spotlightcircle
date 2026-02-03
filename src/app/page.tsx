@@ -386,149 +386,103 @@ export default function HomePage() {
       </section>
       END Hero Banner Section - COMMENTED OUT */}
 
-      {/* Grow Your Reach Section */}
+      {/* Video Section 1: Get More Referrals */}
       <section className="py-24 bg-gray-50 relative overflow-hidden">
         {/* Subtle Background Patterns */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          {/* Pre-Video Content */}
           <div className="text-center mb-16">
-            <div className="inline-flex items-center justify-center p-2 mb-4 bg-brand-teal-50 rounded-xl">
-              <BarChart3 className="w-6 h-6 text-brand-teal-600" />
-            </div>
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
-              Grow Your Reach—Without Ads
+              Get More Referrals — Without Spending on Ads
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Turn the clients you already have into exponential growth<br />by connecting with trusted professionals.
+              Connect with trusted professionals and grow through shared clients.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* Video */}
+          <div className="max-w-4xl mx-auto mb-16">
+            <div className="relative rounded-2xl shadow-2xl overflow-hidden aspect-video bg-gray-900">
+              <video 
+                className="w-full h-full object-cover"
+                controls
+                preload="metadata"
+                poster="/images/video-poster.jpg"
+              >
+                <source src="/images/circles V3.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+
+          {/* Post-Video Content */}
+          <div className="text-center max-w-3xl mx-auto">
+            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
+              Turn relationships into referrals automatically.
+            </h3>
             
-            {/* Left Column: The Steps */}
-            <div className="space-y-10">
-              {/* Step 1 */}
-              <div className="flex gap-6">
-                <div className="flex-shrink-0">
-                  <div className="w-14 h-14 rounded-2xl bg-white border border-gray-200 shadow-lg flex items-center justify-center text-brand-teal-600">
-                    <Users className="w-7 h-7" />
-                  </div>
-                </div>
-                <div className="pt-2">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    Start With Your Clients
-                  </h3>
-                  <p className="text-gray-600 text-lg leading-relaxed">
-                    You already serve 1,000 trusted clients.<br />That's your foundation.
-                  </p>
-                </div>
-              </div>
-
-              {/* Connecting Line */}
-              <div className="w-0.5 h-8 bg-gray-200 ml-7 -my-4"></div>
-
-              {/* Step 2 */}
-              <div className="flex gap-6">
-                <div className="flex-shrink-0">
-                  <div className="w-14 h-14 rounded-2xl bg-brand-teal-50 border border-brand-teal-100 shadow-lg flex items-center justify-center text-brand-teal-600">
-                    <UserPlus className="w-7 h-7" />
-                  </div>
-                </div>
-                <div className="pt-2">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    Add One Trusted Professional
-                  </h3>
-                  <p className="text-gray-600 text-lg leading-relaxed">
-                    They bring their 1,000 clients.<br />Now you both reach <span className="font-bold text-brand-teal-600 bg-brand-teal-50 px-1 rounded">2,000</span>.
-                  </p>
-                </div>
-              </div>
-
-              {/* Connecting Line */}
-              <div className="w-0.5 h-8 bg-gray-200 ml-7 -my-4"></div>
-
-              {/* Step 3 */}
-              <div className="flex gap-6">
-                <div className="flex-shrink-0">
-                  <div className="w-14 h-14 rounded-2xl bg-brand-teal-600 shadow-xl shadow-brand-teal-600/20 flex items-center justify-center text-white">
-                    <Share2 className="w-7 h-7" />
-                  </div>
-                </div>
-                <div className="pt-2">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    Build a Circle of 10
-                  </h3>
-                  <p className="text-gray-600 text-lg leading-relaxed">
-                    Ten trusted professionals.<br /><span className="font-bold text-brand-teal-600 bg-brand-teal-50 px-1 rounded">10,000 shared clients</span>.
-                  </p>
-                </div>
-              </div>
-
-              {/* Tagline */}
-              <div className="mt-8 pt-6 border-t border-gray-200">
-                <h4 className="text-2xl font-bold text-gray-900 mb-2">
-                  That's the Power of Spotlight Circles
-                </h4>
-                <p className="text-gray-600 text-lg">
-                  Real trust. Real referrals. No advertising.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Column: The Visual Graph */}
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-tr from-brand-teal-100/50 to-brand-gold-100/50 rounded-3xl transform rotate-3 scale-105 opacity-50 blur-sm"></div>
+            <div className="space-y-4">
+              <button className="w-full sm:w-auto px-8 py-4 bg-brand-teal-600 hover:bg-brand-teal-700 text-white text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+                Build My Referral Circle
+              </button>
               
-              <div className="relative bg-white rounded-3xl p-8 md:p-10 shadow-2xl border border-gray-100">
-                <div className="mb-8 text-center border-b border-gray-100 pb-6">
-                  <h4 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">Total Exposure</h4>
-                  <div className="text-4xl font-extrabold text-gray-900">
-                    From 1,000 to <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal-600 to-brand-gold-600">10,000</span>
-                  </div>
-                  <div className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">
-                    <TrendingUp className="w-3 h-3" />
-                    <span>10x Growth Potential</span>
-                  </div>
-                </div>
-
-                {/* Bar Chart Visualization */}
-                <div className="flex items-end justify-center gap-4 md:gap-8 h-64 w-full px-4">
-                  
-                  {/* Bar 1 */}
-                  <div className="flex flex-col items-center gap-2 group w-1/3">
-                    <span className="text-gray-500 font-bold mb-1 group-hover:text-brand-teal-600 transition-colors">1k</span>
-                    <div className="w-full bg-gray-200 rounded-t-xl h-16 group-hover:bg-brand-teal-200 transition-all duration-500 relative overflow-hidden">
-                    </div>
-                    <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide">You</span>
-                  </div>
-
-                  {/* Bar 2 */}
-                  <div className="flex flex-col items-center gap-2 group w-1/3">
-                    <span className="text-gray-600 font-bold mb-1 group-hover:text-brand-teal-600 transition-colors">2k</span>
-                    <div className="w-full bg-brand-teal-300/50 rounded-t-xl h-28 group-hover:bg-brand-teal-300 transition-all duration-500 relative overflow-hidden">
-                    </div>
-                    <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide">+ Partner</span>
-                  </div>
-
-                  {/* Bar 3 */}
-                  <div className="flex flex-col items-center gap-2 group w-1/3">
-                    <span className="text-brand-teal-700 font-bold text-xl mb-1 drop-shadow-sm">10k</span>
-                    <div className="w-full bg-gradient-to-t from-brand-teal-600 to-brand-teal-400 rounded-t-xl h-56 shadow-lg shadow-brand-teal-500/30 relative overflow-hidden">
-                    </div>
-                    <span className="text-xs font-bold text-brand-teal-700 uppercase tracking-wide">Full Circle</span>
-                  </div>
-
-                </div>
-
-                <div className="mt-8 pt-6 border-t border-gray-100 text-center">
-                  <p className="text-gray-500 text-sm">
-                    Estimated client exposures based on average network size.
-                  </p>
-                </div>
-              </div>
+              <p className="text-gray-500 text-sm">
+                No ads. No selling. Just trusted referrals.
+              </p>
             </div>
+          </div>
+        </div>
+      </section>
 
+      {/* Video Section 2: Grow Your Business */}
+      <section className="py-24 bg-white relative overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+          <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-brand-teal-500/5 blur-3xl"></div>
+          <div className="absolute top-[20%] -right-[10%] w-[40%] h-[60%] rounded-full bg-brand-gold-500/5 blur-3xl"></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          {/* Pre-Video Content */}
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
+              Grow Your Business Through Trusted Referrals
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Connect With Professionals Your Clients Already Know and Trust
+            </p>
+          </div>
+
+          {/* Video */}
+          <div className="max-w-4xl mx-auto mb-16">
+            <div className="relative rounded-2xl shadow-2xl overflow-hidden aspect-video bg-gray-900">
+              <video 
+                className="w-full h-full object-cover"
+                controls
+                preload="metadata"
+                poster="/images/video-poster.jpg"
+              >
+                <source src="/images/circles V3.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+
+          {/* Post-Video Content */}
+          <div className="text-center max-w-3xl mx-auto">
+            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Turn Shared Clients Into Shared Referrals
+            </h3>
+            
+            <p className="text-xl text-gray-600 mb-8">
+              Build your referral circle and start growing today.
+            </p>
+            
+            <button className="w-full sm:w-auto px-8 py-4 bg-brand-teal-600 hover:bg-brand-teal-700 text-white text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+              Start Your Circle Today
+            </button>
           </div>
         </div>
       </section>
