@@ -205,7 +205,18 @@ export default function HomePage() {
       {/* Hero Video Section */}
       <section className="relative pt-28 lg:pt-32 pb-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[2rem] overflow-hidden shadow-xl">
+          {/* Pre-Video Content */}
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
+              Get More Referrals — Without Spending on Ads
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Connect with trusted professionals and grow through shared clients.
+            </p>
+          </div>
+
+          {/* Video */}
+          <div className="rounded-[2rem] overflow-hidden shadow-xl mb-12">
             <video
               className="w-full h-auto object-cover"
               autoPlay
@@ -216,6 +227,23 @@ export default function HomePage() {
               <source src="/images/Homepage Video v.03.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
+          </div>
+
+          {/* Post-Video Content */}
+          <div className="text-center max-w-3xl mx-auto">
+            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
+              Turn relationships into referrals automatically.
+            </h3>
+            
+            <div className="space-y-4">
+              <button className="w-full sm:w-auto px-8 py-4 bg-brand-teal-600 hover:bg-brand-teal-700 text-white text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+                Build My Referral Circle
+              </button>
+              
+              <p className="text-gray-500 text-sm">
+                No ads. No selling. Just trusted referrals.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -386,58 +414,8 @@ export default function HomePage() {
       </section>
       END Hero Banner Section - COMMENTED OUT */}
 
-      {/* Video Section 1: Get More Referrals */}
+      {/* Video Section: Grow Your Business */}
       <section className="py-24 bg-gray-50 relative overflow-hidden">
-        {/* Subtle Background Patterns */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Pre-Video Content */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
-              Get More Referrals — Without Spending on Ads
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Connect with trusted professionals and grow through shared clients.
-            </p>
-          </div>
-
-          {/* Video */}
-          <div className="max-w-4xl mx-auto mb-16">
-            <div className="relative rounded-2xl shadow-2xl overflow-hidden aspect-video bg-gray-900">
-              <video 
-                className="w-full h-full object-cover"
-                controls
-                preload="metadata"
-                poster="/images/video-poster.jpg"
-              >
-                <source src="/images/circles V3.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </div>
-          </div>
-
-          {/* Post-Video Content */}
-          <div className="text-center max-w-3xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
-              Turn relationships into referrals automatically.
-            </h3>
-            
-            <div className="space-y-4">
-              <button className="w-full sm:w-auto px-8 py-4 bg-brand-teal-600 hover:bg-brand-teal-700 text-white text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
-                Build My Referral Circle
-              </button>
-              
-              <p className="text-gray-500 text-sm">
-                No ads. No selling. Just trusted referrals.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Video Section 2: Grow Your Business */}
-      <section className="py-24 bg-white relative overflow-hidden">
         {/* Background decoration */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
           <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-brand-teal-500/5 blur-3xl"></div>
