@@ -62,17 +62,7 @@ export default auth(async (req) => {
     return NextResponse.redirect(onboardingUrl)
   }
 
-  // Add cache-busting headers to prevent Chrome caching issues
-  const response = NextResponse.next()
-  
-  // For HTML pages (not static assets), prevent caching
-  if (!pathname.includes('.') && !pathname.startsWith('/_next/')) {
-    response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate')
-    response.headers.set('Pragma', 'no-cache')
-    response.headers.set('Expires', '0')
-  }
-  
-  return response
+  return NextResponse.next()
 })
 
 export const config = {
