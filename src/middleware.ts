@@ -39,10 +39,17 @@ export default auth(async (req) => {
     return NextResponse.redirect(signInUrl)
   }
 
-  // Protect admin routes - block access if not logged in or not ADMIN role
+  // Protect admin routes - redirect to signin if not logged in, or show unauthorized
   if (pathname.startsWith('/admin')) {
-    if (!isLoggedIn || req.auth?.user?.role !== 'ADMIN') {
-      return NextResponse.redirect(new URL('/dashboard', req.url))
+    if (!isLoggedIn) {
+      // Not logged in - redirect to signin with return URL
+      const signInUrl = new URL('/auth/signin', req.url)
+      signInUrl.searchParams.set('callbackUrl', pathname)
+      return NextResponse.redirect(signInUrl)
+    }
+    if (req.auth?.user?.role !== 'ADMIN') {
+      // Logged in but not admin - redirect to unauthorized page
+      return NextResponse.redirect(new URL('/unauthorized', req.url))
     }
   }
 
