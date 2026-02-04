@@ -424,23 +424,24 @@ export default function HomePage() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Pre-Video Content */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
+          <div className="text-center mb-8 sm:mb-12 md:mb-16">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4 sm:mb-6 leading-tight px-2">
               Grow Your Business Through Trusted Referrals
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto px-4">
               Connect With Professionals Your Clients Already Know and Trust
             </p>
           </div>
 
           {/* Video */}
-          <div className="max-w-4xl mx-auto mb-16">
-            <div className="relative rounded-2xl shadow-2xl overflow-hidden aspect-video bg-gray-900">
+          <div className="max-w-4xl mx-auto mb-8 sm:mb-12 md:mb-16">
+            <div className="relative rounded-xl sm:rounded-2xl shadow-2xl overflow-hidden aspect-video bg-gray-900">
               <video 
                 className="w-full h-full object-cover"
-                controls
-                preload="metadata"
-                poster="/images/video-poster.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
               >
                 <source src="/images/circles V3.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
@@ -449,16 +450,16 @@ export default function HomePage() {
           </div>
 
           {/* Post-Video Content */}
-          <div className="text-center max-w-3xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <div className="text-center max-w-3xl mx-auto px-4">
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-3 sm:mb-4 leading-tight">
               Turn Shared Clients Into Shared Referrals
             </h3>
             
-            <p className="text-xl text-gray-600 mb-8">
+            <p className="text-lg sm:text-xl text-gray-600 mb-6 sm:mb-8">
               Build your referral circle and start growing today.
             </p>
             
-            <button className="w-full sm:w-auto px-8 py-4 bg-brand-teal-600 hover:bg-brand-teal-700 text-white text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+            <button className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-brand-teal-600 hover:bg-brand-teal-700 text-white text-base sm:text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
               Start Your Circle Today
             </button>
           </div>
