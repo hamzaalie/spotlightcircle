@@ -208,10 +208,10 @@ export default function HomePage() {
           {/* Pre-Video Content */}
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
-              Get More Referrals — Without Spending on Ads
+              Grow Revenues Through Referrals – Not Expensive Advertising
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Connect with trusted professionals and grow through shared clients.
+              Create Reciprocal Referrals With Trusted Professionals
             </p>
           </div>
 
@@ -232,17 +232,44 @@ export default function HomePage() {
           {/* Post-Video Content */}
           <div className="text-center max-w-3xl mx-auto">
             <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
-              Turn relationships into referrals automatically.
+              Turn Relationships Into Referrals Automatically
             </h3>
             
             <div className="space-y-4">
-              <button className="w-full sm:w-auto px-8 py-4 bg-brand-teal-600 hover:bg-brand-teal-700 text-white text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
-                Build My Referral Circle
-              </button>
+              <Link href="/auth/signup">
+                <button className="w-full sm:w-auto px-8 py-4 bg-brand-teal-600 hover:bg-brand-teal-700 text-white text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+                  Start Your Circle Today
+                </button>
+              </Link>
               
-              <p className="text-gray-500 text-sm">
-                No ads. No selling. Just trusted referrals.
+              <p className="text-gray-700 text-lg font-medium">
+                No Ads. No Selling. Just Trusted Referrals.
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* New Section 2 - Why Trusted Referrals Work Best */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-8">
+              Why Trusted Referrals Work Best
+            </h2>
+            <div className="max-w-3xl mx-auto space-y-6">
+              <div className="flex items-center justify-start gap-4 text-xl text-gray-700">
+                <CheckCircle2 className="w-8 h-8 text-brand-teal-600 flex-shrink-0" />
+                <span className="font-medium">Referrals Convert Better Than Ads</span>
+              </div>
+              <div className="flex items-center justify-start gap-4 text-xl text-gray-700">
+                <CheckCircle2 className="w-8 h-8 text-brand-teal-600 flex-shrink-0" />
+                <span className="font-medium">Trusted Professionals Share Clients Organically</span>
+              </div>
+              <div className="flex items-center justify-start gap-4 text-xl text-gray-700">
+                <CheckCircle2 className="w-8 h-8 text-brand-teal-600 flex-shrink-0" />
+                <span className="font-medium">Networks Grow Naturally Through Relationships</span>
+              </div>
             </div>
           </div>
         </div>
@@ -415,53 +442,38 @@ export default function HomePage() {
       END Hero Banner Section - COMMENTED OUT */}
 
       {/* Video Section: Grow Your Business */}
-      <section className="py-24 bg-gray-50 relative overflow-hidden">
-        {/* Background decoration */}
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-          <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-brand-teal-500/5 blur-3xl"></div>
-          <div className="absolute top-[20%] -right-[10%] w-[40%] h-[60%] rounded-full bg-brand-gold-500/5 blur-3xl"></div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="relative pt-16 pb-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Pre-Video Content */}
-          <div className="text-center mb-8 sm:mb-12 md:mb-16">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4 sm:mb-6 leading-tight px-2">
-              Grow Your Business Through Trusted Referrals
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
+              Build a Circle of Ten Professionals And Watch Your Clients Multiply
             </h2>
-            <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto px-4">
-              Connect With Professionals Your Clients Already Know and Trust
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              1,000 Clients to 10,000 Shared Clients Automatically
             </p>
           </div>
 
           {/* Video */}
-          <div className="max-w-4xl mx-auto mb-8 sm:mb-12 md:mb-16">
-            <div className="relative rounded-xl sm:rounded-2xl shadow-2xl overflow-hidden aspect-video bg-gray-900">
-              <video 
-                className="w-full h-full object-cover"
-                autoPlay
-                muted
-                loop
-                playsInline
-              >
-                <source src="/images/circles V3.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </div>
+          <div className="rounded-[2rem] overflow-hidden shadow-xl mb-12 max-w-6xl mx-auto">
+            <video 
+              className="w-full h-auto object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              style={{ maxHeight: '600px' }}
+            >
+              <source src="/images/circles V3.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
           </div>
 
           {/* Post-Video Content */}
-          <div className="text-center max-w-3xl mx-auto px-4">
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-3 sm:mb-4 leading-tight">
+          <div className="text-center max-w-3xl mx-auto">
+            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
               Turn Shared Clients Into Shared Referrals
             </h3>
-            
-            <p className="text-lg sm:text-xl text-gray-600 mb-6 sm:mb-8">
-              Build your referral circle and start growing today.
-            </p>
-            
-            <button className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-brand-teal-600 hover:bg-brand-teal-700 text-white text-base sm:text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
-              Start Your Circle Today
-            </button>
           </div>
         </div>
       </section>
@@ -489,11 +501,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Steps Container */}
-          <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
-            
-            {/* Desktop Connecting Line */}
-            <div className="hidden lg:block absolute top-12 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-brand-teal-200 via-brand-gold-200 to-brand-teal-200 -z-10"></div>
+          {/* Steps Container - 2x2 Grid */}
+          <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16 max-w-5xl mx-auto">
 
             {steps.map((step, index) => {
               const Icon = step.icon;
@@ -530,11 +539,39 @@ xl font-bold text-gray-900 mb-4 text-center">
                       ))}
                     </ul>
 
-                    {/* Result Footer */}
+                    {/* Image Display */}
                     <div className="pt-4 border-t border-gray-100 mt-auto">
-                      <div className="flex items-center justify-center gap-2 text-sm font-medium text-brand-teal-700 bg-brand-teal-50 py-2.5 px-3 rounded-lg">
-                        <TrendingUp className="w-4 h-4" strokeWidth={2} />
-                        <span className="italic">{step.result}</span>
+                      <div className="rounded-lg overflow-hidden">
+                        {step.number === 1 && (
+                          <img 
+                            src="/images/Woman looking at computer.jpg" 
+                            alt="Woman looking at computer"
+                            className="w-full h-48 object-cover"
+                          />
+                        )}
+                        {step.number === 2 && (
+                          <img 
+                            src="/images/Woman thinking about Referrals v02.jpg" 
+                            alt="Woman thinking about referrals"
+                            className="w-full h-48 object-cover"
+                          />
+                        )}
+                        {step.number === 3 && (
+                          <div className="w-full h-48 bg-gradient-to-br from-brand-teal-100 to-brand-teal-200 flex items-center justify-center">
+                            <div className="text-center p-4">
+                              <Target className="w-16 h-16 text-brand-teal-600 mx-auto mb-2" />
+                              <p className="text-brand-teal-800 font-semibold">QR Code & Link Sharing</p>
+                            </div>
+                          </div>
+                        )}
+                        {step.number === 4 && (
+                          <div className="w-full h-48 bg-gradient-to-br from-brand-gold-100 to-brand-gold-200 flex items-center justify-center">
+                            <div className="text-center p-4">
+                              <BarChart3 className="w-16 h-16 text-brand-gold-600 mx-auto mb-2" />
+                              <p className="text-brand-gold-800 font-semibold">Analytics & Tracking</p>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
                     
@@ -698,14 +735,6 @@ xl font-bold text-gray-900 mb-4 text-center">
       <section className="py-20 lg:py-32 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Create Your First Circle Today
-            </h2>
-
-            <p className="text-lg text-gray-600 mb-8 leading-relaxed max-w-2xl mx-auto">
-              Connect with trusted professionals, grow your referral network, and watch your business thrive—all without expensive advertising.
-            </p>
-
             <Link href="/auth/signup">
               <Button className="bg-brand-gold-400 hover:bg-brand-gold-500 text-white px-8 py-6 rounded-full text-lg">
                 Get Started Now
@@ -742,7 +771,7 @@ xl font-bold text-gray-900 mb-4 text-center">
           <div className="text-center mt-12">
             <Link href="/contact">
               <Button className="bg-brand-gold-400 hover:bg-brand-gold-500 text-white px-8 py-6 rounded-full">
-                Know More
+                Contact Us
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>
