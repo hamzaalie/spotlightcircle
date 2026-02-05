@@ -210,15 +210,15 @@ export default function HomePage() {
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
               Grow Revenues Through Referrals – Not Expensive Advertising
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-700 font-medium max-w-2xl mx-auto">
               Create Reciprocal Referrals With Trusted Professionals
             </p>
           </div>
 
           {/* Video */}
-          <div className="rounded-[2rem] overflow-hidden shadow-xl mb-12">
+          <div className="rounded-[2rem] overflow-hidden shadow-xl mb-12 bg-black">
             <video
-              className="w-full h-auto object-cover"
+              className="w-full h-auto"
               autoPlay
               muted
               loop
@@ -449,20 +449,19 @@ export default function HomePage() {
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
               Build a Circle of Ten Professionals And Watch Your Clients Multiply
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-700 font-medium max-w-2xl mx-auto">
               1,000 Clients to 10,000 Shared Clients Automatically
             </p>
           </div>
 
           {/* Video */}
-          <div className="rounded-[2rem] overflow-hidden shadow-xl mb-12 max-w-6xl mx-auto">
+          <div className="rounded-[2rem] overflow-hidden shadow-xl mb-12 max-w-6xl mx-auto bg-black">
             <video 
-              className="w-full h-auto object-cover"
+              className="w-full h-auto"
               autoPlay
               muted
               loop
               playsInline
-              style={{ maxHeight: '600px' }}
             >
               <source src="/images/circles V3.mp4" type="video/mp4" />
               Your browser does not support the video tag.
@@ -496,8 +495,8 @@ export default function HomePage() {
             <h3 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 tracking-tight">
               How Spotlight Circles Works
             </h3>
-            <p className="text-xl text-gray-600 leading-relaxed">
-              A simple framework designed to help you connect, grow, and succeed without the overwhelm.
+            <p className="text-xl text-gray-700 font-medium leading-relaxed">
+              A simple framework designed to help you connect, grow, and succeed effortlessly.
             </p>
           </div>
 
@@ -507,25 +506,17 @@ export default function HomePage() {
             {steps.map((step, index) => {
               const Icon = step.icon;
               return (
-                <div key={index} className="relative flex flex-col items-center group">
-                  
-                  {/* Icon Circle */}
-                  <div className="relative mb-8 transition-transform duration-300 group-hover:-translate-y-2">
-                    <div className="w-24 h-24 rounded-3xl bg-white shadow-xl shadow-brand-teal-900/10 flex items-center justify-center relative z-10 border border-gray-100 group-hover:border-brand-teal-100 group-hover:shadow-brand-teal-500/20 transition-all">
-                      <Icon className="w-10 h-10 text-brand-teal-600" strokeWidth={1.5} />
-                      
-                      {/* Number Badge */}
-                      <div className="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-brand-teal-600 text-white flex items-center justify-center font-bold text-lg shadow-lg border-4 border-white">
-                        {step.number}
-                      </div>
-                    </div>
-                  </div>
+                <div key={index} className="relative flex flex-col group">
 
                   {/* Content Card */}
-                  <div className="flex-1 w-full bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300 flex flex-col">
+                  <div className="flex-1 w-full bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300 flex flex-col relative">
                     
-                    <h4 className="text-CREATE YOUR PROFILE
-xl font-bold text-gray-900 mb-4 text-center">
+                    {/* Number Badge in Top Left */}
+                    <div className="absolute -top-3 -left-3 w-10 h-10 rounded-full bg-brand-teal-600 text-white flex items-center justify-center font-bold text-lg shadow-lg border-4 border-white">
+                      {step.number}
+                    </div>
+                    
+                    <h4 className="text-xl font-bold text-gray-900 mb-4 mt-2">
                       {step.title}
                     </h4>
                     
@@ -544,16 +535,16 @@ xl font-bold text-gray-900 mb-4 text-center">
                       <div className="rounded-lg overflow-hidden">
                         {step.number === 1 && (
                           <img 
-                            src="/images/Woman looking at computer.jpg" 
-                            alt="Woman looking at computer"
-                            className="w-full h-48 object-cover"
+                            src="/images/woman at computer.jpg" 
+                            alt="Woman at computer with Spotlight Circles"
+                            className="w-full h-auto"
                           />
                         )}
                         {step.number === 2 && (
                           <img 
                             src="/images/Woman thinking about Referrals v02.jpg" 
                             alt="Woman thinking about referrals"
-                            className="w-full h-48 object-cover"
+                            className="w-full h-auto"
                           />
                         )}
                         {step.number === 3 && (
@@ -613,7 +604,7 @@ xl font-bold text-gray-900 mb-4 text-center">
             <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
               How Clients Benefit
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-700 font-medium max-w-2xl mx-auto">
               We've streamlined the process to ensure seamless connections and reliable results.
             </p>
           </div>
