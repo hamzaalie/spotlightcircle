@@ -548,20 +548,18 @@ export default function HomePage() {
                           />
                         )}
                         {step.number === 3 && (
-                          <div className="w-full h-48 bg-gradient-to-br from-brand-teal-100 to-brand-teal-200 flex items-center justify-center">
-                            <div className="text-center p-4">
-                              <Target className="w-16 h-16 text-brand-teal-600 mx-auto mb-2" />
-                              <p className="text-brand-teal-800 font-semibold">QR Code & Link Sharing</p>
-                            </div>
-                          </div>
+                          <img 
+                            src="/images/Woman scanning poster.png" 
+                            alt="Woman scanning QR code poster"
+                            className="w-full h-auto"
+                          />
                         )}
                         {step.number === 4 && (
-                          <div className="w-full h-48 bg-gradient-to-br from-brand-gold-100 to-brand-gold-200 flex items-center justify-center">
-                            <div className="text-center p-4">
-                              <BarChart3 className="w-16 h-16 text-brand-gold-600 mx-auto mb-2" />
-                              <p className="text-brand-gold-800 font-semibold">Analytics & Tracking</p>
-                            </div>
-                          </div>
+                          <img 
+                            src="/images/Analytics.jpg" 
+                            alt="Analytics and tracking"
+                            className="w-full h-auto"
+                          />
                         )}
                       </div>
                     </div>
