@@ -549,14 +549,14 @@ export default function HomePage() {
                         )}
                         {step.number === 3 && (
                           <img 
-                            src="/images/Woman scanning poster.png" 
+                            src="/images/woman scanning - poster v.02.jpg" 
                             alt="Woman scanning QR code poster"
                             className="w-full h-auto"
                           />
                         )}
                         {step.number === 4 && (
                           <img 
-                            src="/images/Analytics.jpg" 
+                            src="/images/Analytics v.03.jpg" 
                             alt="Analytics and tracking"
                             className="w-full h-auto"
                           />
