@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma"
 import { verifyPassword } from "@/lib/auth"
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  trustHost: true,
   adapter: PrismaAdapter(prisma) as any,
   session: {
     strategy: "jwt",
