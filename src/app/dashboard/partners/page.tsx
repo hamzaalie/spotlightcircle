@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { PartnerCard } from "@/components/partners/PartnerCard"
 import { PendingInvitations } from "@/components/partners/PendingInvitations"
+import { CategoriesCoveredCard } from "@/components/partners/CategoriesCoveredCard"
 import { Clock, Mail, CheckCircle, XCircle, Send } from "lucide-react"
 
 export default async function PartnersPage() {
@@ -86,13 +87,15 @@ export default async function PartnersPage() {
     return partnerData?.profile
   })
 
+  const categoriesList = Array.from(
+    new Set(activePartners.map((p) => p.category).filter(Boolean))
+  ) as string[]
+
   const stats = {
     total: activePartnersWithProfile.length,
     pending: sentInvitations.length, // Show sent invitations as "Pending Invitations"
     sent: sentInvitations.length,
-    categories: new Set(
-      activePartners.map((p) => p.category).filter(Boolean)
-    ).size,
+    categories: categoriesList.length,
   }
 
   return (
@@ -138,12 +141,7 @@ export default async function PartnersPage() {
             <CardTitle className="text-3xl">{stats.pending}</CardTitle>
           </CardHeader>
         </Card>
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>Categories Covered</CardDescription>
-            <CardTitle className="text-3xl">{stats.categories}</CardTitle>
-          </CardHeader>
-        </Card>
+        <CategoriesCoveredCard count={stats.categories} categories={categoriesList} />
       </div>
 
       {/* Sent Invitations */}

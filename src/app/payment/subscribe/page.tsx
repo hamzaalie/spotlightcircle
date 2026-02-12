@@ -14,7 +14,7 @@ const PLANS = [
     name: "Monthly",
     price: "$9.95",
     period: "/month",
-    setupFee: "$19.95",
+    setupFee: "$9.95",
     features: [
       "Unlimited referral partners",
       "AI-powered partner recommendations",
@@ -30,7 +30,7 @@ const PLANS = [
     name: "Annual",
     price: "$99.95",
     period: "/year",
-    setupFee: "$19.95",
+    setupFee: "$9.95",
     savings: "Save $19.45/year",
     features: [
       "Everything in Monthly",
@@ -125,7 +125,7 @@ function SubscribePageContent({ router }: { router: ReturnType<typeof useRouter>
                     + {plan.setupFee} one-time setup fee
                   </div>
                   <div className="text-sm text-gray-600 bg-gray-50 px-3 py-2 rounded-lg border border-gray-200">
-                    <strong>Total today:</strong> {plan.id === "monthly" ? "$29.90" : "$119.90"} ({plan.setupFee} setup + {plan.price})
+                    <strong>Total today:</strong> {plan.id === "monthly" ? "$19.90" : "$109.90"} ({plan.setupFee} setup + {plan.price})
                   </div>
                   {plan.savings && (
                     <Badge variant="outline" className="text-green-600 border-green-600">

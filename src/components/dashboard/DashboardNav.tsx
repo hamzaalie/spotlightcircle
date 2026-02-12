@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
-import { LayoutDashboard, Users, Link2, BarChart3, Settings, LogOut, Mail, Printer, Headphones, UserPlus, User as UserIcon } from "lucide-react"
+import { Users, Link2, BarChart3, Settings, LogOut, Mail, Headphones, UserPlus, User as UserIcon } from "lucide-react"
 
 interface DashboardNavProps {
   user: {
@@ -34,14 +34,13 @@ export default function DashboardNav({ user, pendingInvitations = 0 }: Dashboard
     badge?: number
     external?: boolean
   }> = [
-    { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-    { name: "Share With Clients", href: "/dashboard/marketing", icon: Mail },
-    { name: "My Profile", href: "/dashboard/my-profile", icon: UserIcon },
+    { name: "My Profile", href: "/dashboard", icon: UserIcon },
+    { name: "Client Marketing", href: "/dashboard/marketing", icon: Mail },
+    { name: "Edit Profile", href: "/dashboard/my-profile", icon: Settings },
     { name: "My Partners", href: "/dashboard/partners", icon: Users, badge: pendingInvitations },
-    { name: "Referrals Received", href: "/dashboard/referrals", icon: Link2 },
-    { name: "Client Referral Requests", href: "/dashboard/referral-requests", icon: UserPlus },
+    { name: "My Circle Referrals", href: "/dashboard/referrals", icon: Link2 },
+    { name: "My Client Referrals", href: "/dashboard/referral-requests", icon: UserPlus },
     { name: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
-    { name: "Poster", href: "/dashboard/poster", icon: Printer },
   ]
 
   return (

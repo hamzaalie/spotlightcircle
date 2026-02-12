@@ -54,19 +54,10 @@ export default function SimpleInvitePartnerPage() {
       const defaultSubject = `Join my trusted referral circle on Spotlight Circles`
       const defaultBody = `Hi ${formData.firstName},
 
-It's ${senderFirstName}, from ${senderProfession}. Clients often ask me for referrals I trust—and you're someone I'm always comfortable recommending.
-
-I've joined Spotlight Circles, a private referral platform for trusted, non-competing professionals. It simply formalizes the kind of referrals we already give—no ads, no selling, just trusted introductions.
-
-I'd like to include you in my personal referral circle.
-
-You can learn more here:
-www.spotlightcircles.com
+I'm building a referral circle and would love to add you. Join me on Spotlight Circles!
 
 To accept my invitation:
 [link]
-
-No obligation—just an easy way to share and receive referrals.
 
 Best,
 ${senderName || 'Your colleague'}`.trim()

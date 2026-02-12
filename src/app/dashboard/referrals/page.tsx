@@ -51,18 +51,18 @@ export default async function ReferralsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">Referrals</h1>
+          <h1 className="text-3xl font-bold">My Circle Referrals</h1>
           <p className="text-gray-600 mt-1">
             Track and manage your referral exchanges
           </p>
         </div>
         <div className="flex gap-2">
-          <ExportButton />
           <Link href="/dashboard/referrals/send">
             <Button className="bg-brand-gold-400 hover:bg-brand-gold-500">
               + Send Referral
             </Button>
           </Link>
+          <ExportButton />
         </div>
       </div>
 

@@ -27,7 +27,7 @@ export default function PricingPage() {
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-gray-900 mb-6 leading-tight">
               Simple, Transparent
               <br />
-              <span className="text-brand-teal-600">Pricing</span>
+              <span className="text-brand-teal-600">Plans</span>
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Join a trusted network of professionals and start exchanging quality referrals today
@@ -48,10 +48,10 @@ export default function PricingPage() {
                 </div>
                 <div className="flex-1">
                   <h3 className="text-2xl font-bold text-brand-teal-900 mb-2">
-                    One-Time Setup Fee: $19.95
+                    One-Time Setup Fee: $9.95
                   </h3>
                   <p className="text-brand-teal-700">
-                    New members pay a one-time $19.95 setup fee to join our exclusive network. 
+                    New members pay a one-time $9.95 setup fee to join our exclusive network. 
                     This ensures we maintain a community of serious, committed professionals 
                     who are invested in building quality partnerships.
                   </p>
@@ -64,7 +64,7 @@ export default function PricingPage() {
         {/* Pricing Plans */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-16">
           {/* Monthly Plan */}
-          <Card className="border-2 border-gray-200 hover:shadow-xl transition-shadow flex flex-col">
+          <Card className="border-2 border-brand-teal-200 hover:shadow-xl transition-shadow flex flex-col">
             <CardHeader>
               <CardTitle className="text-2xl">Monthly Plan</CardTitle>
               <CardDescription>Perfect for getting started</CardDescription>
@@ -76,7 +76,7 @@ export default function PricingPage() {
                 Billed monthly
               </p>
               <div className="mt-3 text-lg font-bold text-purple-700 bg-purple-50 px-4 py-2 rounded-lg border border-purple-200">
-                + $19.95 one-time setup fee
+                + $9.95 one-time setup fee
               </div>
             </CardHeader>
             <CardContent className="space-y-6 flex-1 flex flex-col">
@@ -112,7 +112,7 @@ export default function PricingPage() {
           </Card>
 
           {/* Annual Plan */}
-          <Card className="border-2 border-gray-200 relative hover:shadow-xl transition-shadow flex flex-col">
+          <Card className="border-2 border-brand-teal-200 relative hover:shadow-xl transition-shadow flex flex-col">
             <div className="absolute -top-4 left-1/2 -translate-x-1/2">
               <span className="bg-brand-teal-500 text-white text-sm font-semibold px-4 py-1.5 rounded-full">
                 BEST VALUE - Save $19.45
@@ -129,7 +129,7 @@ export default function PricingPage() {
                 Just $8.33/month - Save $19.45 annually
               </p>
               <div className="mt-3 text-lg font-bold text-purple-700 bg-purple-50 px-4 py-2 rounded-lg border border-purple-200">
-                + $19.95 one-time setup fee
+                + $9.95 one-time setup fee
               </div>
             </CardHeader>
             <CardContent className="space-y-6 flex-1 flex flex-col">
@@ -152,7 +152,7 @@ export default function PricingPage() {
               <div className="mt-auto pt-6">
                 <Link href="/auth/signup">
                   <Button className="w-full bg-brand-gold-400 hover:bg-brand-gold-500 text-lg py-6">
-                    Get Started - Save $19.45
+                    Get Started — Save $19.45
                   </Button>
                 </Link>
                 <p className="text-xs text-center text-gray-500 mt-3">

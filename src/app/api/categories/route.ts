@@ -5,7 +5,7 @@ export async function GET() {
   try {
     const categories = await prisma.category.findMany({
       where: { isActive: true },
-      orderBy: { order: 'asc' },
+      orderBy: { name: 'asc' },
       select: {
         id: true,
         name: true,

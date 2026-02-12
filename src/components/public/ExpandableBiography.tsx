@@ -15,10 +15,10 @@ export function ExpandableBiography({ biography }: ExpandableBiographyProps) {
   // Split biography into paragraphs
   const paragraphs = biography.split('\n\n').filter(p => p.trim())
   
-  // Show first 2 paragraphs or ~300 characters
-  const shouldTruncate = biography.length > 300 || paragraphs.length > 2
+  // Show first 1 paragraph or ~300 characters
+  const shouldTruncate = biography.length > 300 || paragraphs.length > 1
   const truncatedBio = shouldTruncate && !isExpanded
-    ? paragraphs.slice(0, 2).join('\n\n')
+    ? paragraphs.slice(0, 1).join('\n\n')
     : biography
 
   return (

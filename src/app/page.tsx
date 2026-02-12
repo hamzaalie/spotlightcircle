@@ -539,9 +539,9 @@ export default function HomePage() {
                     {/* Tasks List */}
                     <ul className="space-y-3 mb-6 flex-1">
                       {step.tasks.map((task, taskIndex) => (
-                        <li key={taskIndex} className="flex items-start gap-3 text-sm text-gray-700">
-                          <CheckCircle2 className="w-5 h-5 text-brand-teal-600 flex-shrink-0 mt-0.5" strokeWidth={2.5} />
-                          <span className="leading-snug font-semibold text-gray-800">{task}</span>
+                        <li key={taskIndex} className="flex items-start gap-3 text-base text-gray-700">
+                          <CheckCircle2 className="w-6 h-6 text-brand-teal-600 flex-shrink-0 mt-0.5" strokeWidth={2.5} />
+                          <span className="leading-snug font-bold text-gray-900 text-base">{task}</span>
                         </li>
                       ))}
                     </ul>
@@ -648,7 +648,7 @@ export default function HomePage() {
                 <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-teal-700 transition-colors">
                   Get Recommendations
                 </h3>
-                <p className="text-gray-800 leading-relaxed font-semibold">
+                <p className="text-gray-900 leading-relaxed font-bold text-lg">
                   Receive referrals from a trusted professional within your network.
                 </p>
               </div>
@@ -685,7 +685,7 @@ export default function HomePage() {
                 <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-teal-700 transition-colors">
                   Client Chooses
                 </h3>
-                <p className="text-gray-800 leading-relaxed font-semibold">
+                <p className="text-gray-900 leading-relaxed font-bold text-lg">
                   Select a provider based on your specific needs and preferences.
                 </p>
               </div>
@@ -715,7 +715,7 @@ export default function HomePage() {
                 <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-teal-700 transition-colors">
                   Receive Notifications
                 </h3>
-                <p className="text-gray-800 leading-relaxed font-semibold">
+                <p className="text-gray-900 leading-relaxed font-bold text-lg">
                   Both you and the provider get notified instantly to start the connection.
                 </p>
               </div>
@@ -741,34 +741,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section id="faq" className="py-20 lg:py-32 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-gray-600 text-lg max-w-3xl mx-auto">
-              Get quick answers to common questions about Spotlight Circles and how our platform works.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-            {faqs.map((faq, index) => (
-              <FAQItem key={index} question={faq.question} answer={faq.answer} />
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link href="/contact">
-              <Button className="bg-brand-gold-400 hover:bg-brand-gold-500 text-white px-8 py-6 rounded-full">
-                Contact Us
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
 
       <PublicFooter />
     </div>

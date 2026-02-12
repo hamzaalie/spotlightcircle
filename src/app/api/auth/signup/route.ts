@@ -9,10 +9,18 @@ export async function POST(req: NextRequest) {
     
     // Validate input
     const validatedData = signUpSchema.parse(body)
+    
+    // Normalize email to lowercase
+    const normalizedEmail = validatedData.email.toLowerCase()
 
-    // Check if user already exists
-    const existingUser = await prisma.user.findUnique({
-      where: { email: validatedData.email },
+    // Check if user already exists (case-insensitive)
+    const existingUser = await prisma.user.findFirst({
+      where: { 
+        email: {
+          equals: normalizedEmail,
+          mode: "insensitive",
+        }
+      },
     })
 
     if (existingUser) {
@@ -28,7 +36,7 @@ export async function POST(req: NextRequest) {
     // Create user
     const user = await prisma.user.create({
       data: {
-        email: validatedData.email,
+        email: normalizedEmail,
         password: hashedPassword,
         role: "PROFESSIONAL",
       },
@@ -37,7 +45,7 @@ export async function POST(req: NextRequest) {
     // Check for pending partnership invitations for this email
     const pendingInvitations = await prisma.partnership.findMany({
       where: {
-        invitedEmail: validatedData.email.toLowerCase(),
+        invitedEmail: normalizedEmail,
         receiverId: null,
       },
     })
@@ -46,7 +54,7 @@ export async function POST(req: NextRequest) {
     if (pendingInvitations.length > 0) {
       await prisma.partnership.updateMany({
         where: {
-          invitedEmail: validatedData.email.toLowerCase(),
+          invitedEmail: normalizedEmail,
           receiverId: null,
         },
         data: {

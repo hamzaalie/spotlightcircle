@@ -245,32 +245,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
+      {/* Start Your Circle CTA */}
       <section className="py-20 lg:py-32 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-12 lg:p-16 text-center bg-gradient-to-br from-blue-50 to-purple-50 border border-gray-200 rounded-3xl">
-            <TrendingUp className="w-16 h-16 mx-auto mb-6 text-brand-teal-600" />
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-              Ready to Join Our Mission?
-            </h2>
-            <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
-              Be part of the movement transforming how professionals build and grow
-              through trusted referral networks.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href="/auth/signup"
-                className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-brand-gold-400 hover:bg-brand-gold-500 rounded-lg transition-all"
-              >
-                Start Your Free Trial
-              </a>
-              <a
-                href="/contact"
-                className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-gray-900 border border-gray-300 hover:bg-gray-100 rounded-lg transition-all"
-              >
-                Contact Us
-              </a>
-            </div>
+          <div className="text-center">
+            <a
+              href="/auth/signup"
+              className="inline-flex items-center justify-center px-10 py-5 text-xl font-bold text-white bg-brand-gold-400 hover:bg-brand-gold-500 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
+            >
+              Start Your Circle
+            </a>
           </div>
         </div>
       </section>

@@ -38,7 +38,7 @@ export default async function ReferralRequestsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Referral Requests</h1>
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">My Client Referrals</h1>
         <p className="text-gray-600">
           Manage incoming requests from people who want referrals to your partners.
         </p>

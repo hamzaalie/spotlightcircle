@@ -82,6 +82,8 @@ model User {
   role          Role      @default(PROFESSIONAL)
   emailVerified DateTime?
   stripeCustomerId String? @unique
+  resetToken       String?
+  resetTokenExpiry DateTime?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
