@@ -80,7 +80,7 @@ export default function PricingPage() {
               </div>
             </CardHeader>
             <CardContent className="space-y-6 flex-1 flex flex-col">
-              <ul className="space-y-4">
+              <ul className="space-y-4 flex-1">
                 {[
                   "Unlimited partner invitations",
                   "Unlimited referral exchanges",
@@ -133,7 +133,7 @@ export default function PricingPage() {
               </div>
             </CardHeader>
             <CardContent className="space-y-6 flex-1 flex flex-col">
-              <ul className="space-y-4">
+              <ul className="space-y-4 flex-1">
                 {[
                   "All Monthly Plan features",
                   "2 months FREE ($58 savings)",
