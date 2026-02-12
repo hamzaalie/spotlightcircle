@@ -47,12 +47,20 @@ export default async function PartnersPage() {
   // Combine and deduplicate partners
   const allPartnerships = [...initiatedPartnerships, ...receivedPartnerships]
   // Filter out any self-partnerships (where user is both initiator and receiver)
-  const activePartners = allPartnerships.filter((p) => {
+  const activePartnersRaw = allPartnerships.filter((p) => {
     // Exclude self-partnerships
     if (p.initiatorId === session.user.id && p.receiverId === session.user.id) {
       return false
     }
     return p.status === "ACCEPTED"
+  })
+  // Deduplicate by partner user ID (keep only one partnership per partner)
+  const seenPartnerIds = new Set<string>()
+  const activePartners = activePartnersRaw.filter((p) => {
+    const partnerId = p.initiatorId === session.user.id ? p.receiverId : p.initiatorId
+    if (!partnerId || seenPartnerIds.has(partnerId)) return false
+    seenPartnerIds.add(partnerId)
+    return true
   })
   const pendingInvitations = receivedPartnerships.filter((p) => {
     // Exclude self-partnerships

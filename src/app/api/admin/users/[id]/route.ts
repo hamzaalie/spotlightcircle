@@ -69,7 +69,26 @@ export async function GET(
       return NextResponse.json({ error: "User not found" }, { status: 404 })
     }
 
-    return NextResponse.json({ user })
+    // Count only ACCEPTED partnerships, deduplicated by partner user ID
+    const acceptedPartnerships = await prisma.partnership.findMany({
+      where: {
+        status: "ACCEPTED",
+        OR: [
+          { initiatorId: params.id },
+          { receiverId: params.id },
+        ],
+      },
+      select: { initiatorId: true, receiverId: true },
+    })
+    const uniquePartnerIds = new Set<string>()
+    acceptedPartnerships.forEach((p) => {
+      if (p.initiatorId === params.id && p.receiverId === params.id) return
+      const partnerId = p.initiatorId === params.id ? p.receiverId : p.initiatorId
+      if (partnerId) uniquePartnerIds.add(partnerId)
+    })
+    const activePartnerCount = uniquePartnerIds.size
+
+    return NextResponse.json({ user, activePartnerCount })
   } catch (error) {
     console.error("Error fetching user:", error)
     return NextResponse.json(

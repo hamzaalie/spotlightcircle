@@ -20,8 +20,8 @@ export default async function DashboardPage() {
     where: { userId: session.user.id },
   })
 
-  // Get actual count of accepted partnerships instead of using analytics table
-  const actualPartnerCount = await prisma.partnership.count({
+  // Get actual count of accepted partnerships (deduplicated by partner)
+  const acceptedPartnerships = await prisma.partnership.findMany({
     where: {
       status: "ACCEPTED",
       OR: [
@@ -29,10 +29,26 @@ export default async function DashboardPage() {
         { receiverId: session.user.id },
       ],
     },
+    select: { initiatorId: true, receiverId: true },
   })
+  const uniquePartnerIds = new Set<string>()
+  acceptedPartnerships.forEach((p: any) => {
+    if (p.initiatorId === session.user.id && p.receiverId === session.user.id) return
+    const partnerId = p.initiatorId === session.user.id ? p.receiverId : p.initiatorId
+    if (partnerId) uniquePartnerIds.add(partnerId)
+  })
+  const actualPartnerCount = uniquePartnerIds.size
 
   const analytics = await prisma.userAnalytics.findUnique({
     where: { userId: session.user.id },
+  })
+
+  // Get actual referral counts
+  const actualReferralsGiven = await prisma.referral.count({
+    where: { senderId: session.user.id },
+  })
+  const actualReferralsReceived = await prisma.referral.count({
+    where: { receiverId: session.user.id },
   })
 
   // Fetch recent referrals
@@ -56,7 +72,7 @@ export default async function DashboardPage() {
   })
 
   // Fetch active partners
-  const activePartnerships = await prisma.partnership.findMany({
+  const activePartnershipsRaw = await prisma.partnership.findMany({
     where: {
       status: "ACCEPTED",
       OR: [
@@ -69,8 +85,17 @@ export default async function DashboardPage() {
       receiver: { include: { profile: true } },
     },
     orderBy: { acceptedAt: 'desc' },
-    take: 3,
   })
+
+  // Deduplicate by partner user ID (in case of duplicate partnership records)
+  const seenDashPartnerIds = new Set<string>()
+  const activePartnerships = activePartnershipsRaw.filter((p: any) => {
+    if (p.initiatorId === session.user.id && p.receiverId === session.user.id) return false
+    const partnerId = p.initiatorId === session.user.id ? p.receiverId : p.initiatorId
+    if (!partnerId || seenDashPartnerIds.has(partnerId)) return false
+    seenDashPartnerIds.add(partnerId)
+    return true
+  }).slice(0, 3)
 
   // Get all partnerships to determine status
   const allPartnerships = await prisma.partnership.findMany({
@@ -133,14 +158,14 @@ export default async function DashboardPage() {
     },
     {
       name: "Referrals Given",
-      value: analytics?.totalReferralsGiven || 0,
+      value: actualReferralsGiven,
       icon: MailCheck,
       color: "text-green-600",
       bgColor: "bg-green-100",
     },
     {
       name: "Referrals Received",
-      value: analytics?.totalReferralsReceived || 0,
+      value: actualReferralsReceived,
       icon: TrendingUp,
       color: "text-brand-teal-600",
       bgColor: "bg-brand-teal-100",

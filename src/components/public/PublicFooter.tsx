@@ -13,6 +13,7 @@ export function PublicFooter() {
     company: [
       { name: "About Us", href: "/about" },
       { name: "Contact", href: "/contact" },
+      { name: "FAQ", href: "/#faq" },
     ],
     legal: [
       { name: "Privacy Policy", href: "/privacy" },

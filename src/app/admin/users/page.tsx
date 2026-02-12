@@ -87,7 +87,7 @@ export default function AdminUsersPage() {
       const data = await response.json()
 
       if (response.ok) {
-        setSelectedUser(data.user)
+        setSelectedUser({ ...data.user, activePartnerCount: data.activePartnerCount ?? 0 })
         setShowDetailsModal(true)
       }
     } catch (error) {
@@ -406,13 +406,13 @@ export default function AdminUsersPage() {
                 </Card>
                 <Card className="p-4">
                   <div className="text-2xl font-bold text-gray-900">
-                    {selectedUser._count.partnersInitiated}
+                    {selectedUser.activePartnerCount ?? 0}
                   </div>
                   <div className="text-sm text-gray-600">Partners</div>
                 </Card>
                 <Card className="p-4">
                   <div className="text-2xl font-bold text-gray-900">
-                    {selectedUser.analytics?.linkClicks || 0}
+                    {selectedUser.profile?.linkClicks || 0}
                   </div>
                   <div className="text-sm text-gray-600">Profile Views</div>
                 </Card>

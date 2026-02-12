@@ -29,7 +29,6 @@ import {
   Award,
   Globe,
   ChevronDown,
-  Sparkles,
   UserPlus,
   Share2,
 } from "lucide-react"
@@ -195,6 +194,26 @@ export default function HomePage() {
       question: "How do I track my referrals?",
       answer:
         "Our platform automatically tracks when clients click your referral links or scan QR codes. You'll receive real-time notifications and can view detailed analytics in your dashboard.",
+    },
+    {
+      question: "Why is there a setup fee?",
+      answer:
+        "The $19.95 setup fee ensures we attract serious professionals who are committed to building quality partnerships. This investment helps maintain a high-quality network and covers onboarding, verification, and platform access.",
+    },
+    {
+      question: "Can I cancel anytime?",
+      answer:
+        "Yes! You can cancel your subscription at any time through the billing portal. You'll continue to have access until the end of your current billing period.",
+    },
+    {
+      question: "What payment methods do you accept?",
+      answer:
+        "We accept all major credit cards (Visa, Mastercard, American Express, Discover) through our secure payment processor, Stripe.",
+    },
+    {
+      question: "How many referrals can I send/receive?",
+      answer:
+        "Unlimited! There are no limits on the number of partners you can invite or referrals you can exchange. The more you engage, the more value you get.",
     },
   ]
 
@@ -489,9 +508,6 @@ export default function HomePage() {
           
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-20">
-            <h2 className="text-sm font-bold text-brand-teal-600 tracking-wide uppercase mb-3">
-              THE PROCESS
-            </h2>
             <h3 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 tracking-tight">
               How Spotlight Circles Works
             </h3>
@@ -523,9 +539,9 @@ export default function HomePage() {
                     {/* Tasks List */}
                     <ul className="space-y-3 mb-6 flex-1">
                       {step.tasks.map((task, taskIndex) => (
-                        <li key={taskIndex} className="flex items-start gap-3 text-sm text-gray-600">
-                          <CheckCircle2 className="w-4 h-4 text-brand-teal-500 flex-shrink-0 mt-0.5" strokeWidth={2.5} />
-                          <span className="leading-snug">{task}</span>
+                        <li key={taskIndex} className="flex items-start gap-3 text-sm text-gray-700">
+                          <CheckCircle2 className="w-5 h-5 text-brand-teal-600 flex-shrink-0 mt-0.5" strokeWidth={2.5} />
+                          <span className="leading-snug font-semibold text-gray-800">{task}</span>
                         </li>
                       ))}
                     </ul>
@@ -595,10 +611,6 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-20">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-teal-50 text-brand-teal-700 font-medium text-sm mb-6">
-              <Sparkles className="w-4 h-4" />
-              <span>Value for Everyone</span>
-            </div>
             <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
               How Clients Benefit
             </h2>
@@ -636,7 +648,7 @@ export default function HomePage() {
                 <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-teal-700 transition-colors">
                   Get Recommendations
                 </h3>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-gray-800 leading-relaxed font-semibold">
                   Receive referrals from a trusted professional within your network.
                 </p>
               </div>
@@ -673,7 +685,7 @@ export default function HomePage() {
                 <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-teal-700 transition-colors">
                   Client Chooses
                 </h3>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-gray-800 leading-relaxed font-semibold">
                   Select a provider based on your specific needs and preferences.
                 </p>
               </div>
@@ -703,19 +715,14 @@ export default function HomePage() {
                 <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-teal-700 transition-colors">
                   Receive Notifications
                 </h3>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-gray-800 leading-relaxed font-semibold">
                   Both you and the provider get notified instantly to start the connection.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Closing Statement */}
-          <div className="mt-20 text-center">
-            <p className="text-xl font-medium text-gray-800 bg-gray-50 inline-block px-8 py-4 rounded-2xl border border-gray-100">
-              Get connected to trusted providers with <span className="text-brand-teal-600 font-bold">confidence</span>.
-            </p>
-          </div>
+
 
         </div>
       </section>
@@ -735,14 +742,9 @@ export default function HomePage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 lg:py-32 bg-white">
+      <section id="faq" className="py-20 lg:py-32 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <div className="inline-block mb-6">
-              <span className="text-sm font-semibold text-brand-teal-400 bg-brand-teal-500/10 px-4 py-2 rounded-full border border-brand-teal-500/20">
-                FAQ
-              </span>
-            </div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
               Frequently Asked Questions
             </h2>
