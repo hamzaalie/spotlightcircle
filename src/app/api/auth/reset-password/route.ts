@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
         resetTokenExpiry: {
           gt: new Date(),
         },
-      } as any,
+      },
     })
 
     if (!user) {
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
         password: hashedPassword,
         resetToken: null,
         resetTokenExpiry: null,
-      } as any,
+      },
     })
 
     return NextResponse.json({

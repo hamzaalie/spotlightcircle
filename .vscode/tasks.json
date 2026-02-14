@@ -9,6 +9,16 @@
 			"problemMatcher": [
 				"$tsc"
 			]
+		},
+		{
+			"label": "Git commit and push",
+			"type": "shell",
+			"command": "cd \"D:\\React Projects\\Spotligh Circle\" && git add -A && git commit -m \"Fix: standalone FAQ page, remove dead FAQ code, fix footer link, remove as-any casts, correct fee in FAQ\" && git push origin main"
+		},
+		{
+			"label": "Git push",
+			"type": "shell",
+			"command": "git add -A && git commit -m \"Fix: standalone FAQ page, remove dead FAQ code, fix footer link, remove as-any casts, correct fee in FAQ\" && git push origin main"
 		}
 	]
 }
