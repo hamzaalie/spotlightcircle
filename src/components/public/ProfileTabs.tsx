@@ -13,18 +13,20 @@ interface ProfileTabsProps {
 }
 
 export function ProfileTabs({ children }: ProfileTabsProps) {
+  const tabClass = "flex items-center gap-2 data-[state=active]:bg-brand-teal-600 data-[state=active]:text-white data-[state=active]:shadow-none"
+
   return (
     <Tabs defaultValue="profile" className="w-full">
       <TabsList className="grid w-full grid-cols-3 mb-8">
-        <TabsTrigger value="profile" className="flex items-center gap-2">
+        <TabsTrigger value="profile" className={tabClass}>
           <User className="h-4 w-4" />
           <span className="hidden sm:inline">Profile</span>
         </TabsTrigger>
-        <TabsTrigger value="invite" className="flex items-center gap-2 bg-brand-teal-600 text-white data-[state=active]:bg-brand-teal-700 data-[state=active]:text-white">
+        <TabsTrigger value="invite" className={tabClass}>
           <UserPlus className="h-4 w-4" />
           <span className="hidden sm:inline font-semibold">Build your circle</span>
         </TabsTrigger>
-        <TabsTrigger value="partners" className="flex items-center gap-2">
+        <TabsTrigger value="partners" className={tabClass}>
           <Users className="h-4 w-4" />
           <span className="hidden sm:inline">Partners</span>
         </TabsTrigger>
