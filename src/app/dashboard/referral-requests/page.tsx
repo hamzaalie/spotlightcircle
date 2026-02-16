@@ -1,11 +1,14 @@
 import { auth } from "@/auth"
 import { redirect } from "next/navigation"
 import { prisma } from "@/lib/prisma"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Button } from "@/components/ui/button"
 import { Mail, Phone, MessageSquare, Calendar, Users } from "lucide-react"
 import { ReferralRequestActions } from "@/components/dashboard/ReferralRequestActions"
+import Link from "next/link"
 
 export default async function ReferralRequestsPage() {
   const session = await auth()
@@ -34,6 +37,11 @@ export default async function ReferralRequestsPage() {
   const pendingRequests = referralRequests.filter(r => r.status === "PENDING")
   const forwardedRequests = referralRequests.filter(r => r.status === "FORWARDED")
   const otherRequests = referralRequests.filter(r => !["PENDING", "FORWARDED"].includes(r.status))
+
+  // "Received" = pending + other incoming requests
+  const receivedRequests = [...pendingRequests, ...otherRequests]
+  // "Sent" = forwarded requests (ones you've forwarded to partners)
+  const sentRequests = forwardedRequests
 
   return (
     <div className="space-y-6">
@@ -69,198 +77,179 @@ export default async function ReferralRequestsPage() {
         </Card>
       </div>
 
-      {/* Pending Requests */}
-      {pendingRequests.length > 0 && (
-        <div>
-          <h2 className="text-xl font-bold text-gray-900 mb-4">Pending Requests</h2>
-          <div className="space-y-4">
-            {pendingRequests.map((request) => {
-              const partner = request.partnerUser.profile
-              const partnerName = partner
-                ? `${partner.firstName} ${partner.lastName}`
-                : "Unknown Partner"
-
-              return (
-                <Card key={request.id} className="border-l-4 border-l-yellow-400">
-                  <CardContent className="p-6">
-                    <div className="flex flex-col md:flex-row gap-6">
-                      {/* Left: Partner Info */}
-                      <div className="flex items-start gap-4 md:w-1/3 border-r pr-6">
-                        <Avatar className="h-16 w-16">
-                          <AvatarImage src={partner?.photo || undefined} alt={partnerName} />
-                          <AvatarFallback className="bg-gradient-to-br from-brand-teal-400 to-brand-gold-300 text-white text-xl font-bold">
-                            {partner ? `${partner.firstName[0]}${partner.lastName[0]}` : "?"}
-                          </AvatarFallback>
-                        </Avatar>
-                        <div>
-                          <h3 className="font-bold text-gray-900 text-lg">{partnerName}</h3>
-                          <p className="text-sm text-gray-600">{partner?.profession}</p>
-                          <Badge className="mt-2 bg-yellow-100 text-yellow-800 border-yellow-300">
-                            Referral Request
-                          </Badge>
-                        </div>
-                      </div>
-
-                      {/* Middle: Requester Info */}
-                      <div className="md:w-1/3 space-y-3">
-                        <h4 className="font-semibold text-gray-900 mb-2">Requester Details</h4>
-                        <div className="flex items-center gap-2 text-sm text-gray-700">
-                          <Users className="h-4 w-4 text-gray-500" />
-                          <span className="font-medium">{request.requesterName}</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-sm text-gray-700">
-                          <Mail className="h-4 w-4 text-gray-500" />
-                          <a
-                            href={`mailto:${request.requesterEmail}`}
-                            className="text-brand-teal-600 hover:underline"
-                          >
-                            {request.requesterEmail}
-                          </a>
-                        </div>
-                        {request.requesterPhone && (
-                          <div className="flex items-center gap-2 text-sm text-gray-700">
-                            <Phone className="h-4 w-4 text-gray-500" />
-                            <a
-                              href={`tel:${request.requesterPhone}`}
-                              className="text-brand-teal-600 hover:underline"
-                            >
-                              {request.requesterPhone}
-                            </a>
-                          </div>
-                        )}
-                        {request.requesterMessage && (
-                          <div className="mt-3">
-                            <div className="flex items-start gap-2">
-                              <MessageSquare className="h-4 w-4 text-gray-500 mt-0.5" />
-                              <div className="text-sm">
-                                <p className="font-medium text-gray-700 mb-1">Message:</p>
-                                <p className="text-gray-600 italic">{request.requesterMessage}</p>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                        <div className="flex items-center gap-2 text-xs text-gray-500 mt-2">
-                          <Calendar className="h-3 w-3" />
-                          {new Date(request.createdAt).toLocaleDateString()} at{" "}
-                          {new Date(request.createdAt).toLocaleTimeString()}
-                        </div>
-                      </div>
-
-                      {/* Right: Actions */}
-                      <div className="md:w-1/3 flex flex-col justify-center">
-                        <ReferralRequestActions requestId={request.id} />
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              )
-            })}
-          </div>
+      {/* Tabs: Received, Sent, Send New */}
+      <Tabs defaultValue="received" className="space-y-4">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <TabsList>
+            <TabsTrigger value="received">
+              Received ({receivedRequests.length})
+            </TabsTrigger>
+            <TabsTrigger value="sent">
+              Sent ({sentRequests.length})
+            </TabsTrigger>
+          </TabsList>
+          <Link href="/dashboard/referrals/send">
+            <Button className="bg-brand-gold-400 hover:bg-brand-gold-500">
+              + Send New Referral
+            </Button>
+          </Link>
         </div>
-      )}
 
-      {/* Forwarded Requests */}
-      {forwardedRequests.length > 0 && (
-        <div>
-          <h2 className="text-xl font-bold text-gray-900 mb-4">Forwarded Requests</h2>
-          <div className="space-y-4">
-            {forwardedRequests.map((request) => {
-              const partner = request.partnerUser.profile
-              const partnerName = partner
-                ? `${partner.firstName} ${partner.lastName}`
-                : "Unknown Partner"
+        {/* Received Tab */}
+        <TabsContent value="received" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>Client Referral Requests Received</CardTitle>
+              <CardDescription>
+                Incoming requests from clients wanting referrals to your partners
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {receivedRequests.length === 0 ? (
+                <div className="text-center py-12">
+                  <p className="text-gray-500 mb-4">
+                    No client referral requests received yet
+                  </p>
+                  <p className="text-sm text-gray-400">
+                    When people request referrals to your partners, they&apos;ll appear here.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {receivedRequests.map((request) => {
+                    const partner = request.partnerUser.profile
+                    const partnerName = partner
+                      ? `${partner.firstName} ${partner.lastName}`
+                      : "Unknown Partner"
 
-              return (
-                <Card key={request.id} className="border-l-4 border-l-green-400">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4">
-                      <Avatar className="h-12 w-12">
-                        <AvatarImage src={partner?.photo || undefined} alt={partnerName} />
-                        <AvatarFallback className="bg-gradient-to-br from-brand-teal-400 to-brand-gold-300 text-white font-bold">
-                          {partner ? `${partner.firstName[0]}${partner.lastName[0]}` : "?"}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="flex-1">
-                        <div className="flex items-start justify-between">
+                    return (
+                      <div key={request.id} className="flex flex-col md:flex-row gap-6 p-4 bg-gray-50 rounded-lg border">
+                        {/* Partner Info */}
+                        <div className="flex items-start gap-4 md:w-1/3">
+                          <Avatar className="h-12 w-12">
+                            <AvatarImage src={partner?.photo || undefined} alt={partnerName} />
+                            <AvatarFallback className="bg-gradient-to-br from-brand-teal-400 to-brand-gold-300 text-white font-bold">
+                              {partner ? `${partner.firstName[0]}${partner.lastName[0]}` : "?"}
+                            </AvatarFallback>
+                          </Avatar>
                           <div>
                             <h3 className="font-bold text-gray-900">{partnerName}</h3>
                             <p className="text-sm text-gray-600">{partner?.profession}</p>
+                            <Badge className={`mt-1 ${
+                              request.status === "PENDING" 
+                                ? "bg-yellow-100 text-yellow-800 border-yellow-300" 
+                                : "bg-gray-100 text-gray-700"
+                            }`}>
+                              {request.status}
+                            </Badge>
                           </div>
-                          <Badge className="bg-green-100 text-green-800 border-green-300">
-                            Forwarded
-                          </Badge>
                         </div>
-                        <div className="mt-2 text-sm text-gray-700">
-                          <p>
-                            <span className="font-medium">Requester:</span> {request.requesterName}
-                          </p>
-                          <p className="text-xs text-gray-500 mt-1">
-                            Forwarded on {new Date(request.forwardedAt!).toLocaleDateString()}
-                          </p>
+
+                        {/* Requester Info */}
+                        <div className="md:w-1/3 space-y-2">
+                          <div className="flex items-center gap-2 text-sm text-gray-700">
+                            <Users className="h-4 w-4 text-gray-500" />
+                            <span className="font-medium">{request.requesterName}</span>
+                          </div>
+                          <div className="flex items-center gap-2 text-sm text-gray-700">
+                            <Mail className="h-4 w-4 text-gray-500" />
+                            <a href={`mailto:${request.requesterEmail}`} className="text-brand-teal-600 hover:underline">
+                              {request.requesterEmail}
+                            </a>
+                          </div>
+                          {request.requesterPhone && (
+                            <div className="flex items-center gap-2 text-sm text-gray-700">
+                              <Phone className="h-4 w-4 text-gray-500" />
+                              <span>{request.requesterPhone}</span>
+                            </div>
+                          )}
+                          {request.requesterMessage && (
+                            <p className="text-sm text-gray-600 italic mt-1">{request.requesterMessage}</p>
+                          )}
+                          <div className="flex items-center gap-2 text-xs text-gray-500">
+                            <Calendar className="h-3 w-3" />
+                            {new Date(request.createdAt).toLocaleDateString()}
+                          </div>
                         </div>
+
+                        {/* Actions */}
+                        {request.status === "PENDING" && (
+                          <div className="md:w-1/3 flex flex-col justify-center">
+                            <ReferralRequestActions requestId={request.id} />
+                          </div>
+                        )}
                       </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              )
-            })}
-          </div>
-        </div>
-      )}
+                    )
+                  })}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
 
-      {/* Other Requests (Declined, Expired) */}
-      {otherRequests.length > 0 && (
-        <div>
-          <h2 className="text-xl font-bold text-gray-900 mb-4">Other Requests</h2>
-          <div className="space-y-4">
-            {otherRequests.map((request) => {
-              const partner = request.partnerUser.profile
-              const partnerName = partner
-                ? `${partner.firstName} ${partner.lastName}`
-                : "Unknown Partner"
+        {/* Sent Tab */}
+        <TabsContent value="sent" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>Client Referrals Forwarded</CardTitle>
+              <CardDescription>
+                Referral requests you&apos;ve forwarded to your partners
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {sentRequests.length === 0 ? (
+                <div className="text-center py-12">
+                  <p className="text-gray-500 mb-4">
+                    No forwarded referrals yet
+                  </p>
+                  <p className="text-sm text-gray-400">
+                    When you forward client requests to partners, they&apos;ll appear here.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {sentRequests.map((request) => {
+                    const partner = request.partnerUser.profile
+                    const partnerName = partner
+                      ? `${partner.firstName} ${partner.lastName}`
+                      : "Unknown Partner"
 
-              return (
-                <Card key={request.id} className="opacity-60">
-                  <CardContent className="p-4">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <Avatar className="h-10 w-10">
+                    return (
+                      <div key={request.id} className="flex items-start gap-4 p-4 bg-gray-50 rounded-lg border">
+                        <Avatar className="h-12 w-12">
                           <AvatarImage src={partner?.photo || undefined} alt={partnerName} />
-                          <AvatarFallback className="bg-gray-300 text-gray-700 font-bold">
+                          <AvatarFallback className="bg-gradient-to-br from-brand-teal-400 to-brand-gold-300 text-white font-bold">
                             {partner ? `${partner.firstName[0]}${partner.lastName[0]}` : "?"}
                           </AvatarFallback>
                         </Avatar>
-                        <div>
-                          <p className="font-medium text-gray-900">{partnerName}</p>
-                          <p className="text-xs text-gray-500">
-                            {request.requesterName} • {new Date(request.createdAt).toLocaleDateString()}
-                          </p>
+                        <div className="flex-1">
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <h3 className="font-bold text-gray-900">{partnerName}</h3>
+                              <p className="text-sm text-gray-600">{partner?.profession}</p>
+                            </div>
+                            <Badge className="bg-green-100 text-green-800 border-green-300">
+                              Forwarded
+                            </Badge>
+                          </div>
+                          <div className="mt-2 text-sm text-gray-700">
+                            <p>
+                              <span className="font-medium">Requester:</span> {request.requesterName}
+                            </p>
+                            <p className="text-xs text-gray-500 mt-1">
+                              Forwarded on {new Date(request.forwardedAt!).toLocaleDateString()}
+                            </p>
+                          </div>
                         </div>
                       </div>
-                      <Badge variant="outline" className="bg-gray-100 text-gray-700">
-                        {request.status}
-                      </Badge>
-                    </div>
-                  </CardContent>
-                </Card>
-              )
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* Empty State */}
-      {referralRequests.length === 0 && (
-        <Card>
-          <CardContent className="py-12 text-center">
-            <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">No Referral Requests Yet</h3>
-            <p className="text-gray-600">
-              When people request referrals to your partners, they'll appear here.
-            </p>
-          </CardContent>
-        </Card>
-      )}
+                    )
+                  })}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   )
 }

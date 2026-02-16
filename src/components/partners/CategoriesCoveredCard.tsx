@@ -47,7 +47,7 @@ export function CategoriesCoveredCard({ count, categories }: CategoriesCoveredCa
             <p className="text-sm text-gray-500 mb-3">No categories yet</p>
           )}
           <p className="text-xs text-gray-500 italic">
-            Invite more partners to grow your referral circle across more categories.
+            Grow your business by adding more non-competing professionals (suggested: realtors, veterinarians, dentists, physical therapists, interior designers, etc)
           </p>
         </CardContent>
       )}

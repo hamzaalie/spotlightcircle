@@ -2,7 +2,6 @@ import { auth } from "@/auth"
 import { prisma } from "@/lib/prisma"
 import { redirect } from "next/navigation"
 import { ProfileTabs } from "@/components/public/ProfileTabs"
-import { ShareWithClientsTab } from "@/components/public/ShareWithClientsTab"
 import { InviteProfessionalTab } from "@/components/public/InviteProfessionalTab"
 import { PartnersTab } from "@/components/public/PartnersTab"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -65,7 +64,6 @@ export default async function MyProfilePage() {
 
   const initials = `${profile.firstName[0]}${profile.lastName[0]}`.toUpperCase()
   const location = [profile.city, profile.state].filter(Boolean).join(", ")
-  const profileUrl = `${process.env.NEXTAUTH_URL}/p/${profile.referralSlug}`
 
   // Profile content
   const profileContent = (
@@ -195,15 +193,7 @@ export default async function MyProfilePage() {
       <ProfileTabs>
         {{
           profile: profileContent,
-          shareWithClients: (
-            <ShareWithClientsTab
-              profileUrl={profileUrl}
-              qrCodeUrl={profile.qrCodeUrl || ""}
-              firstName={profile.firstName}
-              lastName={profile.lastName}
-            />
-          ),
-          inviteProfessional: <InviteProfessionalTab />,
+          buildYourCircle: <InviteProfessionalTab />,
           partners: <PartnersTab partners={partners} />,
         }}
       </ProfileTabs>

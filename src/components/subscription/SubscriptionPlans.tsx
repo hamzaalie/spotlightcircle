@@ -124,9 +124,9 @@ export default function SubscriptionPlans({
                 <span className="text-2xl">💎</span>
               </div>
               <div className="flex-1">
-                <h3 className="font-semibold text-purple-900 mb-1">One-Time Setup Fee: $19.95</h3>
+                <h3 className="font-semibold text-purple-900 mb-1">One-Time Setup Fee: $9.95</h3>
                 <p className="text-sm text-purple-700">
-                  New members pay a one-time $19.95 setup fee to join the network. This ensures quality 
+                  New members pay a one-time $9.95 setup fee to join the network. This ensures quality 
                   professionals and helps maintain our platform.
                 </p>
               </div>

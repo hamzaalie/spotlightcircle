@@ -18,7 +18,7 @@ export const STRIPE_PRODUCTS = {
 
 // Pricing configuration
 export const PRICING = {
-  setupFee: 1995, // $19.95 in cents
+  setupFee: 995, // $9.95 in cents
   monthly: 995, // $9.95 in cents
   annual: 9995, // $99.95 in cents ($8.33/month)
 }

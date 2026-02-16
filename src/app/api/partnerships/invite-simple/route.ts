@@ -48,6 +48,7 @@ export async function POST(req: NextRequest) {
     // Check if recipient user exists
     const recipientUser = await prisma.user.findUnique({
       where: { email: email.toLowerCase() },
+      include: { profile: true },
     })
 
     // Check for existing partnership invitation to this email
@@ -71,7 +72,7 @@ export async function POST(req: NextRequest) {
         initiatorId: session.user.id,
         receiverId: recipientUser?.id || null,
         invitedEmail: email.toLowerCase(),
-        category: "Professional", // Default category for simple invite
+        category: recipientUser?.profile?.profession || "Professional",
         status: "PENDING",
       },
     })

@@ -49,20 +49,12 @@ export default async function ReferralsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div>
         <div>
           <h1 className="text-3xl font-bold">My Circle Referrals</h1>
           <p className="text-gray-600 mt-1">
             Track and manage your referral exchanges
           </p>
-        </div>
-        <div className="flex gap-2">
-          <Link href="/dashboard/referrals/send">
-            <Button className="bg-brand-gold-400 hover:bg-brand-gold-500">
-              + Send Referral
-            </Button>
-          </Link>
-          <ExportButton />
         </div>
       </div>
 
@@ -96,14 +88,24 @@ export default async function ReferralsPage() {
 
       {/* Referrals Tabs */}
       <Tabs defaultValue="received" className="space-y-4">
-        <TabsList>
-          <TabsTrigger value="received">
-            Received ({receivedReferrals.length})
-          </TabsTrigger>
-          <TabsTrigger value="sent">
-            Sent ({sentReferrals.length})
-          </TabsTrigger>
-        </TabsList>
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <TabsList>
+            <TabsTrigger value="received">
+              Received ({receivedReferrals.length})
+            </TabsTrigger>
+            <TabsTrigger value="sent">
+              Sent ({sentReferrals.length})
+            </TabsTrigger>
+          </TabsList>
+          <div className="flex gap-2">
+            <Link href="/dashboard/referrals/send">
+              <Button className="bg-brand-gold-400 hover:bg-brand-gold-500">
+                + Send New Referral
+              </Button>
+            </Link>
+            <ExportButton />
+          </div>
+        </div>
 
         <TabsContent value="received" className="space-y-4">
           <Card>

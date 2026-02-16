@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const { template, customText, includeQR, includePhoto } = await req.json()
+    const { selectedPartnerIds } = await req.json()
 
     // Get user profile
     const profile = await prisma.profile.findUnique({
@@ -47,11 +47,10 @@ export async function POST(req: NextRequest) {
         receiver: { include: { profile: true } },
       },
       orderBy: { acceptedAt: "desc" },
-      take: 4,
     });
 
-    // Get the other party's profile for each partnership
-    const partners = partnerships
+    // Get all partner profiles
+    const allPartners = partnerships
       .map(part => {
         let partnerProfile = null;
         if (part.initiatorId === session.user.id && part.receiver && part.receiver.profile) {
@@ -61,35 +60,54 @@ export async function POST(req: NextRequest) {
         }
         return partnerProfile;
       })
-      .filter((profile): profile is NonNullable<typeof profile> => !!profile)
-      .map(profile => ({
-        name: `${profile.firstName} ${profile.lastName}`,
-        profession: profile.profession,
-        companyName: profile.companyName,
-        photo: includePhoto ? profile.photo : null,
-        city: profile.city,
-        state: profile.state,
-      }));
+      .filter((profile): profile is NonNullable<typeof profile> => !!profile);
 
-    // Generate QR code if requested
-    let qrCodeDataUrl = null
-    if (includeQR) {
-      const profileUrl = `${process.env.NEXTAUTH_URL}/p/${profile.referralSlug}`
-      qrCodeDataUrl = await QRCode.toDataURL(profileUrl, {
-        width: 400,
-        margin: 2,
-        color: {
-          dark: "#7c3aed", // Purple
-          light: "#ffffff",
-        },
+    // Filter to selected partners if specified, otherwise use first 8
+    const filteredPartners = selectedPartnerIds && selectedPartnerIds.length > 0
+      ? allPartners.filter(p => selectedPartnerIds.includes(p.id))
+      : allPartners.slice(0, 8);
+
+    // Generate QR codes for each partner's profile
+    const baseUrl = process.env.NEXTAUTH_URL || 'https://spotlightcircles.com';
+    const partners = await Promise.all(
+      filteredPartners.map(async (p) => {
+        const partnerUrl = `${baseUrl}/p/${p.referralSlug}`;
+        let qrCode = null;
+        try {
+          qrCode = await QRCode.toDataURL(partnerUrl, {
+            width: 200,
+            margin: 1,
+            color: { dark: "#0A2540", light: "#ffffff" },
+          });
+        } catch (e) {
+          console.error("QR generation error for partner:", e);
+        }
+        return {
+          id: p.id,
+          name: `${p.firstName} ${p.lastName}`,
+          profession: p.profession,
+          companyName: p.companyName,
+          photo: p.photo,
+          city: p.city,
+          state: p.state,
+          profileUrl: partnerUrl,
+          qrCode,
+        };
       })
-    }
+    );
 
-    // Return poster data
+    // Generate main profile QR code
+    const profileUrl = `${baseUrl}/p/${profile.referralSlug}`
+    const mainQrCode = await QRCode.toDataURL(profileUrl, {
+      width: 400,
+      margin: 2,
+      color: { dark: "#0A2540", light: "#ffffff" },
+    })
+
+    // Return poster data with all available partners for selection
     return NextResponse.json({
       success: true,
       posterData: {
-        template,
         profile: {
           firstName: profile.firstName,
           lastName: profile.lastName,
@@ -98,15 +116,20 @@ export async function POST(req: NextRequest) {
           phone: profile.phone,
           website: profile.website,
           email: profile.user.email,
-          photo: includePhoto ? profile.photo : null,
+          photo: profile.photo,
           city: profile.city,
           state: profile.state,
         },
         partners,
-        customText: customText || "",
-        qrCode: qrCodeDataUrl,
-        profileUrl: `${process.env.NEXTAUTH_URL}/p/${profile.referralSlug}`,
+        qrCode: mainQrCode,
+        profileUrl,
       },
+      allPartners: allPartners.map(p => ({
+        id: p.id,
+        name: `${p.firstName} ${p.lastName}`,
+        profession: p.profession,
+        photo: p.photo,
+      })),
     })
   } catch (error: any) {
     console.error("Poster generation error:", error)

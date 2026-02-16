@@ -87,8 +87,17 @@ export default async function PartnersPage() {
     return partnerData?.profile
   })
 
+  // Build categories from partner professions (use profile.profession instead of generic "Professional" partnership.category)
   const categoriesList = Array.from(
-    new Set(activePartners.map((p) => p.category).filter(Boolean))
+    new Set(activePartners.map((p) => {
+      const isInitiator = p.initiatorId === session.user.id
+      const partnerData = isInitiator 
+        ? (p as any).receiver 
+        : (p as any).initiator
+      // Prefer the partner's actual profession over the partnership category
+      const category = partnerData?.profile?.profession || p.category
+      return category && category !== "Professional" ? category : partnerData?.profile?.profession || null
+    }).filter(Boolean))
   ) as string[]
 
   const stats = {

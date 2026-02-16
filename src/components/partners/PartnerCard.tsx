@@ -37,9 +37,9 @@ export function PartnerCard({ partnership, partner, profile }: PartnerCardProps)
                 {profile.city}{profile.state && `, ${profile.state}`}
               </p>
             )}
-            {partnership.category && (
+            {(partnership.category && partnership.category !== "Professional" ? partnership.category : profile.profession) && (
               <Badge variant="secondary" className="mt-2">
-                {partnership.category}
+                {partnership.category && partnership.category !== "Professional" ? partnership.category : profile.profession}
               </Badge>
             )}
           </div>

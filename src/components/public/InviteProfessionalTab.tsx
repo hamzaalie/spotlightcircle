@@ -50,12 +50,11 @@ export function InviteProfessionalTab() {
     setError("")
     
     // Generate default email template with user's information
-    const senderName = userProfile ? userProfile.firstName : "I"
-    const profession = userProfile?.profession || "my profession"
+    const senderName = userProfile ? `${userProfile.firstName} ${userProfile.lastName}`.trim() : "Your colleague"
     
     setEmailTemplate({
-      subject: `Join my professional network on Spotlight Circles`,
-      body: `Hi ${formData.firstName},\n\nIt's ${senderName}, from ${profession}. Clients often ask me for referrals I trust—and you're someone I'm always comfortable recommending.\n\nI've joined Spotlight Circles, a private referral platform for trusted, non-competing professionals. It simply formalizes the kind of referrals we already give—no ads, no selling, just trusted introductions.\n\nI'd like to include you in my personal referral circle.\n\nYou can learn more here:\nwww.spotlightcircles.com\n\nTo accept my invitation:\n[link]\n\nNo obligation—just an easy way to share and receive referrals.\n\nBest,\n${userProfile ? `${userProfile.firstName} ${userProfile.lastName}` : ""}`,
+      subject: `Join my trusted referral circle on Spotlight Circles`,
+      body: `Hi ${formData.firstName},\n\nI'm building a referral circle and would love to add you. Join me on Spotlight Circles!\n\nTo accept my invitation:\n[link]\n\nBest,\n${senderName}`,
     })
     setStep(2)
   }

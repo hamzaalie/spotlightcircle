@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "ls -la src/components/ui/ && rm -rf .next && prisma generate && next build",
+    "build": "prisma generate && next build",
     "start": "next start",
     "start:production": "NODE_ENV=production node server.js",
     "lint": "next lint",
