@@ -88,23 +88,21 @@ export default async function ReferralsPage() {
 
       {/* Referrals Tabs */}
       <Tabs defaultValue="received" className="space-y-4">
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <TabsList>
-            <TabsTrigger value="received">
+        <div className="flex items-center justify-end gap-3">
+          <TabsList className="bg-gray-100">
+            <TabsTrigger value="received" className="font-bold text-sm px-5 py-2 data-[state=active]:bg-brand-teal-600 data-[state=active]:text-white">
               Received ({receivedReferrals.length})
             </TabsTrigger>
-            <TabsTrigger value="sent">
+            <TabsTrigger value="sent" className="font-bold text-sm px-5 py-2 data-[state=active]:bg-brand-teal-600 data-[state=active]:text-white">
               Sent ({sentReferrals.length})
             </TabsTrigger>
           </TabsList>
-          <div className="flex gap-2">
-            <Link href="/dashboard/referrals/send">
-              <Button className="bg-brand-gold-400 hover:bg-brand-gold-500">
-                + Send New Referral
-              </Button>
-            </Link>
-            <ExportButton />
-          </div>
+          <Link href="/dashboard/referrals/send">
+            <Button className="bg-brand-gold-400 hover:bg-brand-gold-500 font-bold">
+              + Send New Referral
+            </Button>
+          </Link>
+          <ExportButton />
         </div>
 
         <TabsContent value="received" className="space-y-4">
