@@ -57,7 +57,7 @@ export default function PosterGenerator() {
   const posterRef = useRef<HTMLDivElement>(null)
 
   const MIN_PARTNERS = 4
-  const MAX_PARTNERS = 8
+  const MAX_PARTNERS = 10
 
   const generatePosterData = async (partnerIds?: string[]) => {
     setLoading(true)
@@ -232,7 +232,7 @@ export default function PosterGenerator() {
           </CardTitle>
           <CardDescription>
             Choose which partners to feature on your poster. 
-            Minimum {MIN_PARTNERS} partners, maximum {MAX_PARTNERS} partners.
+            We recommend a minimum of {MIN_PARTNERS} partners with a maximum of {MAX_PARTNERS}.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -242,7 +242,7 @@ export default function PosterGenerator() {
               <div>
                 <p className="font-medium text-yellow-800">Not Enough Partners</p>
                 <p className="text-sm text-yellow-700">
-                  You need at least {MIN_PARTNERS} active partners to create a poster. 
+                  We recommend a minimum of {MIN_PARTNERS} active partners to create a poster. 
                   You currently have {allPartners.length}. Invite more partners to get started!
                 </p>
               </div>
@@ -394,7 +394,7 @@ export default function PosterGenerator() {
 // Single poster template with partner QR codes and profile URLs
 function PosterTemplate({ data }: { data: PosterData }) {
   const personName = `${data.profile.firstName} ${data.profile.lastName}`
-  const partners = data.partners.slice(0, 8)
+  const partners = data.partners.slice(0, 10)
 
   return (
     <div className="h-full bg-white px-6 py-6 flex flex-col items-center justify-start">

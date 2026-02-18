@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
-import { Mail, Phone, MessageSquare, Calendar, Users } from "lucide-react"
+import { Mail, Phone, Calendar, Users } from "lucide-react"
 import { ReferralRequestActions } from "@/components/dashboard/ReferralRequestActions"
 import Link from "next/link"
 
@@ -46,34 +46,37 @@ export default async function ReferralRequestsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">My Client Referrals</h1>
-        <p className="text-gray-600">
-          Manage incoming requests from people who want referrals to your partners.
+        <h1 className="text-3xl font-bold">My Client Referrals</h1>
+        <p className="text-gray-600 mt-1">
+          Manage incoming requests from people who want referrals to your partners
         </p>
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="bg-gradient-to-br from-yellow-50 to-yellow-100 border-yellow-200">
-          <CardContent className="p-4 text-center">
-            <Users className="h-6 w-6 text-yellow-600 mx-auto mb-2" />
-            <div className="text-2xl font-bold text-yellow-700">{pendingRequests.length}</div>
-            <div className="text-xs text-yellow-600 font-medium">Pending Requests</div>
-          </CardContent>
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <Card>
+          <CardHeader className="pb-3">
+            <CardDescription>Pending</CardDescription>
+            <CardTitle className="text-3xl">{pendingRequests.length}</CardTitle>
+          </CardHeader>
         </Card>
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
-          <CardContent className="p-4 text-center">
-            <MessageSquare className="h-6 w-6 text-green-600 mx-auto mb-2" />
-            <div className="text-2xl font-bold text-green-700">{forwardedRequests.length}</div>
-            <div className="text-xs text-green-600 font-medium">Forwarded</div>
-          </CardContent>
+        <Card>
+          <CardHeader className="pb-3">
+            <CardDescription>Forwarded</CardDescription>
+            <CardTitle className="text-3xl">{forwardedRequests.length}</CardTitle>
+          </CardHeader>
         </Card>
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
-          <CardContent className="p-4 text-center">
-            <Calendar className="h-6 w-6 text-blue-600 mx-auto mb-2" />
-            <div className="text-2xl font-bold text-blue-700">{referralRequests.length}</div>
-            <div className="text-xs text-blue-600 font-medium">Total Requests</div>
-          </CardContent>
+        <Card>
+          <CardHeader className="pb-3">
+            <CardDescription>Total Requests</CardDescription>
+            <CardTitle className="text-3xl">{referralRequests.length}</CardTitle>
+          </CardHeader>
+        </Card>
+        <Card className="border-brand-teal-200 bg-brand-teal-50">
+          <CardHeader className="pb-3">
+            <CardDescription className="text-brand-teal-900">New Requests</CardDescription>
+            <CardTitle className="text-3xl text-brand-teal-600">{pendingRequests.length}</CardTitle>
+          </CardHeader>
         </Card>
       </div>
 

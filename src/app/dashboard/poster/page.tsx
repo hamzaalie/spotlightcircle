@@ -21,7 +21,7 @@ export default async function PosterGeneratorPage() {
           </h1>
         </div>
         <p className="text-gray-600">
-          Create professional marketing posters to promote your referral network
+          Create a professional poster featuring your current partners&apos; images and professions. We recommend a minimum of 4 partners with a maximum of 10.
         </p>
       </div>
 

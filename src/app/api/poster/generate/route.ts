@@ -62,10 +62,10 @@ export async function POST(req: NextRequest) {
       })
       .filter((profile): profile is NonNullable<typeof profile> => !!profile);
 
-    // Filter to selected partners if specified, otherwise use first 8
+    // Filter to selected partners if specified, otherwise use first 10
     const filteredPartners = selectedPartnerIds && selectedPartnerIds.length > 0
       ? allPartners.filter(p => selectedPartnerIds.includes(p.id))
-      : allPartners.slice(0, 8);
+      : allPartners.slice(0, 10);
 
     // Generate QR codes for each partner's profile
     const baseUrl = process.env.NEXTAUTH_URL || 'https://spotlightcircles.com';

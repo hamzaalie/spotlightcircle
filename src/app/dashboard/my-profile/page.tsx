@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma"
 import { redirect } from "next/navigation"
 import { ProfileTabs } from "@/components/public/ProfileTabs"
 import { InviteProfessionalTab } from "@/components/public/InviteProfessionalTab"
+import { InviteProfessionalsList } from "@/components/dashboard/InviteProfessionalsList"
 import { PartnersTab } from "@/components/public/PartnersTab"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -61,6 +62,49 @@ export default async function MyProfilePage() {
       photo: p.photo,
       referralSlug: p.referralSlug,
     }))
+
+  // Fetch accepted partner IDs to exclude from suggestions
+  const acceptedPartnerIds = partnerships
+    .map((p: any) => p.initiatorId === session.user.id ? p.receiverId : p.initiatorId)
+    .filter((id: any): id is string => !!id)
+
+  // Fetch suggested professionals (not already partners)
+  const suggestedProfessionals = await prisma.profile.findMany({
+    where: {
+      userId: {
+        not: session.user.id,
+        notIn: acceptedPartnerIds,
+      },
+    },
+    include: {
+      user: { select: { id: true } },
+    },
+    orderBy: { createdAt: "desc" },
+    take: 4,
+  })
+
+  // Check partnership status for each professional
+  const allPartnerships = await prisma.partnership.findMany({
+    where: {
+      OR: [
+        { initiatorId: session.user.id },
+        { receiverId: session.user.id },
+      ],
+    },
+    select: { initiatorId: true, receiverId: true, status: true },
+  })
+
+  const professionalsWithStatus = suggestedProfessionals.map((prof: any) => {
+    const partnership = allPartnerships.find((p: any) =>
+      (p.initiatorId === session.user.id && p.receiverId === prof.userId) ||
+      (p.receiverId === session.user.id && p.initiatorId === prof.userId)
+    )
+    return {
+      ...prof,
+      user: prof.user ?? { id: prof.userId },
+      partnershipStatus: partnership?.status || null,
+    }
+  })
 
   const initials = `${profile.firstName[0]}${profile.lastName[0]}`.toUpperCase()
   const location = [profile.city, profile.state].filter(Boolean).join(", ")
@@ -181,6 +225,40 @@ export default async function MyProfilePage() {
     </div>
   )
 
+  // Build Your Circle: two-column layout
+  const buildYourCircleContent = (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* Left: Invite a Professional form */}
+      <div>
+        <InviteProfessionalTab />
+      </div>
+
+      {/* Right: Invite Other Local Professionals */}
+      <Card>
+        <CardHeader className="bg-gray-50 border-b">
+          <CardTitle>Invite Other Local Professionals</CardTitle>
+          <p className="text-sm text-gray-600 mt-1">
+            Expand your Circle by inviting other, local, professionals. Choose from one below or go to the Directory.
+          </p>
+        </CardHeader>
+        <CardContent className="p-4">
+          {professionalsWithStatus.length === 0 ? (
+            <p className="text-gray-500 text-center py-8 text-sm">
+              No suggested professionals at the moment. Check back later!
+            </p>
+          ) : (
+            <InviteProfessionalsList professionals={professionalsWithStatus} />
+          )}
+          <div className="mt-4 pt-4 border-t">
+            <Button className="w-full bg-brand-teal-600 hover:bg-brand-teal-700" asChild>
+              <a href="/directory">Go to Directory</a>
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  )
+
   return (
     <div className="space-y-6">
       <div>
@@ -193,7 +271,7 @@ export default async function MyProfilePage() {
       <ProfileTabs>
         {{
           profile: profileContent,
-          buildYourCircle: <InviteProfessionalTab />,
+          buildYourCircle: buildYourCircleContent,
           partners: <PartnersTab partners={partners} />,
         }}
       </ProfileTabs>

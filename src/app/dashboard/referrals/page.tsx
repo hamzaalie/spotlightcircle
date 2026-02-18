@@ -50,12 +50,10 @@ export default async function ReferralsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <div>
-          <h1 className="text-3xl font-bold">My Circle Referrals</h1>
-          <p className="text-gray-600 mt-1">
-            Track and manage your referral exchanges
-          </p>
-        </div>
+        <h1 className="text-3xl font-bold">My Circle Referrals</h1>
+        <p className="text-gray-600 mt-1">
+          Track and manage your referral exchanges
+        </p>
       </div>
 
       {/* Stats */}
@@ -80,7 +78,7 @@ export default async function ReferralsPage() {
         </Card>
         <Card className="border-brand-teal-200 bg-brand-teal-50">
           <CardHeader className="pb-3">
-            <CardDescription className="text-purple-900">New Leads</CardDescription>
+            <CardDescription className="text-brand-teal-900">New Leads</CardDescription>
             <CardTitle className="text-3xl text-brand-teal-600">{stats.receivedNew}</CardTitle>
           </CardHeader>
         </Card>
