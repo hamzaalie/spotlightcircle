@@ -128,19 +128,17 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
               <div
                 className="w-full"
                 style={{
-                  backgroundColor: "#f7f7f7",
-                  borderTop: "2px solid #1a6b8a",
+                  backgroundColor: "#ffffff",
                 }}
               >
-                <div className="flex items-center px-[5%] py-[3%]" style={{ gap: "4%" }}>
+                <div className="flex items-center px-[6%] py-[4%]" style={{ gap: "5%" }}>
                   {/* Left side: QR Code with golden border */}
-                  <div className="flex-shrink-0" style={{ width: "28%" }}>
+                  <div className="flex-shrink-0" style={{ width: "26%" }}>
                     <div
-                      className="flex justify-center items-center"
                       style={{
-                        border: "3px solid #d4a843",
-                        borderRadius: "8px",
-                        padding: "clamp(6px, 1vw, 14px)",
+                        border: "2.5px solid #d4a843",
+                        borderRadius: "10px",
+                        padding: "clamp(8px, 1.2vw, 16px)",
                         backgroundColor: "#ffffff",
                       }}
                     >
@@ -163,85 +161,74 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
                   </div>
 
                   {/* Right side: Scan to Connect + URL pill */}
-                  <div className="flex flex-col items-center justify-center" style={{ width: "68%" }}>
+                  <div className="flex flex-col items-center justify-center" style={{ width: "64%" }}>
                     {/* "Scan to Connect" heading */}
                     <p
                       style={{
-                        color: "#1a3050",
-                        fontSize: "clamp(1rem, 2.8vw, 2rem)",
-                        fontWeight: 800,
-                        letterSpacing: "-0.02em",
-                        lineHeight: 1.1,
-                        marginBottom: "clamp(2px, 0.4vw, 6px)",
+                        fontFamily: "'Inter', sans-serif",
+                        color: "#1a2e44",
+                        fontSize: "clamp(1.1rem, 3.2vw, 2.2rem)",
+                        fontWeight: 900,
+                        letterSpacing: "-0.01em",
+                        lineHeight: 1.15,
+                        marginBottom: "clamp(4px, 0.6vw, 10px)",
                       }}
                     >
                       Scan to Connect
                     </p>
 
                     {/* "or visit" divider */}
-                    <div className="flex items-center w-full" style={{ margin: "clamp(2px, 0.5vw, 8px) 0", gap: "clamp(4px, 0.8vw, 12px)" }}>
-                      <div style={{ flex: 1, height: "2px", backgroundColor: "#c8922a" }} />
+                    <div className="flex items-center w-[85%]" style={{ margin: "clamp(2px, 0.4vw, 6px) 0", gap: "clamp(6px, 1vw, 14px)" }}>
+                      <div style={{ flex: 1, height: "1.5px", backgroundColor: "#c8922a" }} />
                       <span
                         style={{
-                          color: "#1a3050",
-                          fontSize: "clamp(0.55rem, 1.2vw, 0.95rem)",
-                          fontWeight: 500,
+                          fontFamily: "'Inter', sans-serif",
+                          color: "#4a5568",
+                          fontSize: "clamp(0.5rem, 1.1vw, 0.85rem)",
+                          fontWeight: 400,
+                          fontStyle: "italic",
                           whiteSpace: "nowrap",
                         }}
                       >
                         or visit
                       </span>
-                      <div style={{ flex: 1, height: "2px", backgroundColor: "#c8922a" }} />
+                      <div style={{ flex: 1, height: "1.5px", backgroundColor: "#c8922a" }} />
                     </div>
 
-                    {/* URL gradient pill with golden arrow/flare */}
+                    {/* URL gradient pill */}
                     <div
                       className="relative overflow-hidden"
                       style={{
-                        marginTop: "clamp(2px, 0.5vw, 8px)",
+                        marginTop: "clamp(4px, 0.6vw, 10px)",
                         width: "100%",
                         borderRadius: "999px",
-                        background: "linear-gradient(90deg, #1a3050 0%, #1a6b8a 60%, #2a98b8 100%)",
-                        padding: "clamp(6px, 1vw, 14px) clamp(10px, 2vw, 24px)",
-                        position: "relative",
+                        background: "linear-gradient(90deg, #0f2a3d 0%, #15526e 50%, #1e8aab 85%, #3ab0d0 100%)",
+                        padding: "clamp(8px, 1.2vw, 16px) clamp(14px, 2.5vw, 30px)",
+                        boxShadow: "0 2px 12px rgba(15, 42, 61, 0.3)",
                       }}
                     >
-                      {/* Golden arrow/flare on the left side */}
+                      {/* Golden flare accent */}
                       <div
                         style={{
                           position: "absolute",
-                          left: "-2px",
-                          top: "50%",
-                          transform: "translateY(-50%)",
-                          width: "clamp(14px, 3vw, 36px)",
-                          height: "clamp(14px, 3vw, 36px)",
+                          left: "8%",
+                          bottom: "0",
+                          width: "clamp(16px, 3vw, 40px)",
+                          height: "clamp(16px, 3vw, 40px)",
                           borderRadius: "50%",
-                          background: "radial-gradient(circle, #d4a843 0%, #c8922a 40%, transparent 70%)",
-                          filter: "blur(1px)",
-                          opacity: 0.9,
-                        }}
-                      />
-                      {/* Golden flare on the right bottom */}
-                      <div
-                        style={{
-                          position: "absolute",
-                          right: "15%",
-                          bottom: "-4px",
-                          width: "clamp(20px, 4vw, 50px)",
-                          height: "clamp(10px, 2vw, 24px)",
-                          borderRadius: "50%",
-                          background: "radial-gradient(ellipse, rgba(212,168,67,0.6) 0%, transparent 70%)",
+                          background: "radial-gradient(circle, rgba(212,168,67,0.8) 0%, rgba(200,146,42,0.4) 40%, transparent 70%)",
                           filter: "blur(2px)",
                         }}
                       />
                       <p
                         className="text-center relative"
                         style={{
+                          fontFamily: "'Inter', sans-serif",
                           color: "#ffffff",
-                          fontSize: "clamp(0.55rem, 1.4vw, 1.1rem)",
+                          fontSize: "clamp(0.6rem, 1.5vw, 1.15rem)",
                           fontWeight: 700,
-                          letterSpacing: "0.01em",
-                          lineHeight: 1.2,
+                          letterSpacing: "0.02em",
+                          lineHeight: 1.3,
                           zIndex: 1,
                         }}
                       >
