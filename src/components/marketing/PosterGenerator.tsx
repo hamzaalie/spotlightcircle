@@ -124,71 +124,130 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
                 draggable={false}
               />
 
-              {/* Part 2: Dynamic QR code section - matches the original poster design */}
+              {/* Part 2: Dynamic QR code section - matches the original poster design exactly */}
               <div
                 className="w-full"
                 style={{
-                  backgroundColor: "#f5f0e8",
+                  backgroundColor: "#f7f7f7",
+                  borderTop: "2px solid #1a6b8a",
                 }}
               >
-                <div className="flex items-center justify-between px-[6%] py-[3%]">
-                  {/* Left side: Text */}
-                  <div style={{ width: "28%" }}>
-                    <p
-                      className="leading-tight"
+                <div className="flex items-center px-[5%] py-[3%]" style={{ gap: "4%" }}>
+                  {/* Left side: QR Code with golden border */}
+                  <div className="flex-shrink-0" style={{ width: "28%" }}>
+                    <div
+                      className="flex justify-center items-center"
                       style={{
-                        color: "#c8922a",
-                        fontSize: "clamp(0.6rem, 1.3vw, 1rem)",
-                        fontWeight: 600,
-                        lineHeight: 1.35,
+                        border: "3px solid #d4a843",
+                        borderRadius: "8px",
+                        padding: "clamp(6px, 1vw, 14px)",
+                        backgroundColor: "#ffffff",
                       }}
                     >
-                      Scan the QR Code or visit the link below to see our full list of Trusted Referral Partners
-                    </p>
-                  </div>
-
-                  {/* Center: QR Code with shadow */}
-                  <div className="flex-shrink-0" style={{ width: "30%" }}>
-                    <div className="flex justify-center">
-                      <div
-                        className="bg-white rounded-md"
-                        style={{
-                          padding: "clamp(4px, 0.8vw, 10px)",
-                          boxShadow: "0 4px 24px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08)",
-                        }}
-                      >
-                        {qrCodeUrl ? (
-                          <img
-                            src={qrCodeUrl}
-                            alt="Your QR Code"
-                            className="block"
-                            style={{ width: "clamp(80px, 14vw, 160px)", height: "clamp(80px, 14vw, 160px)" }}
-                          />
-                        ) : (
-                          <div
-                            className="bg-gray-200 flex items-center justify-center text-gray-400 text-xs"
-                            style={{ width: "clamp(80px, 14vw, 160px)", height: "clamp(80px, 14vw, 160px)" }}
-                          >
-                            QR Code
-                          </div>
-                        )}
-                      </div>
+                      {qrCodeUrl ? (
+                        <img
+                          src={qrCodeUrl}
+                          alt="Your QR Code"
+                          className="block"
+                          style={{ width: "100%", height: "auto" }}
+                        />
+                      ) : (
+                        <div
+                          className="bg-gray-200 flex items-center justify-center text-gray-400 text-xs"
+                          style={{ width: "clamp(80px, 14vw, 160px)", height: "clamp(80px, 14vw, 160px)" }}
+                        >
+                          QR Code
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  {/* Right side: URL */}
-                  <div style={{ width: "30%" }}>
+                  {/* Right side: Scan to Connect + URL pill */}
+                  <div className="flex flex-col items-center justify-center" style={{ width: "68%" }}>
+                    {/* "Scan to Connect" heading */}
                     <p
-                      className="break-all"
                       style={{
-                        color: "#1a3c5e",
-                        fontSize: "clamp(0.5rem, 1vw, 0.8rem)",
-                        fontWeight: 500,
-                        lineHeight: 1.4,
+                        color: "#1a3050",
+                        fontSize: "clamp(1rem, 2.8vw, 2rem)",
+                        fontWeight: 800,
+                        letterSpacing: "-0.02em",
+                        lineHeight: 1.1,
+                        marginBottom: "clamp(2px, 0.4vw, 6px)",
                       }}
                     >
-                      {profileUrl}
+                      Scan to Connect
                     </p>
+
+                    {/* "or visit" divider */}
+                    <div className="flex items-center w-full" style={{ margin: "clamp(2px, 0.5vw, 8px) 0", gap: "clamp(4px, 0.8vw, 12px)" }}>
+                      <div style={{ flex: 1, height: "2px", backgroundColor: "#c8922a" }} />
+                      <span
+                        style={{
+                          color: "#1a3050",
+                          fontSize: "clamp(0.55rem, 1.2vw, 0.95rem)",
+                          fontWeight: 500,
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        or visit
+                      </span>
+                      <div style={{ flex: 1, height: "2px", backgroundColor: "#c8922a" }} />
+                    </div>
+
+                    {/* URL gradient pill with golden arrow/flare */}
+                    <div
+                      className="relative overflow-hidden"
+                      style={{
+                        marginTop: "clamp(2px, 0.5vw, 8px)",
+                        width: "100%",
+                        borderRadius: "999px",
+                        background: "linear-gradient(90deg, #1a3050 0%, #1a6b8a 60%, #2a98b8 100%)",
+                        padding: "clamp(6px, 1vw, 14px) clamp(10px, 2vw, 24px)",
+                        position: "relative",
+                      }}
+                    >
+                      {/* Golden arrow/flare on the left side */}
+                      <div
+                        style={{
+                          position: "absolute",
+                          left: "-2px",
+                          top: "50%",
+                          transform: "translateY(-50%)",
+                          width: "clamp(14px, 3vw, 36px)",
+                          height: "clamp(14px, 3vw, 36px)",
+                          borderRadius: "50%",
+                          background: "radial-gradient(circle, #d4a843 0%, #c8922a 40%, transparent 70%)",
+                          filter: "blur(1px)",
+                          opacity: 0.9,
+                        }}
+                      />
+                      {/* Golden flare on the right bottom */}
+                      <div
+                        style={{
+                          position: "absolute",
+                          right: "15%",
+                          bottom: "-4px",
+                          width: "clamp(20px, 4vw, 50px)",
+                          height: "clamp(10px, 2vw, 24px)",
+                          borderRadius: "50%",
+                          background: "radial-gradient(ellipse, rgba(212,168,67,0.6) 0%, transparent 70%)",
+                          filter: "blur(2px)",
+                        }}
+                      />
+                      <p
+                        className="text-center relative"
+                        style={{
+                          color: "#ffffff",
+                          fontSize: "clamp(0.55rem, 1.4vw, 1.1rem)",
+                          fontWeight: 700,
+                          letterSpacing: "0.01em",
+                          lineHeight: 1.2,
+                          zIndex: 1,
+                        }}
+                      >
+                        {profileUrl.replace(/^https?:\/\//, "www.")}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
