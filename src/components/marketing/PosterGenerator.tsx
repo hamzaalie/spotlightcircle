@@ -168,7 +168,7 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
                         fontFamily: "'Inter', sans-serif",
                         color: "#1a2e44",
                         fontSize: "clamp(1.1rem, 3.2vw, 2.2rem)",
-                        fontWeight: 900,
+                        fontWeight: 700,
                         letterSpacing: "-0.01em",
                         lineHeight: 1.15,
                         marginBottom: "clamp(4px, 0.6vw, 10px)",
@@ -207,26 +207,13 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
                         boxShadow: "0 2px 12px rgba(15, 42, 61, 0.3)",
                       }}
                     >
-                      {/* Golden flare accent */}
-                      <div
-                        style={{
-                          position: "absolute",
-                          left: "8%",
-                          bottom: "0",
-                          width: "clamp(16px, 3vw, 40px)",
-                          height: "clamp(16px, 3vw, 40px)",
-                          borderRadius: "50%",
-                          background: "radial-gradient(circle, rgba(212,168,67,0.8) 0%, rgba(200,146,42,0.4) 40%, transparent 70%)",
-                          filter: "blur(2px)",
-                        }}
-                      />
                       <p
                         className="text-center relative"
                         style={{
                           fontFamily: "'Inter', sans-serif",
                           color: "#ffffff",
                           fontSize: "clamp(0.6rem, 1.5vw, 1.15rem)",
-                          fontWeight: 700,
+                          fontWeight: 500,
                           letterSpacing: "0.02em",
                           lineHeight: 1.3,
                           zIndex: 1,
