@@ -124,55 +124,68 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
                 draggable={false}
               />
 
-              {/* Part 2: Dynamic QR code section - matches the original design */}
+              {/* Part 2: Dynamic QR code section - matches the original poster design */}
               <div
-                className="w-full relative"
+                className="w-full"
                 style={{
-                  background: "linear-gradient(to bottom, #f8f6f3, #f0ede8)",
+                  backgroundColor: "#f5f0e8",
                 }}
               >
-                <div className="flex items-center justify-center gap-6 px-8 py-6">
+                <div className="flex items-center justify-between px-[6%] py-[3%]">
                   {/* Left side: Text */}
-                  <div className="flex-1 text-right">
+                  <div style={{ width: "28%" }}>
                     <p
-                      className="font-semibold leading-snug"
-                      style={{ color: "#1a3c5e", fontSize: "clamp(0.7rem, 1.4vw, 1.1rem)" }}
+                      className="leading-tight"
+                      style={{
+                        color: "#c8922a",
+                        fontSize: "clamp(0.6rem, 1.3vw, 1rem)",
+                        fontWeight: 600,
+                        lineHeight: 1.35,
+                      }}
                     >
-                      Scan the QR Code or visit the<br />link below to see our full list<br />of Trusted Referral Partners
+                      Scan the QR Code or visit the link below to see our full list of Trusted Referral Partners
                     </p>
                   </div>
 
                   {/* Center: QR Code with shadow */}
-                  <div className="flex-shrink-0">
-                    <div
-                      className="bg-white rounded-lg p-2"
-                      style={{
-                        boxShadow: "0 4px 20px rgba(0,0,0,0.15), 0 2px 8px rgba(0,0,0,0.1)",
-                      }}
-                    >
-                      {qrCodeUrl ? (
-                        <img
-                          src={qrCodeUrl}
-                          alt="Your QR Code"
-                          className="block"
-                          style={{ width: "clamp(80px, 12vw, 140px)", height: "clamp(80px, 12vw, 140px)" }}
-                        />
-                      ) : (
-                        <div
-                          className="bg-gray-200 flex items-center justify-center text-gray-400 text-xs"
-                          style={{ width: "clamp(80px, 12vw, 140px)", height: "clamp(80px, 12vw, 140px)" }}
-                        >
-                          QR Code
-                        </div>
-                      )}
+                  <div className="flex-shrink-0" style={{ width: "30%" }}>
+                    <div className="flex justify-center">
+                      <div
+                        className="bg-white rounded-md"
+                        style={{
+                          padding: "clamp(4px, 0.8vw, 10px)",
+                          boxShadow: "0 4px 24px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08)",
+                        }}
+                      >
+                        {qrCodeUrl ? (
+                          <img
+                            src={qrCodeUrl}
+                            alt="Your QR Code"
+                            className="block"
+                            style={{ width: "clamp(80px, 14vw, 160px)", height: "clamp(80px, 14vw, 160px)" }}
+                          />
+                        ) : (
+                          <div
+                            className="bg-gray-200 flex items-center justify-center text-gray-400 text-xs"
+                            style={{ width: "clamp(80px, 14vw, 160px)", height: "clamp(80px, 14vw, 160px)" }}
+                          >
+                            QR Code
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
 
                   {/* Right side: URL */}
-                  <div className="flex-1">
+                  <div style={{ width: "30%" }}>
                     <p
-                      className="font-medium break-all leading-snug"
-                      style={{ color: "#1a3c5e", fontSize: "clamp(0.55rem, 1vw, 0.85rem)" }}
+                      className="break-all"
+                      style={{
+                        color: "#1a3c5e",
+                        fontSize: "clamp(0.5rem, 1vw, 0.8rem)",
+                        fontWeight: 500,
+                        lineHeight: 1.4,
+                      }}
                     >
                       {profileUrl}
                     </p>
