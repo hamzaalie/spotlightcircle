@@ -23,15 +23,9 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
     if (!posterRef.current) throw new Error("Poster ref not available")
 
     const posterElement = posterRef.current
-    const clone = posterElement.cloneNode(true) as HTMLElement
-    clone.style.position = "absolute"
-    clone.style.left = "-9999px"
-    clone.style.width = "2550px"
-    clone.style.maxWidth = "2550px"
-    clone.style.transform = "none"
-    document.body.appendChild(clone)
 
-    const images = clone.getElementsByTagName("img")
+    // Wait for all images to load
+    const images = posterElement.getElementsByTagName("img")
     await Promise.all(
       Array.from(images).map((img) => {
         if (img.complete) return Promise.resolve()
@@ -42,15 +36,15 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
       })
     )
 
-    const canvas = await html2canvas(clone, {
-      scale: 1,
+    // Capture the visible poster at high scale to preserve layout exactly
+    const canvas = await html2canvas(posterElement, {
+      scale: 4,
       backgroundColor: "#ffffff",
       logging: false,
       useCORS: true,
       allowTaint: true,
     })
 
-    document.body.removeChild(clone)
     return canvas
   }
 
