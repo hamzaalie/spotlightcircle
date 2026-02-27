@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
-import { Users, Link2, BarChart3, Settings, LogOut, Mail, Headphones, UserPlus, User as UserIcon } from "lucide-react"
+import { Users, Link2, BarChart3, Settings, LogOut, Mail, Headphones, UserPlus, User as UserIcon, Pencil } from "lucide-react"
 
 interface DashboardNavProps {
   user: {
@@ -40,6 +40,7 @@ export default function DashboardNav({ user, pendingInvitations = 0 }: Dashboard
     { name: "My Circle Referrals", href: "/dashboard/referrals", icon: Link2 },
     { name: "My Client Referrals", href: "/dashboard/referral-requests", icon: UserPlus },
     { name: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
+    { name: "Settings", href: "/dashboard/settings", icon: Settings },
   ]
 
   return (
@@ -79,13 +80,6 @@ export default function DashboardNav({ user, pendingInvitations = 0 }: Dashboard
                 <Link href="/dashboard/support" className="flex items-center gap-2">
                   <Headphones className="h-4 w-4" />
                   Support
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link href="/dashboard/settings" className="flex items-center gap-2">
-                  <Settings className="h-4 w-4" />
-                  Settings
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />

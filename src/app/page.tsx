@@ -155,20 +155,9 @@ export default function HomePage() {
       <PublicNav />
 
       {/* Hero Video Section */}
-      <section className="relative pt-28 lg:pt-32 pb-16 bg-white">
+      <section className="relative pt-20 lg:pt-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Pre-Video Content */}
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
-              Grow Revenues Through Referrals – Not Expensive Advertising
-            </h2>
-            <p className="text-xl text-gray-700 font-medium max-w-2xl mx-auto">
-              Create Reciprocal Referrals With Trusted Professionals
-            </p>
-          </div>
-
-          {/* Video */}
-          <div className="rounded-[2rem] overflow-hidden shadow-xl mb-12 bg-black">
+          <div className="rounded-[2rem] overflow-hidden shadow-xl bg-black">
             <video
               className="w-full h-auto"
               autoPlay
@@ -176,54 +165,81 @@ export default function HomePage() {
               loop
               playsInline
             >
-              <source src="/images/Homepage Video v.03.mp4" type="video/mp4" />
+              <source src="/images/Homepag v.05.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           </div>
+        </div>
+      </section>
 
-          {/* Post-Video Content */}
-          <div className="text-center max-w-3xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
-              Turn Relationships Into Referrals Automatically
-            </h3>
-            
-            <div className="space-y-4">
-              <Link href="/auth/signup">
-                <button className="w-full sm:w-auto px-8 py-4 bg-brand-teal-600 hover:bg-brand-teal-700 text-white text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
-                  Start Your Circle Today
-                </button>
-              </Link>
-              
-              <p className="text-gray-700 text-lg font-medium">
-                No Ads. No Selling. Just Trusted Referrals.
+      {/* Introducing Spotlight Circles */}
+      <section className="py-16 lg:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
+                Introducing Spotlight Circles
+              </h2>
+              <p className="text-xl text-gray-700 leading-relaxed">
+                A digital referral network that connects trusted, non-competing professionals
               </p>
+            </div>
+            <div>
+              <ul className="space-y-4">
+                <li className="flex items-center gap-3">
+                  <span className="w-2 h-2 bg-gray-900 rounded-sm flex-shrink-0"></span>
+                  <span className="text-xl font-medium text-gray-900">No meetings.</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span className="w-2 h-2 bg-gray-900 rounded-sm flex-shrink-0"></span>
+                  <span className="text-xl font-medium text-gray-900">No advertising spend.</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span className="w-2 h-2 bg-gray-900 rounded-sm flex-shrink-0"></span>
+                  <span className="text-xl font-medium text-gray-900">No cold outreach.</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* New Section 2 - Why Trusted Referrals Work Best */}
-      <section className="py-16 bg-white">
+      {/* Built Around the Clients You Already Serve */}
+      <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-8">
-              Why Trusted Referrals Work Best
-            </h2>
-            <div className="max-w-3xl mx-auto space-y-6">
-              <div className="flex items-center justify-start gap-4 text-xl text-gray-700">
-                <CheckCircle2 className="w-8 h-8 text-brand-teal-600 flex-shrink-0" />
-                <span className="font-medium">Referrals Convert Better Than Ads</span>
-              </div>
-              <div className="flex items-center justify-start gap-4 text-xl text-gray-700">
-                <CheckCircle2 className="w-8 h-8 text-brand-teal-600 flex-shrink-0" />
-                <span className="font-medium">Trusted Professionals Share Clients Organically</span>
-              </div>
-              <div className="flex items-center justify-start gap-4 text-xl text-gray-700">
-                <CheckCircle2 className="w-8 h-8 text-brand-teal-600 flex-shrink-0" />
-                <span className="font-medium">Networks Grow Naturally Through Relationships</span>
-              </div>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 text-center mb-12">
+            Built Around the Clients You Already Serve
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
+            <p className="text-xl text-gray-700 leading-relaxed">
+              Spotlight Circles turns your existing client relationships into a shared growth network.
+            </p>
+            <div className="bg-gray-200 rounded-2xl p-8">
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  <span className="text-gray-700 mt-1">○</span>
+                  <span className="text-lg text-gray-900">You invite trusted professionals.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-gray-700 mt-1">○</span>
+                  <span className="text-lg text-gray-900">They do the same.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-gray-700 mt-1">○</span>
+                  <span className="text-lg text-gray-900">Your clients gain access to vetted recommendations.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-gray-700 mt-1">○</span>
+                  <span className="text-lg text-gray-900">You receive reciprocal referrals in return.</span>
+                </li>
+              </ul>
             </div>
           </div>
+
+          <p className="text-2xl md:text-3xl font-bold text-gray-900 text-center mt-12">
+            The circle grows. So does your reach.
+          </p>
         </div>
       </section>
 
@@ -415,7 +431,7 @@ export default function HomePage() {
               loop
               playsInline
             >
-              <source src="/images/circles V3.mp4" type="video/mp4" />
+              <source src="/images/Circles v.4.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           </div>

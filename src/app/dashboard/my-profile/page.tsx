@@ -46,22 +46,23 @@ export default async function MyProfilePage() {
     },
   })
 
-  const partners = partnerships
-    .map((p: any) => {
-      const partnerProfile = p.initiatorId === session.user.id ? p.receiver?.profile : p.initiator?.profile
-      return partnerProfile
-    })
-    .filter(Boolean)
-    .map((p: any) => ({
-      id: p.id,
-      firstName: p.firstName,
-      lastName: p.lastName,
-      profession: p.profession,
-      city: p.city,
-      state: p.state,
-      photo: p.photo,
-      referralSlug: p.referralSlug,
-    }))
+  const partnersMap = new Map<string, any>()
+  partnerships.forEach((p: any) => {
+    const partnerProfile = p.initiatorId === session.user.id ? p.receiver?.profile : p.initiator?.profile
+    if (partnerProfile && !partnersMap.has(partnerProfile.id)) {
+      partnersMap.set(partnerProfile.id, {
+        id: partnerProfile.id,
+        firstName: partnerProfile.firstName,
+        lastName: partnerProfile.lastName,
+        profession: partnerProfile.profession,
+        city: partnerProfile.city,
+        state: partnerProfile.state,
+        photo: partnerProfile.photo,
+        referralSlug: partnerProfile.referralSlug,
+      })
+    }
+  })
+  const partners = Array.from(partnersMap.values())
 
   // Fetch accepted partner IDs to exclude from suggestions
   const acceptedPartnerIds = partnerships
@@ -192,7 +193,7 @@ export default async function MyProfilePage() {
 
               {/* Edit Button */}
               <div className="pt-4">
-                <Link href="/dashboard/settings">
+                <Link href="/dashboard/edit-profile">
                   <Button variant="outline">Edit Profile</Button>
                 </Link>
               </div>
