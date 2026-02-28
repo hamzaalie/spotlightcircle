@@ -53,6 +53,8 @@ export default function SubscriptionPlans({
 }: SubscriptionPlansProps) {
   const [loading, setLoading] = useState<string | null>(null)
   const [error, setError] = useState("")
+  const [showCancelConfirm, setShowCancelConfirm] = useState(false)
+  const [cancelSuccess, setCancelSuccess] = useState(false)
 
   const handleSubscribe = async (planId: string) => {
     setLoading(planId)
@@ -80,6 +82,30 @@ export default function SubscriptionPlans({
       }
     } catch (err: any) {
       setError(err.message)
+      setLoading(null)
+    }
+  }
+
+  const handleCancelSubscription = async () => {
+    setLoading("cancel")
+    setError("")
+
+    try {
+      const res = await fetch("/api/stripe/cancel", {
+        method: "POST",
+      })
+
+      const data = await res.json()
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to cancel subscription")
+      }
+
+      setCancelSuccess(true)
+      setShowCancelConfirm(false)
+    } catch (err: any) {
+      setError(err.message)
+    } finally {
       setLoading(null)
     }
   }
@@ -113,6 +139,17 @@ export default function SubscriptionPlans({
       {error && (
         <div className="p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-md">
           {error}
+        </div>
+      )}
+
+      {cancelSuccess && (
+        <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-md">
+          <p className="text-sm font-medium text-yellow-800">
+            Your subscription has been cancelled.
+          </p>
+          <p className="text-sm text-yellow-700 mt-1">
+            You&apos;ll continue to have access until the end of your current billing period.
+          </p>
         </div>
       )}
 
@@ -205,25 +242,70 @@ export default function SubscriptionPlans({
           <CardHeader>
             <CardTitle>Manage Subscription</CardTitle>
             <CardDescription>
-              Update payment method, view invoices, or cancel subscription
+              Update payment method, view invoices, or cancel your plan
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <Button
-              onClick={handleManageSubscription}
-              disabled={loading === "portal"}
-              variant="outline"
-              className="w-full"
-            >
-              {loading === "portal" ? (
-                <>
-                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  Opening...
-                </>
-              ) : (
-                "Open Billing Portal"
-              )}
-            </Button>
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <Button
+                onClick={handleManageSubscription}
+                disabled={loading === "portal"}
+                variant="outline"
+                className="w-full"
+              >
+                {loading === "portal" ? (
+                  <>
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    Opening...
+                  </>
+                ) : (
+                  "Update Payment / View Invoices"
+                )}
+              </Button>
+
+              <Button
+                onClick={() => setShowCancelConfirm(true)}
+                variant="outline"
+                className="w-full border-red-300 text-red-600 hover:bg-red-50 hover:text-red-700"
+              >
+                Cancel Subscription
+              </Button>
+            </div>
+
+            {showCancelConfirm && (
+              <div className="p-4 bg-red-50 border border-red-200 rounded-lg space-y-3">
+                <p className="text-sm text-red-800 font-medium">
+                  Are you sure you want to cancel your subscription?
+                </p>
+                <p className="text-sm text-red-700">
+                  You&apos;ll lose access to all premium features at the end of your current billing period.
+                </p>
+                <div className="flex gap-3">
+                  <Button
+                    onClick={handleCancelSubscription}
+                    disabled={loading === "cancel"}
+                    variant="destructive"
+                    size="sm"
+                  >
+                    {loading === "cancel" ? (
+                      <>
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        Cancelling...
+                      </>
+                    ) : (
+                      "Yes, Cancel My Subscription"
+                    )}
+                  </Button>
+                  <Button
+                    onClick={() => setShowCancelConfirm(false)}
+                    variant="outline"
+                    size="sm"
+                  >
+                    Keep My Plan
+                  </Button>
+                </div>
+              </div>
+            )}
           </CardContent>
         </Card>
       )}
