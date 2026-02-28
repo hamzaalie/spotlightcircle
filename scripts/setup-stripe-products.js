@@ -57,7 +57,7 @@ async function setupStripeProducts() {
 
     const setupFeePrice = await stripe.prices.create({
       product: setupFeeProduct.id,
-      unit_amount: 1995, // $19.95
+      unit_amount: 995, // $9.95
       currency: 'usd',
     });
 
