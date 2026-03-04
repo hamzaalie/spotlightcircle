@@ -235,26 +235,22 @@ export default function AdminUsersPage() {
 
       {/* Users Table */}
       <Card>
-        <div className="overflow-x-auto">
-          <table className="w-full">
+        <table className="w-full">
             <thead className="border-b bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                   User
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                  Profession
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                   Location
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                   Referrals
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                   Joined
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                <th className="px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500">
                   Actions
                 </th>
               </tr>
@@ -262,20 +258,20 @@ export default function AdminUsersPage() {
             <tbody className="divide-y divide-gray-200 bg-white">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-sm text-gray-500">
+                  <td colSpan={5} className="px-4 py-12 text-center text-sm text-gray-500">
                     Loading users...
                   </td>
                 </tr>
               ) : users.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-sm text-gray-500">
+                  <td colSpan={5} className="px-4 py-12 text-center text-sm text-gray-500">
                     No users found
                   </td>
                 </tr>
               ) : (
                 users.map((user) => (
-                  <tr key={user.id} className="hover:bg-gray-50">
-                    <td className="whitespace-nowrap px-6 py-4">
+                  <tr key={user.id} className="hover:bg-gray-50 cursor-pointer" onClick={() => fetchUserDetails(user.id)}>
+                    <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <Avatar>
                           <AvatarImage src={user.profile?.photo || undefined} />
@@ -283,13 +279,18 @@ export default function AdminUsersPage() {
                             {user.profile?.firstName?.[0] || user.email[0].toUpperCase()}
                           </AvatarFallback>
                         </Avatar>
-                        <div>
-                          <div className="font-medium text-gray-900">
+                        <div className="min-w-0">
+                          <div className="font-medium text-gray-900 truncate">
                             {user.profile
                               ? `${user.profile.firstName} ${user.profile.lastName}`
                               : "No Profile"}
+                            {user.role === "ADMIN" && (
+                              <Badge className="ml-2 bg-purple-100 text-purple-700 text-[10px] px-1.5 py-0">
+                                Admin
+                              </Badge>
+                            )}
                           </div>
-                          <div className="text-sm text-gray-500">{user.email}</div>
+                          <div className="text-sm text-gray-500 truncate">{user.email}</div>
                           {user.profile?.profession && (
                             <div className="text-xs text-brand-teal-600">
                               {user.profile.profession}
@@ -298,23 +299,12 @@ export default function AdminUsersPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="whitespace-nowrap px-6 py-4">
-                      {user.role === "ADMIN" ? (
-                        <Badge className="bg-purple-100 text-purple-700">
-                          Admin
-                        </Badge>
-                      ) : (
-                        <span className="text-sm text-gray-900">
-                          {user.profile?.profession || "—"}
-                        </span>
-                      )}
-                    </td>
-                    <td className="whitespace-nowrap px-6 py-4 text-sm text-gray-500">
+                    <td className="px-4 py-3 text-sm text-gray-500">
                       {user.profile?.city && user.profile?.state
                         ? `${user.profile.city}, ${user.profile.state}`
                         : "-"}
                     </td>
-                    <td className="whitespace-nowrap px-6 py-4 text-sm text-gray-500">
+                    <td className="px-4 py-3 text-sm text-gray-500">
                       <div className="flex gap-2">
                         <span className="text-green-600">
                           ↑{user._count.referralsSent}
@@ -324,16 +314,16 @@ export default function AdminUsersPage() {
                         </span>
                       </div>
                     </td>
-                    <td className="whitespace-nowrap px-6 py-4 text-sm text-gray-500">
+                    <td className="px-4 py-3 text-sm text-gray-500">
                       {new Date(user.createdAt).toLocaleDateString()}
                     </td>
-                    <td className="whitespace-nowrap px-6 py-4 text-sm">
+                    <td className="px-4 py-3 text-sm text-right">
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => fetchUserDetails(user.id)}
+                        onClick={(e) => { e.stopPropagation(); fetchUserDetails(user.id) }}
                       >
-                        View Details
+                        Details
                       </Button>
                     </td>
                   </tr>
@@ -341,7 +331,6 @@ export default function AdminUsersPage() {
               )}
             </tbody>
           </table>
-        </div>
       </Card>
 
       {/* User Details Modal */}
