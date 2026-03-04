@@ -226,8 +226,8 @@ export default function CSVImportClient() {
 
   const downloadTemplate = () => {
     const template = [
-      ['Company', 'Email', 'Street', 'City', 'State', 'Zip Code', 'Country', 'Phone', 'Website', 'Sub Category', 'First Name', 'Last Name', 'Title'],
-      ['Acme Corp', 'john.doe@example.com', '123 Main St', 'New York', 'NY', '10001', 'US', '(555) 123-4567', 'https://example.com', 'Real Estate', 'John', 'Doe', 'Real Estate Agent'],
+      ['Company', 'Email', 'Street', 'City', 'State', 'Zip Code', 'Country', 'Phone', 'Website', 'Sub Category', 'First Name', 'Last Name', 'Profession', 'Title'],
+      ['Acme Corp', 'john.doe@example.com', '123 Main St', 'New York', 'NY', '10001', 'US', '(555) 123-4567', 'https://example.com', 'Real Estate', 'John', 'Doe', 'Realtor', 'Senior Agent'],
     ]
 
     const csv = template.map(row => row.join(',')).join('\n')
@@ -273,14 +273,15 @@ export default function CSVImportClient() {
               <li><strong>Email</strong> - Professional's email address (must be unique)</li>
               <li><strong>First Name</strong> - First name</li>
               <li><strong>Last Name</strong> - Last name</li>
+              <li><strong>Profession</strong> - Profession (e.g. Realtor, Dentist, Veterinarian)</li>
               <li><strong>City</strong> - City</li>
               <li><strong>Zip Code</strong> - Postal code</li>
-              <li><strong>Title</strong> - Job title/profession</li>
             </ul>
             
             <p className="font-medium mt-4">Optional Columns:</p>
             <ul className="list-disc list-inside space-y-1 ml-2">
               <li>Company - Company name</li>
+              <li>Title - Job title (e.g. Senior Agent, Dr.)</li>
               <li>Phone - Phone number</li>
               <li>Website - Website URL</li>
               <li>Street - Street address</li>
@@ -393,7 +394,7 @@ export default function CSVImportClient() {
                     <th className="text-left p-2">Name</th>
                     <th className="text-left p-2">Email</th>
                     <th className="text-left p-2">Company</th>
-                    <th className="text-left p-2">Title</th>
+                    <th className="text-left p-2">Profession</th>
                     <th className="text-left p-2">City, State</th>
                   </tr>
                 </thead>
@@ -403,7 +404,7 @@ export default function CSVImportClient() {
                       <td className="p-2">{row["First Name"]} {row["Last Name"]}</td>
                       <td className="p-2">{row.Email}</td>
                       <td className="p-2">{row.Company || '-'}</td>
-                      <td className="p-2">{row.Title || '-'}</td>
+                      <td className="p-2">{row.Profession || row.Title || '-'}</td>
                       <td className="p-2">{row.City}, {row.State || '-'}</td>
                     </tr>
                   ))}

@@ -12,7 +12,8 @@ import {
   LogOut,
   Mail,
   Tag,
-  Upload
+  Upload,
+  CreditCard
 } from "lucide-react"
 
 export default async function AdminLayout({
@@ -51,9 +52,14 @@ export default async function AdminLayout({
       icon: Upload,
     },
     {
-      name: "Categories",
+      name: "Professional Categories",
       href: "/admin/categories",
       icon: Tag,
+    },
+    {
+      name: "Payments",
+      href: "/admin/payments",
+      icon: CreditCard,
     },
     // {
     //   name: "Waitlist",

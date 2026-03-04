@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
 import { prisma } from "@/lib/prisma"
+import { stripe } from "@/lib/stripe"
 
 // GET /api/admin/users/[id] - Get user details
 export async function GET(
@@ -168,6 +169,23 @@ export async function DELETE(
 
     if (adminUser?.role !== "ADMIN") {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+    }
+
+    // Cancel Stripe subscription before deleting
+    const userToDelete = await prisma.user.findUnique({
+      where: { id: params.id },
+      include: { subscription: true },
+    })
+
+    if (userToDelete?.subscription?.stripeSubscriptionId) {
+      try {
+        await stripe.subscriptions.cancel(
+          userToDelete.subscription.stripeSubscriptionId
+        )
+      } catch (stripeError) {
+        console.error("Error canceling Stripe subscription:", stripeError)
+        // Continue with deletion even if Stripe cancel fails
+      }
     }
 
     // Delete user and all related data (cascade)

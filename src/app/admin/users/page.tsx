@@ -158,6 +158,11 @@ export default function AdminUsersPage() {
     professionals: users.filter(u => u.role === "PROFESSIONAL").length,
   }
 
+  // Get unique professions for filter
+  const professions = Array.from(
+    new Set(users.map(u => u.profile?.profession).filter(Boolean))
+  ).sort() as string[]
+
   return (
     <div className="p-8">
       <AdminHeader
@@ -238,7 +243,7 @@ export default function AdminUsersPage() {
                   User
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                  Role
+                  Profession
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                   Location
@@ -294,15 +299,15 @@ export default function AdminUsersPage() {
                       </div>
                     </td>
                     <td className="whitespace-nowrap px-6 py-4">
-                      <Badge
-                        className={
-                          user.role === "ADMIN"
-                            ? "bg-purple-100 text-purple-700"
-                            : "bg-brand-teal-100 text-brand-teal-700"
-                        }
-                      >
-                        {user.role}
-                      </Badge>
+                      {user.role === "ADMIN" ? (
+                        <Badge className="bg-purple-100 text-purple-700">
+                          Admin
+                        </Badge>
+                      ) : (
+                        <span className="text-sm text-gray-900">
+                          {user.profile?.profession || "—"}
+                        </span>
+                      )}
                     </td>
                     <td className="whitespace-nowrap px-6 py-4 text-sm text-gray-500">
                       {user.profile?.city && user.profile?.state
