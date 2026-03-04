@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/dialog"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
-import { Users, Search, UserCheck, UserX, Calendar, Mail, MapPin, Briefcase } from "lucide-react"
+import { Users, Search, UserCheck, UserX, Calendar, Mail, MapPin, Briefcase, ChevronLeft, ChevronRight } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 
 interface User {
@@ -54,16 +54,27 @@ export default function AdminUsersPage() {
   const [profileFilter, setProfileFilter] = useState<string>("all")
   const [selectedUser, setSelectedUser] = useState<any>(null)
   const [showDetailsModal, setShowDetailsModal] = useState(false)
+  const [page, setPage] = useState(1)
+  const [totalPages, setTotalPages] = useState(1)
+  const [totalCount, setTotalCount] = useState(0)
+  const [stats, setStats] = useState({ total: 0, withProfile: 0, admins: 0, professionals: 0 })
+  const pageSize = 50
   const { toast } = useToast()
 
   useEffect(() => {
-    fetchUsers()
+    setPage(1)
   }, [search, roleFilter, profileFilter])
+
+  useEffect(() => {
+    fetchUsers()
+  }, [page, search, roleFilter, profileFilter])
 
   const fetchUsers = async () => {
     setLoading(true)
     try {
       const params = new URLSearchParams()
+      params.append("page", page.toString())
+      params.append("pageSize", pageSize.toString())
       if (search) params.append("search", search)
       if (roleFilter !== "all") params.append("role", roleFilter)
       if (profileFilter !== "all") params.append("hasProfile", profileFilter)
@@ -73,6 +84,9 @@ export default function AdminUsersPage() {
 
       if (response.ok) {
         setUsers(data.users)
+        setTotalPages(data.pagination.totalPages)
+        setTotalCount(data.pagination.totalCount)
+        setStats(data.stats)
       }
     } catch (error) {
       console.error("Error fetching users:", error)
@@ -151,17 +165,8 @@ export default function AdminUsersPage() {
     }
   }
 
-  const stats = {
-    total: users.length,
-    withProfile: users.filter(u => u.hasProfile).length,
-    admins: users.filter(u => u.role === "ADMIN").length,
-    professionals: users.filter(u => u.role === "PROFESSIONAL").length,
-  }
-
-  // Get unique professions for filter
-  const professions = Array.from(
-    new Set(users.map(u => u.profile?.profession).filter(Boolean))
-  ).sort() as string[]
+  const startIdx = (page - 1) * pageSize + 1
+  const endIdx = Math.min(page * pageSize, totalCount)
 
   return (
     <div className="p-8">
@@ -331,6 +336,40 @@ export default function AdminUsersPage() {
               )}
             </tbody>
           </table>
+
+      {/* Pagination */}
+      <div className="flex items-center justify-between border-t px-4 py-3">
+        <div className="text-sm text-gray-600">
+          {totalCount > 0 ? (
+            <>Showing {startIdx}–{endIdx} of {totalCount.toLocaleString()} users</>
+          ) : (
+            "No users"
+          )}
+        </div>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setPage(p => Math.max(1, p - 1))}
+            disabled={page <= 1 || loading}
+          >
+            <ChevronLeft className="h-4 w-4" />
+            Previous
+          </Button>
+          <span className="text-sm text-gray-700 px-2">
+            Page {page} of {totalPages}
+          </span>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+            disabled={page >= totalPages || loading}
+          >
+            Next
+            <ChevronRight className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
       </Card>
 
       {/* User Details Modal */}

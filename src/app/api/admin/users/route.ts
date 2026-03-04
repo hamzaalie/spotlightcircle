@@ -25,6 +25,9 @@ export async function GET(req: NextRequest) {
     const search = searchParams.get("search") || ""
     const role = searchParams.get("role")
     const hasProfile = searchParams.get("hasProfile")
+    const page = parseInt(searchParams.get("page") || "1", 10)
+    const pageSize = parseInt(searchParams.get("pageSize") || "50", 10)
+    const skip = (page - 1) * pageSize
 
     const where: any = {}
 
@@ -44,32 +47,54 @@ export async function GET(req: NextRequest) {
       where.hasProfile = hasProfile === "true"
     }
 
-    const users = await prisma.user.findMany({
-      where,
-      include: {
-        profile: {
-          select: {
-            firstName: true,
-            lastName: true,
-            profession: true,
-            city: true,
-            state: true,
-            photo: true,
+    const [users, totalCount, adminCount, professionalCount, withProfileCount] = await Promise.all([
+      prisma.user.findMany({
+        where,
+        include: {
+          profile: {
+            select: {
+              firstName: true,
+              lastName: true,
+              profession: true,
+              city: true,
+              state: true,
+              photo: true,
+            },
+          },
+          _count: {
+            select: {
+              referralsSent: true,
+              referralsReceived: true,
+            },
           },
         },
-        _count: {
-          select: {
-            referralsSent: true,
-            referralsReceived: true,
-          },
+        orderBy: {
+          createdAt: "desc",
         },
+        skip,
+        take: pageSize,
+      }),
+      prisma.user.count({ where }),
+      prisma.user.count({ where: { ...where, role: "ADMIN" } }),
+      prisma.user.count({ where: { ...where, role: "PROFESSIONAL" } }),
+      prisma.user.count({ where: { ...where, profile: { isNot: null } } }),
+    ])
+
+    return NextResponse.json({
+      users,
+      pagination: {
+        page,
+        pageSize,
+        totalCount,
+        totalPages: Math.ceil(totalCount / pageSize),
       },
-      orderBy: {
-        createdAt: "desc",
+      stats: {
+        total: totalCount,
+        admins: adminCount,
+        professionals: professionalCount,
+        withProfile: withProfileCount,
       },
     })
-
-    return NextResponse.json({ users })
   } catch (error) {
     console.error("Error fetching users:", error)
     return NextResponse.json(
