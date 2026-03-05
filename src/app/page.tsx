@@ -104,8 +104,9 @@ export default function HomePage() {
       number: 3,
       title: "Share With Clients",
       tasks: [
-        "We create a referral link and QR code that you can share with your Clients",
-        "We create a referral poster for your lobby or waiting area"
+        "Send client leads through the portal",
+        "Create a referral poster for your lobby or waiting area",
+        "Create a QR code/Referral Link to include in marketing material"
       ],
       result: "Clients access your circle",
     },
@@ -154,51 +155,52 @@ export default function HomePage() {
     <div className="min-h-screen bg-white">
       <PublicNav />
 
-      {/* Hero Video Section */}
-      <section className="relative pt-20 lg:pt-24 bg-white">
+      {/* Hero Section - Split Layout */}
+      <section className="relative pt-20 lg:pt-24 pb-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[2rem] overflow-hidden shadow-xl bg-black">
-            <video
-              className="w-full h-auto"
-              autoPlay
-              muted
-              loop
-              playsInline
-            >
-              <source src="/images/Homepag v.05.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-        </div>
-      </section>
-
-      {/* Introducing Spotlight Circles */}
-      <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            {/* Left - Headline & CTA */}
             <div>
-              <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
-                Introducing Spotlight Circles
-              </h2>
-              <p className="text-xl text-gray-700 leading-relaxed">
-                A digital referral network that connects trusted, non-competing professionals
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
+                Grow Your Business Through Trusted Referral Circles
+              </h1>
+              <p className="text-lg md:text-xl text-gray-700 mb-8 leading-relaxed">
+                Spotlight Circles, a digital referral network that connects trusted, non-competing professionals
               </p>
+              <div className="flex flex-wrap gap-4">
+                <Link href="/auth/signup">
+                  <Button
+                    size="lg"
+                    className="px-8 py-6 bg-brand-teal-600 hover:bg-brand-teal-700 text-white rounded-full font-bold text-lg shadow-xl"
+                  >
+                    Build Your Circle
+                    <ArrowRight className="ml-2 w-5 h-5" />
+                  </Button>
+                </Link>
+                <Link href="#how-it-works">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="px-8 py-6 rounded-full font-bold text-lg border-2 border-gray-300 hover:border-gray-400"
+                  >
+                    How It Works
+                  </Button>
+                </Link>
+              </div>
             </div>
-            <div>
-              <ul className="space-y-4">
-                <li className="flex items-center gap-3">
-                  <span className="w-2 h-2 bg-gray-900 rounded-sm flex-shrink-0"></span>
-                  <span className="text-xl font-medium text-gray-900">No meetings.</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="w-2 h-2 bg-gray-900 rounded-sm flex-shrink-0"></span>
-                  <span className="text-xl font-medium text-gray-900">No advertising spend.</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="w-2 h-2 bg-gray-900 rounded-sm flex-shrink-0"></span>
-                  <span className="text-xl font-medium text-gray-900">No cold outreach.</span>
-                </li>
-              </ul>
+
+            {/* Right - The Power of Circles Video */}
+            <div className="rounded-2xl overflow-hidden shadow-xl bg-black">
+              <video
+                className="w-full h-auto"
+                autoPlay
+                muted
+                loop
+                playsInline
+              >
+                <source src="/images/circles V5.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
             </div>
           </div>
         </div>
@@ -237,9 +239,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <p className="text-2xl md:text-3xl font-bold text-gray-900 text-center mt-12">
-            The circle grows. So does your reach.
-          </p>
+
         </div>
       </section>
 
@@ -409,21 +409,17 @@ export default function HomePage() {
       </section>
       END Hero Banner Section - COMMENTED OUT */}
 
-      {/* Video Section: Grow Your Business */}
+      {/* Homepage Video Section */}
       <section className="relative pt-16 pb-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Pre-Video Content */}
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
-              Build a Circle of Ten Professionals And Watch Your Clients Multiply
-            </h2>
-            <p className="text-xl text-gray-700 font-medium max-w-2xl mx-auto">
-              1,000 Clients to 10,000 Shared Clients Automatically
+          <div className="text-center mb-8">
+            <p className="text-2xl md:text-3xl font-bold text-gray-900">
+              The circle grows. So does your reach.
             </p>
           </div>
 
-          {/* Video */}
-          <div className="rounded-[2rem] overflow-hidden shadow-xl mb-12 max-w-6xl mx-auto bg-black">
+          {/* Large Homepage Video */}
+          <div className="rounded-[2rem] overflow-hidden shadow-xl max-w-6xl mx-auto bg-black">
             <video 
               className="w-full h-auto"
               autoPlay
@@ -431,16 +427,78 @@ export default function HomePage() {
               loop
               playsInline
             >
-              <source src="/images/Circles v.4.mp4" type="video/mp4" />
+              <source src="/images/Homepage video 3.5.26.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           </div>
+        </div>
+      </section>
 
-          {/* Post-Video Content */}
-          <div className="text-center max-w-3xl mx-auto">
-            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
-              Turn Shared Clients Into Shared Referrals
-            </h3>
+      {/* Spotlight Circles vs. Traditional Networking */}
+      <section className="py-16 lg:py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 text-center mb-12">
+            <span className="text-brand-teal-600">Spotlight Circles</span> vs. Traditional Networking
+          </h2>
+
+          <div className="grid grid-cols-2 gap-0 rounded-2xl overflow-hidden shadow-lg border border-gray-200">
+            {/* Column Headers */}
+            <div className="bg-brand-teal-600 px-6 py-4 text-center">
+              <h3 className="text-lg md:text-xl font-bold text-white">Spotlight Circles</h3>
+            </div>
+            <div className="bg-gray-700 px-6 py-4 text-center">
+              <h3 className="text-lg md:text-xl font-bold text-white">Networking Groups</h3>
+            </div>
+
+            {/* Row 1 */}
+            <div className="flex items-center gap-3 px-6 py-4 bg-brand-teal-50 border-b border-brand-teal-100">
+              <CheckCircle2 className="w-6 h-6 text-brand-teal-600 flex-shrink-0" />
+              <span className="font-semibold text-gray-900">No Meetings</span>
+            </div>
+            <div className="flex items-center gap-3 px-6 py-4 bg-gray-50 border-b border-gray-200">
+              <svg className="w-6 h-6 text-red-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span className="font-semibold text-gray-900">Weekly Meetings</span>
+            </div>
+
+            {/* Row 2 */}
+            <div className="flex items-center gap-3 px-6 py-4 bg-brand-teal-50 border-b border-brand-teal-100">
+              <CheckCircle2 className="w-6 h-6 text-brand-teal-600 flex-shrink-0" />
+              <span className="font-semibold text-gray-900">Automated Referrals</span>
+            </div>
+            <div className="flex items-center gap-3 px-6 py-4 bg-gray-50 border-b border-gray-200">
+              <svg className="w-6 h-6 text-red-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span className="font-semibold text-gray-900">Manual Referrals</span>
+            </div>
+
+            {/* Row 3 */}
+            <div className="flex items-center gap-3 px-6 py-4 bg-brand-teal-50 border-b border-brand-teal-100">
+              <CheckCircle2 className="w-6 h-6 text-brand-teal-600 flex-shrink-0" />
+              <span className="font-semibold text-gray-900">Digital Tracking</span>
+            </div>
+            <div className="flex items-center gap-3 px-6 py-4 bg-gray-50 border-b border-gray-200">
+              <svg className="w-6 h-6 text-red-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span className="font-semibold text-gray-900">Time Intensive</span>
+            </div>
+
+            {/* Row 4 */}
+            <div className="flex items-center gap-3 px-6 py-4 bg-brand-teal-50 border-b border-brand-teal-100">
+              <CheckCircle2 className="w-6 h-6 text-brand-teal-600 flex-shrink-0" />
+              <span className="font-semibold text-gray-900">No Advertising Spend</span>
+            </div>
+            <div className="flex items-center gap-3 px-6 py-4 bg-gray-50 border-b border-gray-200">
+              <svg className="w-6 h-6 text-red-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span className="font-semibold text-gray-900">Expensive Dues &amp; Fees</span>
+            </div>
+
+            {/* Row 5 */}
+            <div className="flex items-center gap-3 px-6 py-4 bg-brand-teal-50">
+              <CheckCircle2 className="w-6 h-6 text-brand-teal-600 flex-shrink-0" />
+              <span className="font-semibold text-gray-900">Trusted Professionals</span>
+            </div>
+            <div className="flex items-center gap-3 px-6 py-4 bg-gray-50">
+              <svg className="w-6 h-6 text-red-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span className="font-semibold text-gray-900">Cold Networking</span>
+            </div>
           </div>
         </div>
       </section>

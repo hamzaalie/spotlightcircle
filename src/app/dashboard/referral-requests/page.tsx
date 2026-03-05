@@ -52,50 +52,52 @@ export default async function ReferralRequestsPage() {
         </p>
       </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>Pending</CardDescription>
-            <CardTitle className="text-3xl">{pendingRequests.length}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>Forwarded</CardDescription>
-            <CardTitle className="text-3xl">{forwardedRequests.length}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>Total Requests</CardDescription>
-            <CardTitle className="text-3xl">{referralRequests.length}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card className="border-brand-teal-200 bg-brand-teal-50">
-          <CardHeader className="pb-3">
-            <CardDescription className="text-brand-teal-900">New Requests</CardDescription>
-            <CardTitle className="text-3xl text-brand-teal-600">{pendingRequests.length}</CardTitle>
-          </CardHeader>
-        </Card>
-      </div>
-
       {/* Tabs: Received, Sent, Send New */}
       <Tabs defaultValue="received" className="space-y-4">
-        <div className="flex items-center justify-end gap-3">
-          <TabsList className="bg-gray-100">
-            <TabsTrigger value="received" className="font-bold text-sm px-5 py-2 data-[state=active]:bg-brand-teal-600 data-[state=active]:text-white">
+        {/* Clickable Tab Boxes - Above Stats */}
+        <div className="flex items-center gap-3">
+          <TabsList className="h-auto p-1 bg-gray-100 rounded-xl">
+            <TabsTrigger value="received" className="font-bold text-sm px-6 py-3 rounded-lg data-[state=active]:bg-brand-teal-600 data-[state=active]:text-white data-[state=active]:shadow-md transition-all">
               Received ({receivedRequests.length})
             </TabsTrigger>
-            <TabsTrigger value="sent" className="font-bold text-sm px-5 py-2 data-[state=active]:bg-brand-teal-600 data-[state=active]:text-white">
+            <TabsTrigger value="sent" className="font-bold text-sm px-6 py-3 rounded-lg data-[state=active]:bg-brand-teal-600 data-[state=active]:text-white data-[state=active]:shadow-md transition-all">
               Sent ({sentRequests.length})
             </TabsTrigger>
           </TabsList>
+          <div className="flex-1" />
           <Link href="/dashboard/referrals/send">
             <Button className="bg-brand-gold-400 hover:bg-brand-gold-500 font-bold">
               + Send New Referral
             </Button>
           </Link>
+        </div>
+
+        {/* Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <Card className="border-brand-teal-200 bg-brand-teal-50/50">
+            <CardHeader className="pb-3">
+              <CardDescription className="text-brand-teal-800 font-medium">Pending</CardDescription>
+              <CardTitle className="text-3xl text-brand-teal-700">{pendingRequests.length}</CardTitle>
+            </CardHeader>
+          </Card>
+          <Card className="border-brand-teal-200 bg-brand-teal-50/50">
+            <CardHeader className="pb-3">
+              <CardDescription className="text-brand-teal-800 font-medium">Forwarded</CardDescription>
+              <CardTitle className="text-3xl text-brand-teal-700">{forwardedRequests.length}</CardTitle>
+            </CardHeader>
+          </Card>
+          <Card className="border-brand-teal-200 bg-brand-teal-50/50">
+            <CardHeader className="pb-3">
+              <CardDescription className="text-brand-teal-800 font-medium">Total Requests</CardDescription>
+              <CardTitle className="text-3xl text-brand-teal-700">{referralRequests.length}</CardTitle>
+            </CardHeader>
+          </Card>
+          <Card className="border-brand-teal-300 bg-brand-teal-100">
+            <CardHeader className="pb-3">
+              <CardDescription className="text-brand-teal-900 font-medium">New Requests</CardDescription>
+              <CardTitle className="text-3xl text-brand-teal-600">{pendingRequests.length}</CardTitle>
+            </CardHeader>
+          </Card>
         </div>
 
         {/* Received Tab */}
