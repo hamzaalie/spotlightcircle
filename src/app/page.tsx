@@ -156,7 +156,7 @@ export default function HomePage() {
       <PublicNav />
 
       {/* Hero Section - Split Layout */}
-      <section className="relative pt-20 lg:pt-24 pb-16 bg-white">
+      <section className="relative pt-28 lg:pt-36 pb-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             {/* Left - Headline & CTA */}
