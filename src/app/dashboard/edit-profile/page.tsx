@@ -23,6 +23,7 @@ export default function EditProfilePage() {
     lastName: "",
     phone: "",
     website: "",
+    street: "",
     city: "",
     state: "",
     zipCode: "",
@@ -47,6 +48,7 @@ export default function EditProfilePage() {
           lastName: data.profile.lastName || "",
           phone: data.profile.phone || "",
           website: data.profile.website || "",
+          street: data.profile.street || "",
           city: data.profile.city || "",
           state: data.profile.state || "",
           zipCode: data.profile.zipCode || "",
@@ -286,6 +288,18 @@ export default function EditProfilePage() {
                   placeholder="https://example.com"
                 />
               </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="street">Street Address</Label>
+              <Input
+                id="street"
+                value={profileData.street}
+                onChange={(e) =>
+                  setProfileData({ ...profileData, street: e.target.value })
+                }
+                placeholder="123 Main St"
+              />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

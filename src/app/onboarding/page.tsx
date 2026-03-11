@@ -104,6 +104,7 @@ function OnboardingPageContent({ router }: { router: ReturnType<typeof useRouter
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
+              street: formData.address,
               city: formData.city,
               state: formData.state,
               zipCode: formData.zipCode,

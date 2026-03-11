@@ -14,6 +14,7 @@ interface ParsedProfessional {
   "Last Name": string
   Company?: string
   Profession?: string
+  "Sub Profession"?: string
   Title?: string
   Phone?: string
   Website?: string
@@ -107,6 +108,7 @@ export default function CSVImportClient() {
               lastName: p["Last Name"],
               company: p.Company,
               profession: p.Profession || p.Title || 'Professional',
+              subProfession: p["Sub Profession"],
               title: p.Title,
               phone: p.Phone,
               website: p.Website,
@@ -226,8 +228,8 @@ export default function CSVImportClient() {
 
   const downloadTemplate = () => {
     const template = [
-      ['Company', 'Email', 'Street', 'City', 'State', 'Zip Code', 'Country', 'Phone', 'Website', 'Sub Category', 'First Name', 'Last Name', 'Profession', 'Title'],
-      ['Acme Corp', 'john.doe@example.com', '123 Main St', 'New York', 'NY', '10001', 'US', '(555) 123-4567', 'https://example.com', 'Real Estate', 'John', 'Doe', 'Realtor', 'Senior Agent'],
+      ['Company', 'Email', 'Street', 'City', 'State', 'Zip Code', 'Country', 'Phone', 'Website', 'Sub Category', 'First Name', 'Last Name', 'Profession', 'Sub Profession', 'Title'],
+      ['Acme Corp', 'john.doe@example.com', '123 Main St', 'New York', 'NY', '10001', 'US', '(555) 123-4567', 'https://example.com', 'Real Estate', 'John', 'Doe', 'Realtor', 'Commercial Realtor', 'Senior Agent'],
     ]
 
     const csv = template.map(row => row.join(',')).join('\n')
@@ -273,22 +275,31 @@ export default function CSVImportClient() {
               <li><strong>Email</strong> - Professional's email address (must be unique)</li>
               <li><strong>First Name</strong> - First name</li>
               <li><strong>Last Name</strong> - Last name</li>
-              <li><strong>Profession</strong> - Profession (e.g. Realtor, Dentist, Veterinarian)</li>
+              <li><strong>Profession</strong> - Profession (e.g. Realtor, Dentist, Veterinarian). Also matches related terms (e.g. &quot;Dentist&quot; will also match &quot;Dental&quot;)</li>
               <li><strong>City</strong> - City</li>
-              <li><strong>Zip Code</strong> - Postal code</li>
+              <li><strong>Zip Code</strong> - Postal code (5 digits minimum)</li>
             </ul>
             
-            <p className="font-medium mt-4">Optional Columns:</p>
+            <p className="font-medium mt-4">Optional Columns (include when available):</p>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Company - Company name</li>
-              <li>Title - Job title (e.g. Senior Agent, Dr.)</li>
-              <li>Phone - Phone number</li>
-              <li>Website - Website URL</li>
-              <li>Street - Street address</li>
-              <li>State - State (2-letter code)</li>
-              <li>Country - Country code (default: US)</li>
-              <li>Sub Category - Professional category</li>
+              <li><strong>Company</strong> - Company or practice name (e.g. &quot;Smile Dental Care&quot;, &quot;Prime Realty Group&quot;)</li>
+              <li><strong>Sub Profession</strong> - Specialty within the profession (e.g. Periodontist, Orthodontist, Endodontist, Cosmetic Dentist under Dentist; Commercial Realtor under Realtor)</li>
+              <li><strong>Title</strong> - Job title or designation (e.g. Senior Agent, Dr., Managing Partner)</li>
+              <li><strong>Phone</strong> - Phone number in any format (e.g. (555) 123-4567)</li>
+              <li><strong>Website</strong> - Website URL (e.g. https://example.com). Will auto-add https:// if missing</li>
+              <li><strong>Street</strong> - Street address (e.g. 123 Main St). Used for precise map location</li>
+              <li><strong>State</strong> - State code (2-letter, e.g. NY, CA, TX)</li>
+              <li><strong>Country</strong> - Country code (default: US)</li>
+              <li><strong>Sub Category</strong> - Professional category for grouping (e.g. Real Estate, Legal, Financial)</li>
             </ul>
+
+            <Alert className="mt-3 border-amber-200 bg-amber-50">
+              <AlertCircle className="h-4 w-4 text-amber-600" />
+              <AlertDescription className="text-amber-800">
+                <strong>Tip:</strong> The more optional fields you include, the better the professional's profile will be. 
+                Street address, phone, website, and sub profession are especially valuable for helping clients find the right professional.
+              </AlertDescription>
+            </Alert>
           </div>
 
           <Alert className="border-blue-200 bg-blue-50">

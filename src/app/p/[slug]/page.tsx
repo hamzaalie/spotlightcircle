@@ -144,7 +144,7 @@ export default async function PublicProfilePage({ params }: PublicProfilePagePro
   ])
 
   const initials = `${profile.firstName[0]}${profile.lastName[0]}`.toUpperCase()
-  const location = [profile.city, profile.state].filter(Boolean).join(", ")
+  const location = [profile.street, profile.city, profile.state].filter(Boolean).join(", ")
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-brand-teal-50 via-white to-brand-gold-50">
@@ -425,50 +425,6 @@ export default async function PublicProfilePage({ params }: PublicProfilePagePro
                   })}
                 </div>
               )}
-            </div>
-
-            {/* Referrals Section */}
-            <div className="space-y-6 mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                <Send className="h-6 w-6 text-brand-teal-600" />
-                Professional References ({stats.totalReferralsGiven + stats.totalReferralsReceived})
-              </h2>
-              <Card>
-                <CardContent className="pt-6">
-                  {referralsGiven.length === 0 && referralsReceived.length === 0 ? (
-                    <p className="text-center text-gray-500 py-8">No references yet</p>
-                  ) : (
-                    <div className="space-y-3 max-h-96 overflow-y-auto">
-                      {referralsGiven.map((referral: any) => (
-                        <div key={referral.id} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
-                          <Avatar className="h-10 w-10">
-                            <AvatarImage src={referral.receiver.profile?.photo || undefined} />
-                            <AvatarFallback className="bg-gray-100 text-gray-700 text-sm">{referral.receiver.profile?.firstName?.[0]}{referral.receiver.profile?.lastName?.[0]}</AvatarFallback>
-                          </Avatar>
-                          <div className="flex-1 min-w-0">
-                            <p className="font-medium text-gray-900 text-sm">{referral.receiver.profile?.firstName} {referral.receiver.profile?.lastName}</p>
-                            <p className="text-xs text-gray-600 truncate">Client: {referral.clientName}</p>
-                            <Badge className={`mt-1 text-xs ${referral.status === 'COMPLETED' ? 'bg-green-600' : referral.status === 'IN_PROGRESS' ? 'bg-blue-600' : 'bg-gray-600'}`}>{referral.status.replace('_', ' ')}</Badge>
-                          </div>
-                        </div>
-                      ))}
-                      {referralsReceived.map((referral: any) => (
-                        <div key={referral.id} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
-                          <Avatar className="h-10 w-10">
-                            <AvatarImage src={referral.sender.profile?.photo || undefined} />
-                            <AvatarFallback className="bg-gray-100 text-gray-700 text-sm">{referral.sender.profile?.firstName?.[0]}{referral.sender.profile?.lastName?.[0]}</AvatarFallback>
-                          </Avatar>
-                          <div className="flex-1 min-w-0">
-                            <p className="font-medium text-gray-900 text-sm">{referral.sender.profile?.firstName} {referral.sender.profile?.lastName}</p>
-                            <p className="text-xs text-gray-600 truncate">Client: {referral.clientName}</p>
-                            <Badge className={`mt-1 text-xs ${referral.status === 'COMPLETED' ? 'bg-green-600' : referral.status === 'IN_PROGRESS' ? 'bg-blue-600' : 'bg-gray-600'}`}>{referral.status.replace('_', ' ')}</Badge>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
             </div>
 
             {/* CTA */}

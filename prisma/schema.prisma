@@ -137,6 +137,7 @@ model Profile {
   // Location
   city            String
   state           String?
+  street          String? // Street address for precise map location
   zipCode         String
   latitude        Float?
   longitude       Float?
@@ -144,6 +145,7 @@ model Profile {
   // Business Info
   companyName     String?
   profession      String
+  subProfession   String? // Specialty within profession (e.g., Periodontist under Dentist)
   categoryId      String? // Link to profession category
   services        String[] // Array of services offered
   clientBaseSize  Int?

@@ -50,6 +50,7 @@ export async function GET(req: NextRequest) {
           { firstName: { contains: search, mode: "insensitive" } },
           { lastName: { contains: search, mode: "insensitive" } },
           { profession: { contains: search, mode: "insensitive" } },
+          { subProfession: { contains: search, mode: "insensitive" } },
           { companyName: { contains: search, mode: "insensitive" } },
           { services: { hasSome: [search] } },
           { biography: { contains: search, mode: "insensitive" } },

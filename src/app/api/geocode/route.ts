@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
 import { prisma } from "@/lib/prisma"
-import { geocodeLocation } from "@/lib/geocoding"
+import { geocodeLocation, geocodeAddress } from "@/lib/geocoding"
 
 export async function POST(req: NextRequest) {
   try {
@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const { profileId, city, state, zipCode } = await req.json()
+    const { profileId, street, city, state, zipCode } = await req.json()
 
     // If profileId is provided, verify ownership
     if (profileId) {
@@ -31,8 +31,15 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Geocode the location
-    const result = await geocodeLocation(city, state, zipCode)
+    // Geocode the location - use full address if street is provided
+    let result
+    if (street) {
+      const fullAddress = [street, city, state, zipCode].filter(Boolean).join(", ")
+      result = await geocodeAddress(fullAddress)
+    }
+    if (!result) {
+      result = await geocodeLocation(city, state, zipCode)
+    }
 
     if (!result) {
       return NextResponse.json(
