@@ -152,10 +152,9 @@ export default function HomePage() {
             className="w-full h-auto"
             autoPlay
             muted
-            loop
             playsInline
           >
-            <source src="/images/circles V5.mp4" type="video/mp4" />
+            <source src="/images/Circle V2 (2).mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
         </div>
