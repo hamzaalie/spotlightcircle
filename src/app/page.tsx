@@ -162,39 +162,46 @@ export default function HomePage() {
       </section>
 
       {/* Built Around the Clients You Already Serve */}
-      <section className="py-16 lg:py-20 bg-white">
+      <section className="py-16 lg:py-20 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 text-center mb-16">
             Built Around the Clients You Already Serve
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
-            <p className="text-xl text-gray-700 leading-relaxed">
-              Spotlight Circles turns your existing client relationships into a shared growth network.
-            </p>
-            <div className="bg-gray-200 rounded-2xl p-8">
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3">
-                  <span className="text-gray-700 mt-1">○</span>
-                  <span className="text-lg text-gray-900">You invite trusted professionals.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-gray-700 mt-1">○</span>
-                  <span className="text-lg text-gray-900">They do the same.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-gray-700 mt-1">○</span>
-                  <span className="text-lg text-gray-900">Your clients gain access to vetted recommendations.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-gray-700 mt-1">○</span>
-                  <span className="text-lg text-gray-900">You receive reciprocal referrals in return.</span>
-                </li>
-              </ul>
-            </div>
+          {/* 4-Step Flow */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-5xl mx-auto mb-12">
+            {[
+              { num: "01", color: "border-brand-teal-400 text-brand-teal-600", title: "Invite Professionals", desc: "Add experts you trust" },
+              { num: "02", color: "border-brand-teal-500 text-brand-teal-700", title: "Grow Your Circle", desc: "Partners invite their network" },
+              { num: "03", color: "border-brand-teal-600 text-brand-teal-800", title: "Clients Get Better Referrals", desc: "Vetted recommendations" },
+              { num: "04", color: "border-purple-400 text-purple-600", title: "Referrals Come Back to You", desc: "Reciprocal growth" },
+            ].map((step, index) => (
+              <div key={index} className="flex items-center">
+                <div className="flex flex-col items-center text-center flex-1">
+                  <div className={`w-14 h-14 rounded-full border-2 ${step.color} flex items-center justify-center font-bold text-lg mb-4`}>
+                    {step.num}
+                  </div>
+                  <h3 className="font-bold text-gray-900 text-base mb-1">{step.title}</h3>
+                  <p className="text-sm text-gray-600">{step.desc}</p>
+                </div>
+                {index < 3 && (
+                  <div className="hidden md:block text-gray-300 mx-2 flex-shrink-0">
+                    <ArrowRight className="w-5 h-5" />
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
 
-
+          {/* Tagline */}
+          <div className="text-center">
+            <p className="text-lg text-gray-700">
+              Trusted introductions for your clients.{" "}
+              <span className="text-brand-teal-600 font-semibold underline decoration-brand-teal-300 underline-offset-4">
+                Reciprocal referrals for your business.
+              </span>
+            </p>
+          </div>
         </div>
       </section>
 
