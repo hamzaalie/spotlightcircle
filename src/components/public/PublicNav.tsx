@@ -12,6 +12,7 @@ export function PublicNav() {
 
   const navigation = [
     { name: "Home", href: "/" },
+    { name: "How It Works", href: "/how-it-works" },
     { name: "About", href: "/about" },
     { name: "Directory", href: "/directory" },
     { name: "Pricing", href: "/pricing" },
