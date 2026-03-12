@@ -137,7 +137,7 @@ export default function HomePage() {
 
             {/* Right - Spotlight Circles vs Traditional Networking */}
             <div>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 text-center mb-8">
+              <h2 className="text-xl md:text-2xl lg:text-3xl font-extrabold text-gray-900 text-center mb-8 whitespace-nowrap">
                 <span className="text-brand-teal-600">Spotlight Circles</span> vs. Traditional Networking
               </h2>
               <div className="grid grid-cols-2 gap-4">
@@ -194,7 +194,7 @@ export default function HomePage() {
 
       {/* Hero Video Section - Centered */}
       <section className="py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <video
             className="w-full h-auto"
             autoPlay
