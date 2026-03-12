@@ -129,16 +129,6 @@ export default function HowItWorksPage() {
               </div>
             ))}
           </div>
-
-          {/* CTA Section */}
-          <div className="mt-20 text-center">
-            <Link href="/auth/signup">
-              <Button className="inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all duration-200 bg-brand-teal-600 rounded-full hover:bg-brand-teal-700 hover:shadow-xl hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-teal-500">
-                Get Started
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-            </Link>
-          </div>
         </div>
       </section>
 
