@@ -88,58 +88,17 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right - Spotlight Circles vs Traditional Networking */}
+            {/* Right - Spotlight Circles vs Traditional Networking Video */}
             <div>
-              <h2 className="text-xl md:text-2xl lg:text-3xl font-extrabold text-gray-900 text-center mb-8 whitespace-nowrap">
-                <span className="text-brand-teal-600">Spotlight Circles</span> vs. Traditional Networking
-              </h2>
-              <div className="grid grid-cols-2 gap-4">
-                {/* Spotlight Circles Column */}
-                <div>
-                  <div className="text-center mb-4">
-                    <span className="inline-block px-4 py-1.5 bg-brand-teal-600 text-white rounded-full font-bold text-sm">
-                      Spotlight Circles
-                    </span>
-                  </div>
-                  <div className="space-y-3">
-                    {[
-                      "No Meetings",
-                      "Automated Referrals",
-                      "Digital Tracking",
-                      "No Advertising Spend",
-                      "Trusted Professionals",
-                    ].map((item) => (
-                      <div key={item} className="flex items-center gap-2 bg-brand-teal-50 rounded-lg px-3 py-3 shadow-sm">
-                        <CheckCircle2 className="w-5 h-5 text-brand-teal-600 flex-shrink-0" />
-                        <span className="font-semibold text-gray-900 text-sm">{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Networking Groups Column */}
-                <div>
-                  <div className="text-center mb-4">
-                    <span className="inline-block px-4 py-1.5 bg-gray-700 text-white rounded-full font-bold text-sm">
-                      Networking Groups
-                    </span>
-                  </div>
-                  <div className="space-y-3">
-                    {[
-                      "Weekly Meetings",
-                      "Manual Referrals",
-                      "Time Intensive",
-                      "Expensive Dues & Fees",
-                      "Cold Networking",
-                    ].map((item) => (
-                      <div key={item} className="flex items-center gap-2 bg-gray-50 rounded-lg px-3 py-3 shadow-sm">
-                        <svg className="w-5 h-5 text-red-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-                        <span className="font-semibold text-gray-900 text-sm">{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
+              <video
+                className="w-full h-auto"
+                autoPlay
+                muted
+                playsInline
+              >
+                <source src="/images/spotlight.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
             </div>
           </div>
         </div>
