@@ -57,13 +57,13 @@ export default function HomePage() {
       {/* Hero Section - Split Layout */}
       <section className="relative pt-28 lg:pt-36 pb-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             {/* Left - Headline & CTA */}
-            <div className="pt-4">
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
+            <div>
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-8 leading-tight tracking-tight">
                 Grow Your Business Through Trusted Referral Circles
               </h1>
-              <p className="text-lg md:text-xl text-gray-700 mb-8 leading-relaxed">
+              <p className="text-lg md:text-xl text-gray-700 mb-10 leading-relaxed">
                 Spotlight Circles, a digital referral network that connects trusted, non-competing professionals
               </p>
               <div className="flex flex-wrap gap-4">
