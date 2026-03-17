@@ -112,28 +112,29 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
             >
               {/* Part 1: Static top section */}
               <img
-                src="/images/Poster%20Final%20v.02%20part%201.png"
+                src="/images/poster_light_Top.png"
                 alt="Poster top section"
                 className="w-full block"
                 draggable={false}
               />
 
-              {/* Part 2: Dynamic QR code section - matches the original poster design exactly */}
+              {/* Part 2: Dynamic QR code + Scan to Connect section */}
               <div
                 className="w-full"
-                style={{
-                  backgroundColor: "#ffffff",
-                }}
+                style={{ backgroundColor: "#ffffff" }}
               >
-                <div className="flex items-center px-[6%] py-[4%]" style={{ gap: "5%" }}>
-                  {/* Left side: QR Code with golden border */}
-                  <div className="flex-shrink-0" style={{ width: "26%" }}>
+                <div
+                  className="flex items-start px-[7%] py-[5%]"
+                  style={{ gap: "6%" }}
+                >
+                  {/* Left side: QR Code */}
+                  <div className="flex-shrink-0" style={{ width: "24%" }}>
                     <div
                       style={{
-                        border: "2.5px solid #d4a843",
-                        borderRadius: "10px",
-                        padding: "clamp(8px, 1.2vw, 16px)",
-                        backgroundColor: "#ffffff",
+                        backgroundColor: "#f0f0f0",
+                        borderRadius: "6px",
+                        overflow: "hidden",
+                        aspectRatio: "1",
                       }}
                     >
                       {qrCodeUrl ? (
@@ -141,12 +142,12 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
                           src={qrCodeUrl}
                           alt="Your QR Code"
                           className="block"
-                          style={{ width: "100%", height: "auto" }}
+                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
                         />
                       ) : (
                         <div
                           className="bg-gray-200 flex items-center justify-center text-gray-400 text-xs"
-                          style={{ width: "clamp(80px, 14vw, 160px)", height: "clamp(80px, 14vw, 160px)" }}
+                          style={{ width: "100%", height: "100%" }}
                         >
                           QR Code
                         </div>
@@ -154,63 +155,70 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
                     </div>
                   </div>
 
-                  {/* Right side: Scan to Connect + URL pill */}
-                  <div className="flex flex-col items-center justify-center" style={{ width: "64%" }}>
-                    {/* "Scan to Connect" heading */}
+                  {/* Right side: Scan to Connect + subtitle + URL pill */}
+                  <div className="flex flex-col justify-center" style={{ width: "66%" }}>
+                    {/* "SCAN TO CONNECT" heading */}
                     <p
                       style={{
-                        fontFamily: "'Inter', sans-serif",
-                        color: "#1a2e44",
-                        fontSize: "clamp(1.1rem, 3.2vw, 2.2rem)",
-                        fontWeight: 700,
-                        letterSpacing: "-0.01em",
-                        lineHeight: 1.15,
-                        marginBottom: "clamp(4px, 0.6vw, 10px)",
+                        fontFamily: "'Inter', 'Arial Black', sans-serif",
+                        color: "#1a1a1a",
+                        fontSize: "clamp(1rem, 3vw, 2rem)",
+                        fontWeight: 900,
+                        letterSpacing: "0.02em",
+                        lineHeight: 1.1,
+                        marginBottom: "clamp(1px, 0.3vw, 4px)",
+                        textTransform: "uppercase",
                       }}
                     >
                       Scan to Connect
                     </p>
 
-                    {/* "or visit" divider */}
-                    <div className="flex items-center w-[85%]" style={{ margin: "clamp(2px, 0.4vw, 6px) 0", gap: "clamp(6px, 1vw, 14px)" }}>
-                      <div style={{ flex: 1, height: "1.5px", backgroundColor: "#c8922a" }} />
-                      <span
-                        style={{
-                          fontFamily: "'Inter', sans-serif",
-                          color: "#4a5568",
-                          fontSize: "clamp(0.5rem, 1.1vw, 0.85rem)",
-                          fontWeight: 400,
-                          fontStyle: "italic",
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        or visit
-                      </span>
-                      <div style={{ flex: 1, height: "1.5px", backgroundColor: "#c8922a" }} />
-                    </div>
-
-                    {/* URL gradient pill */}
-                    <div
-                      className="relative overflow-hidden"
+                    {/* Subtitle */}
+                    <p
                       style={{
-                        marginTop: "clamp(4px, 0.6vw, 10px)",
+                        fontFamily: "'Inter', sans-serif",
+                        color: "#333333",
+                        fontSize: "clamp(0.55rem, 1.4vw, 1rem)",
+                        fontWeight: 400,
+                        lineHeight: 1.3,
+                        marginBottom: "clamp(6px, 1.2vw, 16px)",
+                      }}
+                    >
+                      with a trusted professional instantly!
+                    </p>
+
+                    {/* "Alternatively, visit:" label */}
+                    <p
+                      style={{
+                        fontFamily: "'Inter', sans-serif",
+                        color: "#666666",
+                        fontSize: "clamp(0.45rem, 1vw, 0.75rem)",
+                        fontWeight: 400,
+                        marginBottom: "clamp(3px, 0.5vw, 8px)",
+                      }}
+                    >
+                      Alternatively, visit:
+                    </p>
+
+                    {/* URL pill with golden/tan rounded border */}
+                    <div
+                      style={{
                         width: "100%",
                         borderRadius: "999px",
-                        background: "linear-gradient(90deg, #0f2a3d 0%, #15526e 50%, #1e8aab 85%, #3ab0d0 100%)",
-                        padding: "clamp(8px, 1.2vw, 16px) clamp(14px, 2.5vw, 30px)",
-                        boxShadow: "0 2px 12px rgba(15, 42, 61, 0.3)",
+                        border: "1.5px solid #c8a96e",
+                        padding: "clamp(6px, 1vw, 14px) clamp(14px, 2.5vw, 30px)",
+                        backgroundColor: "#ffffff",
                       }}
                     >
                       <p
-                        className="text-center relative"
+                        className="text-center"
                         style={{
                           fontFamily: "'Inter', sans-serif",
-                          color: "#ffffff",
-                          fontSize: "clamp(0.6rem, 1.5vw, 1.15rem)",
+                          color: "#333333",
+                          fontSize: "clamp(0.55rem, 1.3vw, 1rem)",
                           fontWeight: 500,
-                          letterSpacing: "0.02em",
+                          letterSpacing: "0.01em",
                           lineHeight: 1.3,
-                          zIndex: 1,
                         }}
                       >
                         {profileUrl.replace(/^https?:\/\//, "www.")}
@@ -222,7 +230,7 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
 
               {/* Part 3: Static footer section */}
               <img
-                src="/images/Poster%20Final%20v.02%20footer.png"
+                src="/images/poster_light_footer.png"
                 alt="Poster footer section"
                 className="w-full block"
                 draggable={false}
