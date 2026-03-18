@@ -162,12 +162,13 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
                       style={{
                         fontFamily: "'Inter', 'Arial Black', sans-serif",
                         color: "#000000",
-                        fontSize: "clamp(1.4rem, 4.5vw, 3rem)",
+                        fontSize: "clamp(1rem, 3.2vw, 2.2rem)",
                         fontWeight: 900,
                         letterSpacing: "0.03em",
                         lineHeight: 1.05,
                         marginBottom: "clamp(2px, 0.4vw, 6px)",
                         textTransform: "uppercase",
+                        whiteSpace: "nowrap",
                       }}
                     >
                       Scan to Connect
@@ -178,10 +179,11 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
                       style={{
                         fontFamily: "'Inter', sans-serif",
                         color: "#1a1a1a",
-                        fontSize: "clamp(0.75rem, 2.2vw, 1.6rem)",
+                        fontSize: "clamp(0.55rem, 1.6vw, 1.15rem)",
                         fontWeight: 400,
                         lineHeight: 1.3,
                         marginBottom: "clamp(10px, 2vw, 24px)",
+                        whiteSpace: "nowrap",
                       }}
                     >
                       with a trusted professional instantly!
