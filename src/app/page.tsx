@@ -1,6 +1,5 @@
-"use client"
+﻿"use client"
 
-import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { PublicNav } from "@/components/public/PublicNav"
@@ -8,114 +7,93 @@ import { PublicFooter } from "@/components/public/PublicFooter"
 import {
   ArrowRight,
   CheckCircle2,
-  Shield,
-  Home,
-  Heart,
+  XCircle,
   Users,
   Send,
 } from "lucide-react"
 
 export default function HomePage() {
-  const [animationStarted, setAnimationStarted] = useState(false)
-
-  // Start animation after component mounts
-  useEffect(() => {
-    const timer = setTimeout(() => setAnimationStarted(true), 500)
-    return () => clearTimeout(timer)
-  }, [])
-
-  const circleProfessionals = [
-    { img: "/landing-page/images/Insurance agent.png", label: "Insurance Agent" },
-    { img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", label: "Dentist" },
-    { img: "/landing-page/images/realtor.png", label: "Realtor" },
-    { img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", label: "Veterinarian" },
-    { img: "/landing-page/images/interior designer.jpg", label: "Interior Designer" },
-    { img: "/landing-page/images/Hair stylist.jpg", label: "Hair Stylist" },
-  ]
-
-  // Rotating professionals for the animation section
-  const [currentProfessionalIndex, setCurrentProfessionalIndex] = useState(0)
-  const rotatingSampleProfessionals = [
-    { name: "Dr. Sarah Chen", title: "Dentist", referralsSent: 47, referralsReceived: 52, icon: Heart },
-    { name: "Maria ", title: "Interior Designer", referralsSent: 38, referralsReceived: 41, icon: Home },
-    { name: "James Miller", title: "Insurance Agent", referralsSent: 55, referralsReceived: 49, icon: Shield },
-  ]
-
-  // Rotate through professionals every 3 seconds
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentProfessionalIndex((prev) => (prev + 1) % rotatingSampleProfessionals.length)
-    }, 3000)
-    return () => clearInterval(interval)
-  }, [])
-
-
   return (
     <div className="min-h-screen bg-white">
       <PublicNav />
 
-      {/* Hero Section - Split Layout */}
-      <section className="relative pt-28 lg:pt-36 pb-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            {/* Left - Headline & CTA */}
-            <div>
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-8 leading-relaxed tracking-tight">
-                Grow Your Business Through Trusted Referral Circles
-              </h1>
-              <p className="text-lg md:text-xl text-gray-700 mb-10 leading-relaxed">
-                Spotlight Circles, a digital referral network that connects trusted, non-competing professionals
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link href="/auth/signup">
-                  <Button
-                    size="lg"
-                    className="px-8 py-6 bg-brand-teal-600 hover:bg-brand-teal-700 text-white rounded-full font-bold text-lg shadow-xl"
-                  >
-                    Build Your Circle
-                    <ArrowRight className="ml-2 w-5 h-5" />
-                  </Button>
-                </Link>
-                <Link href="/how-it-works">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="px-8 py-6 rounded-full font-bold text-lg border-2 border-gray-300 hover:border-gray-400"
-                  >
-                    How It Works
-                  </Button>
-                </Link>
-              </div>
-            </div>
-
-            {/* Right - Spotlight Circles vs Traditional Networking Video */}
-            <div>
-              <video
-                className="w-full h-auto"
-                autoPlay
-                muted
-                playsInline
+      {/* Hero Section - Dark Background, Centered */}
+      <section className="relative pt-28 lg:pt-36 pb-16 bg-[#1a2e3e]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-6 leading-relaxed tracking-tight">
+            Grow Your Business Through Trusted Referral Circles
+          </h1>
+          <p className="text-lg md:text-xl text-gray-300 mb-10 leading-relaxed">
+            Spotlight Circles, a digital referral network that connects trusted, non-competing professionals
+          </p>
+          <div className="flex flex-wrap gap-4 justify-center">
+            <Link href="/auth/signup">
+              <Button
+                size="lg"
+                className="px-8 py-6 bg-brand-teal-600 hover:bg-brand-teal-700 text-white rounded-full font-bold text-lg shadow-xl"
               >
-                <source src="/images/spotlight.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </div>
+                Build Your Circle
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
+            <Link href="/how-it-works">
+              <Button
+                size="lg"
+                variant="outline"
+                className="px-8 py-6 rounded-full font-bold text-lg border-2 border-gray-400 text-white hover:bg-white/10"
+              >
+                How It Works
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Hero Video Section - Centered */}
-      <section className="py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <video
+      {/* Professional Image Section */}
+      <section className="bg-white">
+        <div className="max-w-5xl mx-auto">
+          <img
+            src="/images/Woman%20looking%20at%20computer.jpg"
+            alt="Trusted professionals working together"
             className="w-full h-auto"
-            autoPlay
-            muted
-            playsInline
-          >
-            <source src="/images/Circle V2 (2).mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+          />
+        </div>
+      </section>
+
+      {/* The Big Difference - Comparison */}
+      <section className="py-16 lg:py-20 bg-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 text-center mb-12">
+            The Big Difference
+          </h2>
+
+          <div className="grid grid-cols-2 gap-8 md:gap-16">
+            {/* Spotlight Circles */}
+            <div>
+              <h3 className="text-lg font-bold text-brand-teal-700 mb-6 text-center">Spotlight Circles</h3>
+              <div className="space-y-4">
+                {["No Meetings", "No Advertising Spend", "Automated Referrals", "Digital Tracking", "Trusted Professionals"].map((item) => (
+                  <div key={item} className="flex items-center gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-brand-teal-600 flex-shrink-0" />
+                    <span className="text-gray-800 font-medium text-sm md:text-base">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Traditional Networking */}
+            <div>
+              <h3 className="text-lg font-bold text-gray-500 mb-6 text-center">Traditional Networking</h3>
+              <div className="space-y-4">
+                {["Weekly Meetings", "Expensive Dues & Fees", "Manual Referrals", "Time Intensive", "Cold Networking"].map((item) => (
+                  <div key={item} className="flex items-center gap-3">
+                    <XCircle className="w-5 h-5 text-red-400 flex-shrink-0" />
+                    <span className="text-gray-500 text-sm md:text-base">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -163,191 +141,49 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Hero Banner Section - COMMENTED OUT
-      <section className="relative pt-24 pb-16 lg:pt-28 lg:pb-20 overflow-hidden bg-gradient-to-br from-brand-teal-50 to-brand-gold-50">
-        <div className="absolute inset-0" style={{
-          backgroundImage: 'radial-gradient(circle, rgba(74, 144, 164, 0.15) 2px, transparent 2px)',
-          backgroundSize: '50px 50px'
-        }}></div>
+      {/* Build Your Circle Section */}
+      <section className="py-16 lg:py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2">
+            Build Your Circle
+          </h2>
+          <p className="text-gray-600 mb-10">
+            Would you like to join the network?
+          </p>
 
-        <div className="absolute top-20 left-20 w-32 h-32 bg-brand-teal-200/40 rounded-full blur-3xl"></div>
-        <div className="absolute top-40 right-40 w-48 h-48 bg-brand-gold-200/40 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-32 left-1/3 w-40 h-40 bg-brand-teal-100/40 rounded-full blur-3xl"></div>
+          {/* Circles Video */}
+          <div className="max-w-4xl mx-auto mb-10">
+            <video
+              className="w-full h-auto"
+              autoPlay
+              muted
+              playsInline
+            >
+              <source src="/images/Circle%20V2%20(2).mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[60%_40%] gap-12 lg:gap-8 items-center">
-            <div className="order-2 lg:order-1">
-              <div className="inline-block mb-8">
-                <span className="text-xs font-semibold text-brand-teal-600 bg-brand-teal-500/10 px-5 py-2.5 rounded-full border border-brand-teal-500/30 uppercase tracking-wider">
-                  A Professional Networking Platform
-                </span>
-              </div>
-
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 mb-5 leading-tight">
-                Grow Your Revenues
-                <br />
-                by <span className="text-brand-teal-600">Creating a Circle</span>
-                <br />
-                <span className="text-brand-teal-600">of Trusted Professionals</span>
-              </h1>
-
-              <p className="text-lg text-gray-600 mb-10 leading-relaxed">
-                Generate referrals through trusted, non-competing partners – without the cost of expensive advertising.
-              </p>
-
-              <div className="bg-white border border-gray-200 rounded-2xl p-5 max-w-lg shadow-lg transition-all duration-500">
-                <div className="flex items-center justify-between gap-6">
-                  <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-brand-teal-500 to-brand-teal-600 flex items-center justify-center flex-shrink-0">
-                      {(() => {
-                        const CurrentIcon = rotatingSampleProfessionals[currentProfessionalIndex].icon
-                        return <CurrentIcon className="w-7 h-7 text-white" />
-                      })()}
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-bold text-gray-900">
-                        {rotatingSampleProfessionals[currentProfessionalIndex].name}
-                      </h3>
-                      <p className="text-brand-teal-600 font-semibold text-sm">
-                        {rotatingSampleProfessionals[currentProfessionalIndex].title}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-6 pl-6 border-l border-gray-200">
-                    <div className="text-center">
-                      <div className="text-xl font-bold text-brand-teal-600">
-                        {rotatingSampleProfessionals[currentProfessionalIndex].referralsSent}
-                      </div>
-                      <div className="text-xs text-gray-600 whitespace-nowrap">Referrals Sent</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-xl font-bold text-brand-gold-600">
-                        {rotatingSampleProfessionals[currentProfessionalIndex].referralsReceived}
-                      </div>
-                      <div className="text-xs text-gray-600 whitespace-nowrap">Referrals Received</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-7">
-                <Link href="/auth/signup">
-                  <Button
-                    size="lg"
-                    className="text-base px-10 py-6 bg-brand-gold-400 hover:bg-brand-gold-500 text-white shadow-2xl shadow-brand-gold-400/50 rounded-full font-semibold transition-all hover:scale-105"
-                  >
-                    Create Your Circle
-                    <ArrowRight className="ml-2 w-5 h-5" />
-                  </Button>
-                </Link>
-              </div>
-            </div>
-
-            <div className="order-1 lg:order-2 relative h-[450px] lg:h-[550px] flex items-center justify-center">
-              <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
-                {circleProfessionals.map((_, index) => {
-                  const angle = (index * 360) / 6 - 90
-                  const radian = (angle * Math.PI) / 180
-                  const lineLengthFactor = 35
-                  const x2 = 50 + Math.cos(radian) * lineLengthFactor
-                  const y2 = 50 + Math.sin(radian) * lineLengthFactor
-                  return (
-                    <line
-                      key={index}
-                      x1="50%"
-                      y1="50%"
-                      x2={`${x2}%`}
-                      y2={`${y2}%`}
-                      stroke="#cbd5e1"
-                      strokeWidth="2"
-                      strokeDasharray="6 6"
-                      style={{
-                        opacity: animationStarted ? 1 : 0,
-                        transition: 'opacity 0.5s ease-out',
-                        transitionDelay: `${800 + index * 100}ms`,
-                      }}
-                    />
-                  )
-                })}
-              </svg>
-
-              {circleProfessionals.map((professional, index) => {
-                const angle = (index * 360) / 6
-                const radius = 180
-                const x = Math.cos((angle - 90) * (Math.PI / 180)) * radius
-                const y = Math.sin((angle - 90) * (Math.PI / 180)) * radius
-
-                return (
-                  <div
-                    key={index}
-                    className="absolute z-10 transition-all duration-1000 ease-out"
-                    style={{
-                      transform: animationStarted
-                        ? `translate(${x}px, ${y}px) scale(1)`
-                        : `translate(0px, 0px) scale(0.5)`,
-                      opacity: animationStarted ? 1 : 0,
-                      transitionDelay: `${index * 100}ms`,
-                    }}
-                  >
-                    <div className="flex flex-col items-center">
-                      <div className="bg-white p-1.5 rounded-full shadow-xl transition-all hover:scale-110 hover:shadow-2xl cursor-pointer w-20 h-20 lg:w-24 lg:h-24">
-                        <div className="w-full h-full rounded-full overflow-hidden">
-                          <img 
-                            src={professional.img} 
-                            alt={professional.label}
-                            className="w-full h-full object-cover object-center"
-                          />
-                        </div>
-                      </div>
-                      <span className="text-xs font-semibold text-gray-700 mt-2 whitespace-nowrap">{professional.label}</span>
-                    </div>
-                  </div>
-                )
-              })}
-
-              <div 
-                className="absolute z-20 bg-white rounded-full shadow-2xl p-2 transition-all duration-1000 w-28 h-28 lg:w-36 lg:h-36"
-                style={{
-                  opacity: animationStarted ? 1 : 0,
-                  transform: animationStarted ? 'scale(1)' : 'scale(0)',
-                  transitionDelay: '600ms',
-                }}
-              >
-                <div className="w-full h-full rounded-full overflow-hidden relative border-4 border-white">
-                  <img 
-                    src="/landing-page/images/Center photo.png" 
-                    alt="Host" 
-                    className="w-full h-full object-cover object-center"
-                  />
-                  <div className="absolute bottom-1 right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
-                </div>
-                <div className="absolute inset-0 rounded-full border-2 border-brand-teal-200 animate-ping opacity-20 -z-10"></div>
-              </div>
-            </div>
+          {/* 10,000 Stat */}
+          <div className="flex flex-col items-center">
+            <p className="text-6xl md:text-7xl font-black text-gray-900">10,000</p>
+            <p className="text-sm font-semibold text-gray-500 uppercase tracking-widest mt-1">First Year</p>
           </div>
         </div>
       </section>
-      END Hero Banner Section - COMMENTED OUT */}
 
       {/* Homepage Video Section */}
       <section className="relative pt-16 pb-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <p className="text-2xl md:text-3xl font-bold text-gray-900">
-              The circle grows. So does your reach.
-            </p>
-          </div>
-
-          {/* Large Homepage Video - Floating without box */}
           <div className="max-w-6xl mx-auto">
-            <video 
+            <video
               className="w-full h-auto"
               autoPlay
               muted
               loop
               playsInline
             >
-              <source src="/images/Homepage video 3.5.26.mp4" type="video/mp4" />
+              <source src="/images/Homepage%20video%203.5.26.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           </div>
@@ -446,4 +282,3 @@ export default function HomePage() {
     </div>
   )
 }
-
