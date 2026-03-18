@@ -154,7 +154,7 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
               <div className="relative w-full max-w-sm">
                 <div className="bg-white rounded-xl shadow-2xl border-4 border-gray-100 overflow-hidden">
                   <img 
-                    src="/images/Poster%20Final%20v.02.webp" 
+                    src="/images/poster_light.png" 
                     alt="Trusted Professionals Poster Example"
                     className="w-full h-auto"
                   />
