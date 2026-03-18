@@ -55,12 +55,12 @@ export default function HomePage() {
       <PublicNav />
 
       {/* Hero Section - Centered Text Only */}
-      <section className="relative pt-28 lg:pt-36 pb-16 bg-[#0f2a3d]">
+      <section className="relative pt-28 lg:pt-36 pb-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-6 leading-tight tracking-tight">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-6 leading-tight tracking-tight">
             Grow Your Business Through Trusted Referral Circles
           </h1>
-          <p className="text-lg md:text-xl text-gray-300 mb-10 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-gray-700 mb-10 leading-relaxed max-w-2xl mx-auto">
             Spotlight Circles, a digital referral network that connects trusted, non-competing professionals
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
@@ -77,7 +77,7 @@ export default function HomePage() {
               <Button
                 size="lg"
                 variant="outline"
-                className="px-8 py-6 rounded-full font-bold text-lg border-2 border-gray-400 text-white hover:border-white hover:bg-white/10"
+                className="px-8 py-6 rounded-full font-bold text-lg border-2 border-gray-300 hover:border-gray-400"
               >
                 How It Works
               </Button>
