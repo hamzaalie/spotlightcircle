@@ -54,68 +54,78 @@ export default function HomePage() {
     <div className="min-h-screen bg-white">
       <PublicNav />
 
-      {/* Hero Section - Split Layout */}
-      <section className="relative pt-28 lg:pt-36 pb-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            {/* Left - Headline & CTA */}
-            <div>
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-8 leading-relaxed tracking-tight">
-                Grow Your Business Through Trusted Referral Circles
-              </h1>
-              <p className="text-lg md:text-xl text-gray-700 mb-10 leading-relaxed">
-                Spotlight Circles, a digital referral network that connects trusted, non-competing professionals
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link href="/auth/signup">
-                  <Button
-                    size="lg"
-                    className="px-8 py-6 bg-brand-teal-600 hover:bg-brand-teal-700 text-white rounded-full font-bold text-lg shadow-xl"
-                  >
-                    Build Your Circle
-                    <ArrowRight className="ml-2 w-5 h-5" />
-                  </Button>
-                </Link>
-                <Link href="/how-it-works">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="px-8 py-6 rounded-full font-bold text-lg border-2 border-gray-300 hover:border-gray-400"
-                  >
-                    How It Works
-                  </Button>
-                </Link>
-              </div>
-            </div>
-
-            {/* Right - Spotlight Circles vs Traditional Networking Video */}
-            <div>
-              <video
-                className="w-full h-auto"
-                autoPlay
-                muted
-                playsInline
+      {/* Hero Section - Centered Text Only */}
+      <section className="relative pt-28 lg:pt-36 pb-16 bg-[#0f2a3d]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-6 leading-tight tracking-tight">
+            Grow Your Business Through Trusted Referral Circles
+          </h1>
+          <p className="text-lg md:text-xl text-gray-300 mb-10 leading-relaxed max-w-2xl mx-auto">
+            Spotlight Circles, a digital referral network that connects trusted, non-competing professionals
+          </p>
+          <div className="flex flex-wrap gap-4 justify-center">
+            <Link href="/auth/signup">
+              <Button
+                size="lg"
+                className="px-8 py-6 bg-brand-teal-600 hover:bg-brand-teal-700 text-white rounded-full font-bold text-lg shadow-xl"
               >
-                <source src="/images/spotlight.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </div>
+                Build Your Circle
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
+            <Link href="/how-it-works">
+              <Button
+                size="lg"
+                variant="outline"
+                className="px-8 py-6 rounded-full font-bold text-lg border-2 border-gray-400 text-white hover:border-white hover:bg-white/10"
+              >
+                How It Works
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Hero Video Section - Centered */}
-      <section className="py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <video
-            className="w-full h-auto"
-            autoPlay
-            muted
-            playsInline
-          >
-            <source src="/images/Circle V2 (2).mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+      {/* The Circle Grows Video Section */}
+      <section className="relative pt-16 pb-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <p className="text-2xl md:text-3xl font-bold text-gray-900">
+              The circle grows. So does your reach.
+            </p>
+          </div>
+          <div className="max-w-6xl mx-auto">
+            <video
+              className="w-full h-auto"
+              autoPlay
+              muted
+              loop
+              playsInline
+            >
+              <source src="/images/Homepage video 3.5.26.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </section>
+
+      {/* The Big Difference Section */}
+      <section className="py-16 lg:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 text-center mb-12">
+            The Big Difference
+          </h2>
+          <div className="max-w-4xl mx-auto">
+            <video
+              className="w-full h-auto"
+              autoPlay
+              muted
+              playsInline
+            >
+              <source src="/images/spotlight.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
         </div>
       </section>
 
@@ -160,6 +170,21 @@ export default function HomePage() {
               </span>
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Circle Video Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <video
+            className="w-full h-auto"
+            autoPlay
+            muted
+            playsInline
+          >
+            <source src="/images/Circle V2 (2).mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
         </div>
       </section>
 
@@ -328,31 +353,6 @@ export default function HomePage() {
         </div>
       </section>
       END Hero Banner Section - COMMENTED OUT */}
-
-      {/* Homepage Video Section */}
-      <section className="relative pt-16 pb-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <p className="text-2xl md:text-3xl font-bold text-gray-900">
-              The circle grows. So does your reach.
-            </p>
-          </div>
-
-          {/* Large Homepage Video - Floating without box */}
-          <div className="max-w-6xl mx-auto">
-            <video 
-              className="w-full h-auto"
-              autoPlay
-              muted
-              loop
-              playsInline
-            >
-              <source src="/images/Homepage video 3.5.26.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-        </div>
-      </section>
 
       {/* How Clients Benefit Section */}
       <section className="py-24 bg-white border-t border-gray-100">
