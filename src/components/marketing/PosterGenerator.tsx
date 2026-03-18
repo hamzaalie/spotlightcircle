@@ -161,12 +161,12 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
                     <p
                       style={{
                         fontFamily: "'Inter', 'Arial Black', sans-serif",
-                        color: "#1a1a1a",
-                        fontSize: "clamp(1rem, 3vw, 2rem)",
+                        color: "#000000",
+                        fontSize: "clamp(1.4rem, 4.5vw, 3rem)",
                         fontWeight: 900,
-                        letterSpacing: "0.02em",
-                        lineHeight: 1.1,
-                        marginBottom: "clamp(1px, 0.3vw, 4px)",
+                        letterSpacing: "0.03em",
+                        lineHeight: 1.05,
+                        marginBottom: "clamp(2px, 0.4vw, 6px)",
                         textTransform: "uppercase",
                       }}
                     >
@@ -177,11 +177,11 @@ export default function PosterGenerator({ profileUrl, qrCodeUrl }: PosterGenerat
                     <p
                       style={{
                         fontFamily: "'Inter', sans-serif",
-                        color: "#333333",
-                        fontSize: "clamp(0.55rem, 1.4vw, 1rem)",
+                        color: "#1a1a1a",
+                        fontSize: "clamp(0.75rem, 2.2vw, 1.6rem)",
                         fontWeight: 400,
                         lineHeight: 1.3,
-                        marginBottom: "clamp(6px, 1.2vw, 16px)",
+                        marginBottom: "clamp(10px, 2vw, 24px)",
                       }}
                     >
                       with a trusted professional instantly!
