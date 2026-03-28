@@ -122,68 +122,66 @@ export function InviteProfessionalTab() {
 
       {/* Step 1: Basic Info */}
       {step === 1 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <UserPlus className="h-5 w-5" />
-              Partner Information
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleStep1Submit} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="firstName">First Name *</Label>
-                  <Input
-                    id="firstName"
-                    value={formData.firstName}
-                    onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                    placeholder="John"
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="lastName">Last Name *</Label>
-                  <Input
-                    id="lastName"
-                    value={formData.lastName}
-                    onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                    placeholder="Doe"
-                    required
-                  />
-                </div>
-              </div>
-
+        <div className="space-y-6">
+          <div className="flex items-center gap-2 text-xl font-semibold">
+            <UserPlus className="h-5 w-5" />
+            Partner Information
+          </div>
+          
+          <form onSubmit={handleStep1Submit} className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="email">Email Address *</Label>
+                <Label htmlFor="firstName">First Name *</Label>
                 <Input
-                  id="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="john@example.com"
+                  id="firstName"
+                  value={formData.firstName}
+                  onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                  placeholder="John"
                   required
                 />
               </div>
+              <div className="space-y-2">
+                <Label htmlFor="lastName">Last Name *</Label>
+                <Input
+                  id="lastName"
+                  value={formData.lastName}
+                  onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                  placeholder="Doe"
+                  required
+                />
+              </div>
+            </div>
 
+            <div className="space-y-2">
+              <Label htmlFor="email">Email Address *</Label>
+              <Input
+                id="email"
+                type="email"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                placeholder="john@example.com"
+                required
+              />
+            </div>
+
+            <div className="pt-4">
               <Button type="submit" className="w-full bg-brand-teal-500 hover:bg-brand-teal-600">
                 Next <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
-            </form>
-          </CardContent>
-        </Card>
+            </div>
+          </form>
+        </div>
       )}
 
       {/* Step 2: Email Preview */}
       {step === 2 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Mail className="h-5 w-5" />
-              Review & Send Invitation
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
+        <div className="space-y-6">
+          <div className="flex items-center gap-2 text-xl font-semibold">
+            <Mail className="h-5 w-5" />
+            Review & Send Invitation
+          </div>
+          
+          <div className="space-y-4">
             <div className="bg-gray-50 p-3 rounded-lg">
               <p className="text-sm text-gray-600">To:</p>
               <p className="font-medium">{formData.email}</p>
@@ -208,19 +206,21 @@ export function InviteProfessionalTab() {
               />
             </div>
 
-            <Button
-              onClick={handleSendInvite}
-              disabled={loading}
-              className="w-full bg-brand-gold-400 hover:bg-brand-gold-500"
-            >
-              {loading ? "Sending..." : (
-                <>
-                  <Send className="mr-2 h-4 w-4" /> Send Invitation
-                </>
-              )}
-            </Button>
-          </CardContent>
-        </Card>
+            <div className="pt-4">
+              <Button
+                onClick={handleSendInvite}
+                disabled={loading}
+                className="w-full bg-brand-gold-400 hover:bg-brand-gold-500"
+              >
+                {loading ? "Sending..." : (
+                  <>
+                    <Send className="mr-2 h-4 w-4" /> Send Invitation
+                  </>
+                )}
+              </Button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   )

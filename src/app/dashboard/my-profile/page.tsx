@@ -82,7 +82,7 @@ export default async function MyProfilePage() {
       user: { select: { id: true } },
     },
     orderBy: { createdAt: "desc" },
-    take: 4,
+    take: 3,
   })
 
   // Check partnership status for each professional
@@ -229,21 +229,22 @@ export default async function MyProfilePage() {
 
   // Build Your Circle: two-column layout
   const buildYourCircleContent = (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
       {/* Left: Invite a Professional form */}
-      <div>
+      <div className="space-y-6">
         <InviteProfessionalTab />
       </div>
 
       {/* Right: Invite Other Local Professionals */}
-      <Card>
-        <CardHeader className="bg-gray-50 border-b">
-          <CardTitle>Invite Other Local Professionals</CardTitle>
-          <p className="text-sm text-gray-600 mt-1">
+      <div className="space-y-6">
+        <div>
+          <h2 className="text-2xl font-bold mb-2">Invite Other Local Professionals</h2>
+          <p className="text-gray-600">
             Expand your Circle by inviting other, local, professionals. Choose from one below or go to the Directory.
           </p>
-        </CardHeader>
-        <CardContent className="p-4">
+        </div>
+        
+        <div className="min-h-[300px]">
           {professionalsWithStatus.length === 0 ? (
             <p className="text-gray-500 text-center py-8 text-sm">
               No suggested professionals at the moment. Check back later!
@@ -251,13 +252,14 @@ export default async function MyProfilePage() {
           ) : (
             <InviteProfessionalsList professionals={professionalsWithStatus} />
           )}
-          <div className="mt-4 pt-4 border-t">
-            <Button className="w-full bg-brand-teal-600 hover:bg-brand-teal-700" asChild>
-              <a href="/directory">Go to Directory</a>
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+        </div>
+
+        <div className="pt-4 mt-auto">
+          <Button className="w-full bg-brand-teal-600 hover:bg-brand-teal-700" asChild>
+            <a href="/directory">Go to Directory</a>
+          </Button>
+        </div>
+      </div>
     </div>
   )
 
