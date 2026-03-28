@@ -1,8 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { User, UserPlus, Users } from "lucide-react"
+import { useSearchParams, useRouter } from "next/navigation"
 
 interface ProfileTabsProps {
   children: {
@@ -13,10 +14,27 @@ interface ProfileTabsProps {
 }
 
 export function ProfileTabs({ children }: ProfileTabsProps) {
+  const searchParams = useSearchParams()
+  const router = useRouter()
+  const [activeTab, setActiveTab] = useState("profile")
+  
   const tabClass = "flex items-center gap-2 data-[state=active]:bg-brand-teal-600 data-[state=active]:text-white data-[state=active]:shadow-none"
 
+  useEffect(() => {
+    const tab = searchParams.get("tab")
+    if (tab && ["profile", "invite", "partners"].includes(tab)) {
+      setActiveTab(tab)
+    }
+  }, [searchParams])
+
+  const handleTabChange = (value: string) => {
+    setActiveTab(value)
+    // Optional: Update URL without full refresh to maintain state on page reload
+    router.push(`?tab=${value}`, { scroll: false })
+  }
+
   return (
-    <Tabs defaultValue="profile" className="w-full">
+    <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
       <TabsList className="grid w-full grid-cols-3 mb-8">
         <TabsTrigger value="profile" className={tabClass}>
           <User className="h-4 w-4" />

@@ -1,4 +1,5 @@
 import { auth } from "@/auth"
+import { Suspense } from "react"
 import { prisma } from "@/lib/prisma"
 import { redirect } from "next/navigation"
 import { ProfileTabs } from "@/components/public/ProfileTabs"
@@ -274,13 +275,15 @@ export default async function MyProfilePage() {
         </p>
       </div>
 
-      <ProfileTabs>
-        {{
-          profile: profileContent,
-          buildYourCircle: buildYourCircleContent,
-          partners: <PartnersTab partners={partners} />,
-        }}
-      </ProfileTabs>
+      <Suspense fallback={<div>Loading tabs...</div>}>
+        <ProfileTabs>
+          {{
+            profile: profileContent,
+            buildYourCircle: buildYourCircleContent,
+            partners: <PartnersTab partners={partners} />,
+          }}
+        </ProfileTabs>
+      </Suspense>
     </div>
   )
 }
