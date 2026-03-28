@@ -229,35 +229,37 @@ export default async function MyProfilePage() {
 
   // Build Your Circle: two-column layout
   const buildYourCircleContent = (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
       {/* Left: Invite a Professional form */}
-      <div className="space-y-6">
+      <div className="flex flex-col">
         <InviteProfessionalTab />
       </div>
 
       {/* Right: Invite Other Local Professionals */}
-      <div className="space-y-6">
-        <div>
-          <h2 className="text-2xl font-bold mb-2">Invite Other Local Professionals</h2>
-          <p className="text-gray-600">
-            Expand your Circle by inviting other, local, professionals. Choose from one below or go to the Directory.
-          </p>
-        </div>
-        
-        <div className="min-h-[300px]">
-          {professionalsWithStatus.length === 0 ? (
-            <p className="text-gray-500 text-center py-8 text-sm">
-              No suggested professionals at the moment. Check back later!
+      <div className="flex flex-col">
+        <div className="space-y-6 flex-1 flex flex-col">
+          <div>
+            <h2 className="text-2xl font-bold mb-2">Invite Other Local Professionals</h2>
+            <p className="text-gray-600">
+              Expand your Circle by inviting other, local, professionals. Choose from one below or go to the Directory.
             </p>
-          ) : (
-            <InviteProfessionalsList professionals={professionalsWithStatus} />
-          )}
-        </div>
+          </div>
+          
+          <div className="min-h-[300px] flex-1">
+            {professionalsWithStatus.length === 0 ? (
+              <p className="text-gray-500 text-center py-8 text-sm">
+                No suggested professionals at the moment. Check back later!
+              </p>
+            ) : (
+              <InviteProfessionalsList professionals={professionalsWithStatus} />
+            )}
+          </div>
 
-        <div className="pt-4 mt-auto">
-          <Button className="w-full bg-brand-teal-600 hover:bg-brand-teal-700" asChild>
-            <a href="/directory">Go to Directory</a>
-          </Button>
+          <div className="pt-8">
+            <Button className="w-full bg-brand-teal-600 hover:bg-brand-teal-700" asChild>
+              <a href="/directory">Go to Directory</a>
+            </Button>
+          </div>
         </div>
       </div>
     </div>
