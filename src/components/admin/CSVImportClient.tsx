@@ -310,14 +310,6 @@ export default function CSVImportClient() {
             </AlertDescription>
           </Alert>
 
-          <Alert>
-            <AlertCircle className="h-4 w-4" />
-            <AlertDescription>
-              <strong>Note:</strong> Imported professionals will receive a default password of <code className="bg-gray-100 px-1 rounded">Welcome2024!</code> 
-              {" "}and should be instructed to change it on first login.
-            </AlertDescription>
-          </Alert>
-
           <Button onClick={downloadTemplate} variant="outline" className="w-full">
             <Download className="h-4 w-4 mr-2" />
             Download CSV Template
@@ -401,22 +393,31 @@ export default function CSVImportClient() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b">
+                  <tr className="border-b text-xs uppercase text-gray-500 font-medium">
                     <th className="text-left p-2">Name</th>
                     <th className="text-left p-2">Email</th>
+                    <th className="text-left p-2">Profession / Specialty</th>
                     <th className="text-left p-2">Company</th>
-                    <th className="text-left p-2">Profession</th>
-                    <th className="text-left p-2">City, State</th>
+                    <th className="text-left p-2">Location</th>
+                    <th className="text-left p-2">Phone / Website</th>
                   </tr>
                 </thead>
                 <tbody>
                   {preview.map((row, idx) => (
-                    <tr key={idx} className="border-b">
-                      <td className="p-2">{row["First Name"]} {row["Last Name"]}</td>
-                      <td className="p-2">{row.Email}</td>
-                      <td className="p-2">{row.Company || '-'}</td>
-                      <td className="p-2">{row.Profession || row.Title || '-'}</td>
-                      <td className="p-2">{row.City}, {row.State || '-'}</td>
+                    <tr key={idx} className="border-b hover:bg-gray-50">
+                      <td className="p-2 font-medium">{row["First Name"]} {row["Last Name"]}</td>
+                      <td className="p-2 text-gray-600">{row.Email}</td>
+                      <td className="p-2">
+                        <div>{row.Profession || row.Title || '-'}</div>
+                        {row["Sub Profession"] && <div className="text-xs text-brand-teal-600">{row["Sub Profession"]}</div>}
+                      </td>
+                      <td className="p-2 text-gray-600">{row.Company || '-'}</td>
+                      <td className="p-2 text-gray-600">{row.City}, {row.State || '-'} {row["Zip Code"]}</td>
+                      <td className="p-2 text-xs">
+                        {row.Phone && <div className="flex items-center gap-1"><span className="text-gray-400">P:</span> {row.Phone}</div>}
+                        {row.Website && <div className="flex items-center gap-1 truncate max-w-[150px]"><span className="text-gray-400">W:</span> {row.Website}</div>}
+                        {!row.Phone && !row.Website && '-'}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

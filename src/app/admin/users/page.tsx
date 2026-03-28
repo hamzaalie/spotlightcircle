@@ -31,6 +31,7 @@ interface User {
   email: string
   role: string
   hasProfile: boolean
+  isImported: boolean
   createdAt: string
   profile: {
     firstName: string
@@ -55,19 +56,22 @@ export default function AdminUsersPage() {
   const [selectedUser, setSelectedUser] = useState<any>(null)
   const [showDetailsModal, setShowDetailsModal] = useState(false)
   const [page, setPage] = useState(1)
+  const [sourceFilter, setSourceFilter] = useState<string>("all")
   const [totalPages, setTotalPages] = useState(1)
   const [totalCount, setTotalCount] = useState(0)
   const [stats, setStats] = useState({ total: 0, withProfile: 0, admins: 0, professionals: 0 })
+  const [showEditModal, setShowEditModal] = useState(false)
+  const [editForm, setEditForm] = useState<any>({})
   const pageSize = 50
   const { toast } = useToast()
 
   useEffect(() => {
     setPage(1)
-  }, [search, roleFilter, profileFilter])
+  }, [search, roleFilter, profileFilter, sourceFilter])
 
   useEffect(() => {
     fetchUsers()
-  }, [page, search, roleFilter, profileFilter])
+  }, [page, search, roleFilter, profileFilter, sourceFilter])
 
   const fetchUsers = async () => {
     setLoading(true)
@@ -78,6 +82,7 @@ export default function AdminUsersPage() {
       if (search) params.append("search", search)
       if (roleFilter !== "all") params.append("role", roleFilter)
       if (profileFilter !== "all") params.append("hasProfile", profileFilter)
+      if (sourceFilter !== "all") params.append("isImported", sourceFilter)
 
       const response = await fetch(`/api/admin/users?${params.toString()}`)
       const data = await response.json()
@@ -165,6 +170,49 @@ export default function AdminUsersPage() {
     }
   }
 
+  const handleEditProfile = () => {
+    setEditForm({
+      firstName: selectedUser.profile?.firstName || "",
+      lastName: selectedUser.profile?.lastName || "",
+      companyName: selectedUser.profile?.companyName || "",
+      profession: selectedUser.profile?.profession || "",
+      subProfession: selectedUser.profile?.subProfession || "",
+      city: selectedUser.profile?.city || "",
+      state: selectedUser.profile?.state || "",
+      zipCode: selectedUser.profile?.zipCode || "",
+      phone: selectedUser.profile?.phone || "",
+      website: selectedUser.profile?.website || "",
+    })
+    setShowEditModal(true)
+  }
+
+  const saveProfile = async () => {
+    try {
+      const response = await fetch(`/api/admin/users/${selectedUser.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ profile: editForm }),
+      })
+
+      if (response.ok) {
+        toast({
+          title: "Success",
+          description: "Profile updated successfully",
+        })
+        setShowEditModal(false)
+        fetchUserDetails(selectedUser.id)
+        fetchUsers()
+      }
+    } catch (error) {
+      console.error("Error saving profile:", error)
+      toast({
+        title: "Error",
+        description: "Failed to update profile",
+        variant: "destructive",
+      })
+    }
+  }
+
   const startIdx = (page - 1) * pageSize + 1
   const endIdx = Math.min(page * pageSize, totalCount)
 
@@ -235,6 +283,16 @@ export default function AdminUsersPage() {
               <SelectItem value="false">No Profile</SelectItem>
             </SelectContent>
           </Select>
+          <Select value={sourceFilter} onValueChange={setSourceFilter}>
+            <SelectTrigger className="w-full sm:w-48">
+              <SelectValue placeholder="Source" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Sources</SelectItem>
+              <SelectItem value="false">Signed up Professionals</SelectItem>
+              <SelectItem value="true">Imported (Non-signed up)</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
       </Card>
 
@@ -292,6 +350,11 @@ export default function AdminUsersPage() {
                             {user.role === "ADMIN" && (
                               <Badge className="ml-2 bg-purple-100 text-purple-700 text-[10px] px-1.5 py-0">
                                 Admin
+                              </Badge>
+                            )}
+                            {user.isImported && (
+                              <Badge className="ml-2 bg-gray-100 text-gray-600 text-[10px] px-1.5 py-0 border-dashed border-gray-300">
+                                Imported
                               </Badge>
                             )}
                           </div>
@@ -473,20 +536,121 @@ export default function AdminUsersPage() {
               {/* Actions */}
               <div className="flex gap-3 pt-4 border-t">
                 <Button
+                  variant="outline"
+                  onClick={handleEditProfile}
+                  className="flex-1 bg-brand-teal-50 border-brand-teal-200 text-brand-teal-700 hover:bg-brand-teal-100"
+                >
+                  Edit Profile
+                </Button>
+                <Button
                   variant="destructive"
                   onClick={() => deleteUser(selectedUser.id)}
                   className="flex-1"
                 >
                   Delete User
                 </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => setShowDetailsModal(false)}
-                  className="flex-1"
-                >
-                  Close
-                </Button>
               </div>
+              <Button
+                variant="ghost"
+                onClick={() => setShowDetailsModal(false)}
+                className="w-full"
+              >
+                Close
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Edit Profile Modal */}
+      {showEditModal && (
+        <Dialog open={showEditModal} onOpenChange={setShowEditModal}>
+          <DialogContent className="max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>Edit Professional Profile</DialogTitle>
+              <DialogDescription>
+                Correct information for this professional's public profile
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid grid-cols-2 gap-4 py-4">
+              <div className="space-y-2">
+                <label className="text-sm font-medium">First Name</label>
+                <Input 
+                  value={editForm.firstName} 
+                  onChange={(e) => setEditForm({...editForm, firstName: e.target.value})}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Last Name</label>
+                <Input 
+                  value={editForm.lastName} 
+                  onChange={(e) => setEditForm({...editForm, lastName: e.target.value})}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Profession</label>
+                <Input 
+                  value={editForm.profession} 
+                  onChange={(e) => setEditForm({...editForm, profession: e.target.value})}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Specialty (Sub-Profession)</label>
+                <Input 
+                  value={editForm.subProfession} 
+                  onChange={(e) => setEditForm({...editForm, subProfession: e.target.value})}
+                />
+              </div>
+              <div className="col-span-2 space-y-2">
+                <label className="text-sm font-medium">Company Name</label>
+                <Input 
+                  value={editForm.companyName} 
+                  onChange={(e) => setEditForm({...editForm, companyName: e.target.value})}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">City</label>
+                <Input 
+                  value={editForm.city} 
+                  onChange={(e) => setEditForm({...editForm, city: e.target.value})}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">State</label>
+                <Input 
+                  value={editForm.state} 
+                  onChange={(e) => setEditForm({...editForm, state: e.target.value})}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Zip Code</label>
+                <Input 
+                  value={editForm.zipCode} 
+                  onChange={(e) => setEditForm({...editForm, zipCode: e.target.value})}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Phone</label>
+                <Input 
+                  value={editForm.phone} 
+                  onChange={(e) => setEditForm({...editForm, phone: e.target.value})}
+                />
+              </div>
+              <div className="col-span-2 space-y-2">
+                <label className="text-sm font-medium">Website</label>
+                <Input 
+                  value={editForm.website} 
+                  onChange={(e) => setEditForm({...editForm, website: e.target.value})}
+                />
+              </div>
+            </div>
+            <div className="flex gap-3 justify-end pt-4 border-t">
+              <Button variant="outline" onClick={() => setShowEditModal(false)}>
+                Cancel
+              </Button>
+              <Button onClick={saveProfile} className="bg-brand-teal-600 hover:bg-brand-teal-700">
+                Save Changes
+              </Button>
             </div>
           </DialogContent>
         </Dialog>

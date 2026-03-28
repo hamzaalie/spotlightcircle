@@ -151,36 +151,44 @@ export default function AdminPaymentsPage() {
       {/* Stats */}
       {stats && (
         <div className="mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-          <StatCard
-            title="Active Subscriptions"
-            value={stats.active}
-            icon={CreditCard}
-            colorClass="bg-green-100 text-green-600"
-          />
+          <div onClick={() => { setStatusFilter("ACTIVE"); setActiveTab("subscriptions"); }} className="cursor-pointer transition-transform hover:scale-105">
+            <StatCard
+              title="Active Subscriptions"
+              value={stats.active}
+              icon={CreditCard}
+              colorClass="bg-green-100 text-green-600"
+            />
+          </div>
           <StatCard
             title="Monthly Revenue"
             value={`$${stats.mrr.toFixed(2)}`}
             icon={DollarSign}
             colorClass="bg-brand-teal-100 text-brand-teal-600"
           />
-          <StatCard
-            title="Past Due"
-            value={stats.pastDue}
-            icon={AlertTriangle}
-            colorClass="bg-amber-100 text-amber-600"
-          />
-          <StatCard
-            title="Canceled"
-            value={stats.canceled}
-            icon={TrendingUp}
-            colorClass="bg-red-100 text-red-600"
-          />
-          <StatCard
-            title="Total Subscriptions"
-            value={stats.total}
-            icon={CreditCard}
-            colorClass="bg-purple-100 text-purple-600"
-          />
+          <div onClick={() => { setStatusFilter("PAST_DUE"); setActiveTab("subscriptions"); }} className="cursor-pointer transition-transform hover:scale-105">
+            <StatCard
+              title="Past Due"
+              value={stats.pastDue}
+              icon={AlertTriangle}
+              colorClass="bg-amber-100 text-amber-600"
+            />
+          </div>
+          <div onClick={() => { setStatusFilter("CANCELED"); setActiveTab("subscriptions"); }} className="cursor-pointer transition-transform hover:scale-105">
+            <StatCard
+              title="Canceled"
+              value={stats.canceled}
+              icon={TrendingUp}
+              colorClass="bg-red-100 text-red-600"
+            />
+          </div>
+          <div onClick={() => { setStatusFilter("all"); setActiveTab("subscriptions"); }} className="cursor-pointer transition-transform hover:scale-105">
+            <StatCard
+              title="Total Subscriptions"
+              value={stats.total}
+              icon={CreditCard}
+              colorClass="bg-purple-100 text-purple-600"
+            />
+          </div>
         </div>
       )}
 

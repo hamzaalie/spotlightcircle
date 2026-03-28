@@ -90,31 +90,39 @@ export default async function AdminPage() {
 
       {/* Key Metrics */}
       <div className="mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          title="Total Users"
-          value={totalUsers}
-          icon={Users}
-          description={`+${usersToday} today`}
-          colorClass="bg-brand-teal-100 text-brand-teal-600"
-        />
-        <StatCard
-          title="Total Referrals"
-          value={totalReferrals}
-          icon={GitPullRequest}
-          colorClass="bg-purple-100 text-purple-600"
-        />
-        <StatCard
-          title="Active Partnerships"
-          value={activePartnerships}
-          icon={UserPlus}
-          colorClass="bg-brand-gold-100 text-brand-gold-600"
-        />
-        <StatCard
-          title="Open Tickets"
-          value={openTickets}
-          icon={Headphones}
-          colorClass="bg-orange-100 text-orange-600"
-        />
+        <Link href="/admin/users?isImported=false">
+          <StatCard
+            title="Total Users"
+            value={totalUsers}
+            icon={Users}
+            description={`+${usersToday} today`}
+            colorClass="bg-brand-teal-100 text-brand-teal-600 transition-transform hover:scale-105"
+          />
+        </Link>
+        <Link href="/admin/referrals">
+          <StatCard
+            title="Total Referrals"
+            value={totalReferrals}
+            icon={GitPullRequest}
+            colorClass="bg-purple-100 text-purple-600 transition-transform hover:scale-105"
+          />
+        </Link>
+        <Link href="/admin/partners">
+          <StatCard
+            title="Active Partnerships"
+            value={activePartnerships}
+            icon={UserPlus}
+            colorClass="bg-brand-gold-100 text-brand-gold-600 transition-transform hover:scale-105"
+          />
+        </Link>
+        <Link href="/admin/support">
+          <StatCard
+            title="Open Tickets"
+            value={openTickets}
+            icon={Headphones}
+            colorClass="bg-orange-100 text-orange-600 transition-transform hover:scale-105"
+          />
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

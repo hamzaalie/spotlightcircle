@@ -252,6 +252,7 @@ export async function POST(req: NextRequest) {
             data: {
               email: validated.email,
               password: defaultPassword,
+              isImported: true,
               role: 'PROFESSIONAL',
               profile: {
                 create: {

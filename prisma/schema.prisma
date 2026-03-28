@@ -81,7 +81,7 @@ model User {
   email         String    @unique
   password      String
   role          Role      @default(PROFESSIONAL)
-  emailVerified DateTime?
+  isImported     Boolean   @default(false)
   stripeCustomerId String? @unique
   resetToken       String?
   resetTokenExpiry DateTime?

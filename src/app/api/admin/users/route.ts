@@ -25,26 +25,56 @@ export async function GET(req: NextRequest) {
     const search = searchParams.get("search") || ""
     const role = searchParams.get("role")
     const hasProfile = searchParams.get("hasProfile")
+    const isImported = searchParams.get("isImported")
     const page = parseInt(searchParams.get("page") || "1", 10)
     const pageSize = parseInt(searchParams.get("pageSize") || "50", 10)
     const skip = (page - 1) * pageSize
-
+ 
     const where: any = {}
-
+ 
     if (search) {
-      where.OR = [
-        { email: { contains: search, mode: "insensitive" } },
-        { profile: { firstName: { contains: search, mode: "insensitive" } } },
-        { profile: { lastName: { contains: search, mode: "insensitive" } } },
-      ]
+      const searchTerms = search.trim().split(/\s+/)
+      if (searchTerms.length >= 2) {
+        // Multi-word search (e.g., "John Davis")
+        where.OR = [
+          {
+            profile: {
+              AND: [
+                { firstName: { contains: searchTerms[0], mode: "insensitive" } },
+                { lastName: { contains: searchTerms[1], mode: "insensitive" } },
+              ],
+            },
+          },
+          {
+            profile: {
+              AND: [
+                { firstName: { contains: searchTerms[1], mode: "insensitive" } },
+                { lastName: { contains: searchTerms[0], mode: "insensitive" } },
+              ],
+            },
+          },
+          { email: { contains: search, mode: "insensitive" } },
+        ]
+      } else {
+        // Single word search
+        where.OR = [
+          { email: { contains: search, mode: "insensitive" } },
+          { profile: { firstName: { contains: search, mode: "insensitive" } } },
+          { profile: { lastName: { contains: search, mode: "insensitive" } } },
+        ]
+      }
     }
-
+ 
     if (role) {
       where.role = role
     }
-
-    if (hasProfile !== null && hasProfile !== undefined) {
+ 
+    if (hasProfile !== null && hasProfile !== undefined && hasProfile !== "all") {
       where.hasProfile = hasProfile === "true"
+    }
+
+    if (isImported !== null && isImported !== undefined && isImported !== "all") {
+      where.isImported = isImported === "true"
     }
 
     const [users, totalCount, adminCount, professionalCount, withProfileCount] = await Promise.all([

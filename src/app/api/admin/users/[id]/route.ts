@@ -120,7 +120,7 @@ export async function PATCH(
     }
 
     const body = await req.json()
-    const { role, status } = body
+    const { role, profile } = body
 
     const updateData: any = {}
 
@@ -128,9 +128,21 @@ export async function PATCH(
       updateData.role = role
     }
 
-    if (status !== undefined) {
-      // For future implementation with status field
-      // updateData.status = status
+    if (profile) {
+      updateData.profile = {
+        update: {
+          firstName: profile.firstName,
+          lastName: profile.lastName,
+          companyName: profile.companyName,
+          profession: profile.profession,
+          subProfession: profile.subProfession,
+          city: profile.city,
+          state: profile.state,
+          zipCode: profile.zipCode,
+          phone: profile.phone,
+          website: profile.website,
+        }
+      }
     }
 
     const user = await prisma.user.update({
