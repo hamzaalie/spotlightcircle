@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { formatPhoneNumber } from "@/lib/utils"
 
 interface PersonalInfoStepProps {
   data: {
@@ -50,7 +51,7 @@ export function PersonalInfoStep({ data, onUpdate, onNext }: PersonalInfoStepPro
           id="phone"
           type="tel"
           value={data.phone}
-          onChange={(e) => onUpdate({ phone: e.target.value })}
+          onChange={(e) => onUpdate({ phone: formatPhoneNumber(e.target.value) })}
           placeholder="(555) 123-4567"
         />
       </div>

@@ -13,11 +13,10 @@ export function generateSlug(firstName: string, lastName: string): string {
 
 export function formatPhoneNumber(phone: string): string {
   const cleaned = phone.replace(/\D/g, '')
-  const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/)
-  if (match) {
-    return `(${match[1]}) ${match[2]}-${match[3]}`
-  }
-  return phone
+  if (cleaned.length === 0) return ''
+  if (cleaned.length <= 3) return cleaned
+  if (cleaned.length <= 6) return `(${cleaned.slice(0, 3)}) ${cleaned.slice(3)}`
+  return `(${cleaned.slice(0, 3)}) ${cleaned.slice(3, 6)}-${cleaned.slice(6, 10)}`
 }
 
 export function calculateDistance(

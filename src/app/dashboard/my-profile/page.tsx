@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button"
 import { MapPin, Briefcase, Building2, Globe, Mail, Phone } from "lucide-react"
 import Link from "next/link"
 import { ExpandableBiography } from "@/components/public/ExpandableBiography"
+import { formatPhoneNumber } from "@/lib/utils"
 
 export default async function MyProfilePage() {
   const session = await auth()
@@ -180,7 +181,7 @@ export default async function MyProfilePage() {
                 {profile.phone && (
                   <div className="flex items-center gap-2 text-gray-600">
                     <Phone className="h-4 w-4" />
-                    <span>{profile.phone}</span>
+                    <span>{formatPhoneNumber(profile.phone)}</span>
                   </div>
                 )}
                 {profile.website && (

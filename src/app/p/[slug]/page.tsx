@@ -13,6 +13,7 @@ import { RequestReferralButton } from "@/components/public/RequestReferralButton
 import { RequestPartnershipButton } from "@/components/partners/RequestPartnershipButton"
 import { ExpandableBiography } from "@/components/public/ExpandableBiography"
 import dynamic from "next/dynamic"
+import { formatPhoneNumber } from "@/lib/utils"
 
 const ProfileMap = dynamic(() => import("@/components/public/ProfileMap"), {
   ssr: false,
@@ -232,7 +233,7 @@ export default async function PublicProfilePage({ params }: PublicProfilePagePro
                       <div className="space-y-2">
                         <div className="flex items-center gap-2 text-gray-700">
                           <Phone className="h-4 w-4 text-brand-teal-600" />
-                          <span className="font-medium">{profile.phone || "null"}</span>
+                          <span className="font-medium">{formatPhoneNumber(profile.phone || "") || "null"}</span>
                         </div>
                         {profile.user?.email && (
                           <div className="flex items-center gap-2 text-gray-700">

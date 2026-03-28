@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Upload, ArrowLeft } from "lucide-react"
 import Link from "next/link"
+import { formatPhoneNumber } from "@/lib/utils"
 
 export default function EditProfilePage() {
   const router = useRouter()
@@ -271,7 +272,7 @@ export default function EditProfilePage() {
                   type="tel"
                   value={profileData.phone}
                   onChange={(e) =>
-                    setProfileData({ ...profileData, phone: e.target.value })
+                    setProfileData({ ...profileData, phone: formatPhoneNumber(e.target.value) })
                   }
                   placeholder="(555) 123-4567"
                 />
