@@ -37,14 +37,16 @@ export default function AboutPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
             <p>
-              I've spent my career working alongside talented professionals and watching
-              how difficult it can be to build and sustain meaningful referral relationships.
+              Great referrals don’t happen by accident — they happen between people who genuinely trust each other.
             </p>
             <p>
-              For too long, the options have been polarized: you either joined high-pressure
-              networking groups with mandatory weekly meetings, or you were left to manage
-              referrals manually using outdated tools that weren't designed for the way we
-              actually work.
+              We built this because we kept watching talented professionals struggle to maintain the relationships that matter most to their work. Not from lack of care, but lack of the right tools.
+            </p>
+            <p>
+              The old options never quite fit. Rigid networking groups demanded your time whether it was working or not. Spreadsheets and follow-up reminders were a patchwork at best. Neither was built for the way real professional relationships actually grow.
+            </p>
+            <p>
+              This is something different. A simpler, more human way to build and sustain the referral relationships that move your career — and other people’s careers — forward.
             </p>
           </div>
         </div>
