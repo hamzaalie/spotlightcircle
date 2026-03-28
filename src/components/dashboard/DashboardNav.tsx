@@ -36,9 +36,9 @@ export default function DashboardNav({ user, pendingInvitations = 0 }: Dashboard
   }> = [
     { name: "My Profile", href: "/dashboard/my-profile", icon: UserIcon },
     { name: "Client Marketing", href: "/dashboard/marketing", icon: Mail },
-    { name: "My Partners", href: "/dashboard/partners", icon: Users, badge: pendingInvitations },
-    { name: "My Circle Referrals", href: "/dashboard/referrals", icon: Link2 },
-    { name: "My Client Referrals", href: "/dashboard/referral-requests", icon: UserPlus },
+    { name: "My Circle (Partners)", href: "/dashboard/partners", icon: Users, badge: pendingInvitations },
+    { name: "My Circle (Referrals)", href: "/dashboard/referrals", icon: Link2 },
+    { name: "My Clients (Referrals)", href: "/dashboard/referral-requests", icon: UserPlus },
     { name: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
     { name: "Settings", href: "/dashboard/settings", icon: Settings },
   ]

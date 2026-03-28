@@ -50,7 +50,7 @@ export default async function ReferralsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">My Circle Referrals</h1>
+        <h1 className="text-3xl font-bold">My Circle (Referrals)</h1>
         <p className="text-gray-600 mt-1">
           Track and manage your referral exchanges
         </p>
