@@ -153,7 +153,26 @@ From there you can explore all the features — invite partners, view the direct
 
 ---
 
-## Step 11 — Access the Admin Panel (Optional)
+## Step 11 — How It Works & Testing Stripe
+
+Now that you have an account, you can simulate how professional networking works on Spotlight Circles:
+
+1. **Build Your Circle:** Go to your dashboard and invite a trusted professional partner via email. If they accept, they will appear on your public directory page.
+2. **Accept Partnerships:** When a professional invites you, you will see a pending request to accept or decline.
+3. **Public Directory:** Navigate to the main directory. Click any professional to view their public page and see who is in "their circle".
+4. **Submit a Referral Request:** Anyone can visit a professional's page and formally request a referral to one of their trusted partners.
+
+### 💳 Testing the Stripe Subscription
+When you click **"Get Started"** on the pricing page to upgrade your account, you will be taken to a secure **Stripe Checkout** test page.
+- Do **NOT** use a real credit card! This is a test environment.
+- For the **card number**, repeatedly type: `4242 4242 4242 4242`
+- For the **expiration date** (MM/YY), use any future date (e.g., `12/30`).
+- For the **CVC**, use any 3 digits (e.g., `123`).
+- For the **zip code**, use any 5 digits.
+
+---
+
+## Step 12 — Access the Admin Panel (Optional)
 
 The admin panel gives access to user management, platform analytics, referral oversight, and more. To access it, you need to **promote your account to Admin**.
 
