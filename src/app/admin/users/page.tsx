@@ -51,7 +51,7 @@ export default function AdminUsersPage() {
   const [users, setUsers] = useState<User[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
-  const [roleFilter, setRoleFilter] = useState<string>("all")
+  const [roleFilter, setRoleFilter] = useState<string>("PROFESSIONAL")
   const [profileFilter, setProfileFilter] = useState<string>("all")
   const [selectedUser, setSelectedUser] = useState<any>(null)
   const [showDetailsModal, setShowDetailsModal] = useState(false)
@@ -257,7 +257,7 @@ export default function AdminUsersPage() {
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
             <Input
-              placeholder="Search by email or name..."
+              placeholder="Search by name, email, zip code, company, or profession..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-10"
@@ -268,7 +268,6 @@ export default function AdminUsersPage() {
               <SelectValue placeholder="Role" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Roles</SelectItem>
               <SelectItem value="ADMIN">Admin</SelectItem>
               <SelectItem value="PROFESSIONAL">Professional</SelectItem>
             </SelectContent>

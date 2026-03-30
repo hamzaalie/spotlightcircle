@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react"
+import { Mail, MapPin, Facebook, Instagram, Linkedin, Youtube } from "lucide-react"
 
 export function PublicFooter() {
   const currentYear = new Date().getFullYear()
@@ -76,6 +76,15 @@ export function PublicFooter() {
                 aria-label="LinkedIn"
               >
                 <Linkedin size={18} />
+              </a>
+              <a
+                href="https://www.youtube.com/spotlightcircles"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center h-9 w-9 rounded-lg bg-white border border-gray-300 text-gray-600 hover:border-brand-teal-400 hover:text-brand-teal-600 hover:shadow-md transition-all"
+                aria-label="YouTube"
+              >
+                <Youtube size={18} />
               </a>
             </div>
           </div>

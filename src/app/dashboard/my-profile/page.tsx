@@ -238,15 +238,15 @@ export default async function MyProfilePage() {
 
       {/* Right: Invite Other Local Professionals */}
       <div className="flex flex-col">
-        <div className="space-y-6 flex-1 flex flex-col">
+        <div className="space-y-6 flex-1 flex flex-col pt-2 md:pt-0">
           <div>
             <h2 className="text-2xl font-bold mb-2">Invite Other Local Professionals</h2>
             <p className="text-gray-600">
-              Expand your Circle by inviting other, local, professionals. Choose from one below or go to the Directory.
+              Expand your Circle by inviting other local professionals.
             </p>
           </div>
           
-          <div className="min-h-[300px] flex-1">
+          <div className="flex-1">
             {professionalsWithStatus.length === 0 ? (
               <p className="text-gray-500 text-center py-8 text-sm">
                 No suggested professionals at the moment. Check back later!
@@ -257,7 +257,7 @@ export default async function MyProfilePage() {
           </div>
 
           <div className="pt-8">
-            <Button className="w-full bg-brand-teal-600 hover:bg-brand-teal-700" asChild>
+            <Button className="w-full bg-brand-gold-400 hover:bg-brand-gold-500 text-gray-900" asChild>
               <a href="/directory">Go to Directory</a>
             </Button>
           </div>

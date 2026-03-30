@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
@@ -87,26 +87,17 @@ export default function HomePage() {
       </section>
 
       {/* The Circle Grows Video Section */}
-      <section className="relative pt-16 pb-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <p className="text-2xl md:text-3xl font-bold text-gray-900">
-              The circle grows. So does your reach.
-            </p>
-          </div>
-          <div className="max-w-6xl mx-auto">
-            <video
-              className="w-full h-auto"
-              autoPlay
-              muted
-              loop
-              playsInline
-            >
-              <source src="/images/Homepage video 3.5.26.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-        </div>
+      <section className="relative bg-gray-50">
+        <video
+          className="w-full h-auto block"
+          autoPlay
+          muted
+          loop
+          playsInline
+        >
+          <source src="/images/Spotlightcircles No VO 1.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
       </section>
 
       {/* The Big Difference Section */}

@@ -47,7 +47,7 @@ export default function EditProfilePage() {
         setProfileData({
           firstName: data.profile.firstName || "",
           lastName: data.profile.lastName || "",
-          phone: data.profile.phone || "",
+          phone: data.profile.phone ? formatPhoneNumber(data.profile.phone) : "",
           website: data.profile.website || "",
           street: data.profile.street || "",
           city: data.profile.city || "",

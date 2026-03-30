@@ -33,15 +33,29 @@ export default async function DirectoryPage() {
     take: 50, // Initial load
   })
 
-  // Get unique professions for filter
-  const professions = Array.from(
-    new Set(professionals.map((p) => p.profession).filter(Boolean))
-  ).sort() as string[]
+  // Get unique professions for filter - from ALL profiles, not just initial 50
+  const allProfessions = await prisma.profile.findMany({
+    select: { profession: true },
+    distinct: ['profession'],
+    where: { profession: { not: '' } },
+    orderBy: { profession: 'asc' },
+  })
+  const professions = allProfessions
+    .map(p => p.profession)
+    .filter(Boolean)
+    .sort() as string[]
 
-  // Get unique states
-  const states = Array.from(
-    new Set(professionals.map((p) => p.state).filter(Boolean))
-  ).sort() as string[]
+  // Get unique states from ALL profiles
+  const allStates = await prisma.profile.findMany({
+    select: { state: true },
+    distinct: ['state'],
+    where: { state: { not: '' } },
+    orderBy: { state: 'asc' },
+  })
+  const states = allStates
+    .map(p => p.state)
+    .filter(Boolean)
+    .sort() as string[]
 
   return (
     <div className="min-h-screen bg-white">

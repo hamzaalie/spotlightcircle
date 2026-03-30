@@ -40,7 +40,12 @@ export async function GET(req: NextRequest) {
     }
 
     if (zipCode) {
-      andConditions.push({ zipCode: zipCode })
+      andConditions.push({
+        zipCode: {
+          startsWith: zipCode,
+          mode: "insensitive",
+        }
+      })
     }
 
     // Search across multiple fields
@@ -52,6 +57,8 @@ export async function GET(req: NextRequest) {
           { profession: { contains: search, mode: "insensitive" } },
           { subProfession: { contains: search, mode: "insensitive" } },
           { companyName: { contains: search, mode: "insensitive" } },
+          { zipCode: { startsWith: search, mode: "insensitive" } },
+          { city: { contains: search, mode: "insensitive" } },
           { services: { hasSome: [search] } },
           { biography: { contains: search, mode: "insensitive" } },
         ]

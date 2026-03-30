@@ -174,36 +174,46 @@ export default function MarketingContent({ profile, profileUrl }: MarketingConte
         </Card>
       </div>
 
-      {/* Example Section (Placeholder) */}
+      {/* Example Section */}
       <Card className="border-2 border-dashed border-gray-300 bg-gray-50">
         <CardHeader>
           <CardTitle className="text-gray-700 flex items-center gap-2">
             <Lightbulb className="h-5 w-5 text-brand-gold-500" />
-            Marketing Example (Placeholder)
+            Your Marketing Example
           </CardTitle>
           <CardDescription>
-            This is an example of how your marketing materials will look once your profile is complete.
+            This is what your marketing materials will feature to link clients to your profile.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col md:flex-row gap-8 items-center justify-around py-4">
             <div className="text-center space-y-3">
-              <p className="font-semibold text-gray-600 uppercase tracking-wider text-sm">Example QR Code</p>
-              <div className="bg-white p-4 rounded-xl shadow-md border-2 border-gray-100">
-                <div className="w-32 h-32 relative opacity-50 flex flex-col items-center justify-center grayscale">
-                  <QrCode className="w-20 h-20 text-gray-400" />
-                  <p className="text-[10px] text-gray-400 mt-1">SAMPLE ONLY</p>
-                </div>
+              <p className="font-semibold text-gray-600 uppercase tracking-wider text-sm">Your QR Code</p>
+              <div className="bg-white p-4 rounded-xl shadow-md border-2 border-gray-100 flex justify-center">
+                {profile.qrCodeUrl ? (
+                  <img
+                    src={profile.qrCodeUrl}
+                    alt="Your QR Code"
+                    className="w-32 h-32"
+                  />
+                ) : (
+                  <div className="w-32 h-32 flex flex-col items-center justify-center grayscale opacity-50">
+                    <QrCode className="w-16 h-16 text-gray-400" />
+                    <p className="text-[10px] text-gray-400 mt-1">NO QR YET</p>
+                  </div>
+                )}
               </div>
             </div>
             
             <div className="text-center space-y-3 flex-1 max-w-md">
-              <p className="font-semibold text-gray-600 uppercase tracking-wider text-sm">Example Profile Link</p>
+              <p className="font-semibold text-gray-600 uppercase tracking-wider text-sm">Your Profile Link</p>
               <div className="bg-white p-4 rounded-lg border-2 border-gray-100 flex items-center gap-3">
                 <code className="flex-1 text-sm text-brand-teal-700 font-mono overflow-hidden text-ellipsis whitespace-nowrap">
-                  https://spotlightcircles.com/p/your-name
+                  {profileUrl}
                 </code>
-                <Copy className="h-4 w-4 text-gray-400" />
+                <Button variant="ghost" size="sm" onClick={handleCopyLink}>
+                  <Copy className="h-4 w-4 text-gray-400" />
+                </Button>
               </div>
               <p className="text-xs text-gray-500 italic">
                 This link takes clients to your curated list of trusted professionals.

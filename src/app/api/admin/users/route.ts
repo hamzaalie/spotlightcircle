@@ -54,6 +54,8 @@ export async function GET(req: NextRequest) {
             },
           },
           { email: { contains: search, mode: "insensitive" } },
+          { profile: { companyName: { contains: search, mode: "insensitive" } } },
+          { profile: { profession: { contains: search, mode: "insensitive" } } },
         ]
       } else {
         // Single word search
@@ -61,6 +63,9 @@ export async function GET(req: NextRequest) {
           { email: { contains: search, mode: "insensitive" } },
           { profile: { firstName: { contains: search, mode: "insensitive" } } },
           { profile: { lastName: { contains: search, mode: "insensitive" } } },
+          { profile: { zipCode: { contains: search, mode: "insensitive" } } },
+          { profile: { companyName: { contains: search, mode: "insensitive" } } },
+          { profile: { profession: { contains: search, mode: "insensitive" } } },
         ]
       }
     }

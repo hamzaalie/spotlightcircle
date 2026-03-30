@@ -310,6 +310,14 @@ export default function CSVImportClient() {
             </AlertDescription>
           </Alert>
 
+          <Alert className="border-green-200 bg-green-50">
+            <AlertCircle className="h-4 w-4 text-green-600" />
+            <AlertDescription className="text-green-800">
+              <strong>No emails sent:</strong> Imported professionals will <strong>not</strong> receive any notification or sign-up email. 
+              Their accounts are created silently with a default password. You can send separate introduction emails at your discretion.
+            </AlertDescription>
+          </Alert>
+
           <Button onClick={downloadTemplate} variant="outline" className="w-full">
             <Download className="h-4 w-4 mr-2" />
             Download CSV Template
@@ -394,30 +402,41 @@ export default function CSVImportClient() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b text-xs uppercase text-gray-500 font-medium">
-                    <th className="text-left p-2">Name</th>
+                    <th className="text-left p-2">First Name</th>
+                    <th className="text-left p-2">Last Name</th>
                     <th className="text-left p-2">Email</th>
-                    <th className="text-left p-2">Profession / Specialty</th>
                     <th className="text-left p-2">Company</th>
-                    <th className="text-left p-2">Location</th>
-                    <th className="text-left p-2">Phone / Website</th>
+                    <th className="text-left p-2">Profession</th>
+                    <th className="text-left p-2">Sub Profession</th>
+                    <th className="text-left p-2">Title</th>
+                    <th className="text-left p-2">Phone</th>
+                    <th className="text-left p-2">Website</th>
+                    <th className="text-left p-2">Street</th>
+                    <th className="text-left p-2">City</th>
+                    <th className="text-left p-2">State</th>
+                    <th className="text-left p-2">Zip Code</th>
+                    <th className="text-left p-2">Country</th>
+                    <th className="text-left p-2">Sub Category</th>
                   </tr>
                 </thead>
                 <tbody>
                   {preview.map((row, idx) => (
                     <tr key={idx} className="border-b hover:bg-gray-50">
-                      <td className="p-2 font-medium">{row["First Name"]} {row["Last Name"]}</td>
-                      <td className="p-2 text-gray-600">{row.Email}</td>
-                      <td className="p-2">
-                        <div>{row.Profession || row.Title || '-'}</div>
-                        {row["Sub Profession"] && <div className="text-xs text-brand-teal-600">{row["Sub Profession"]}</div>}
-                      </td>
-                      <td className="p-2 text-gray-600">{row.Company || '-'}</td>
-                      <td className="p-2 text-gray-600">{row.City}, {row.State || '-'} {row["Zip Code"]}</td>
-                      <td className="p-2 text-xs">
-                        {row.Phone && <div className="flex items-center gap-1"><span className="text-gray-400">P:</span> {row.Phone}</div>}
-                        {row.Website && <div className="flex items-center gap-1 truncate max-w-[150px]"><span className="text-gray-400">W:</span> {row.Website}</div>}
-                        {!row.Phone && !row.Website && '-'}
-                      </td>
+                      <td className="p-2 font-medium whitespace-nowrap">{row["First Name"] || '-'}</td>
+                      <td className="p-2 font-medium whitespace-nowrap">{row["Last Name"] || '-'}</td>
+                      <td className="p-2 text-gray-600 whitespace-nowrap">{row.Email || '-'}</td>
+                      <td className="p-2 text-gray-600 whitespace-nowrap">{row.Company || '-'}</td>
+                      <td className="p-2 whitespace-nowrap">{row.Profession || '-'}</td>
+                      <td className="p-2 text-gray-600 whitespace-nowrap">{row["Sub Profession"] || '-'}</td>
+                      <td className="p-2 text-gray-600 whitespace-nowrap">{row.Title || '-'}</td>
+                      <td className="p-2 text-gray-600 whitespace-nowrap">{row.Phone || '-'}</td>
+                      <td className="p-2 text-gray-600 whitespace-nowrap truncate max-w-[150px]">{row.Website || '-'}</td>
+                      <td className="p-2 text-gray-600 whitespace-nowrap">{row.Street || '-'}</td>
+                      <td className="p-2 text-gray-600 whitespace-nowrap">{row.City || '-'}</td>
+                      <td className="p-2 text-gray-600 whitespace-nowrap">{row.State || '-'}</td>
+                      <td className="p-2 text-gray-600 whitespace-nowrap">{row["Zip Code"] || '-'}</td>
+                      <td className="p-2 text-gray-600 whitespace-nowrap">{row.Country || '-'}</td>
+                      <td className="p-2 text-gray-600 whitespace-nowrap">{row["Sub Category"] || '-'}</td>
                     </tr>
                   ))}
                 </tbody>
