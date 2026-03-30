@@ -36,14 +36,22 @@ VS Code is a free code editor that makes it very easy to open and run the projec
 
 ## Step 3 — Get the Project Files
 
-The person who sent you this project should have given you a **ZIP file** (e.g. `Spotligh_Circle_Submission.zip`).
+You have two options to get the project files onto your computer:
 
-1. Find that ZIP file on your computer
-2. Right-click it and choose **"Extract All..."**
-3. Choose a place to extract it (e.g. your Desktop or Documents)
-4. Click **"Extract"**
+**Option A: Clone via Git (Recommended)**
+If you have Git installed, open your terminal (PowerShell or Command Prompt) and run:
+```
+git clone https://github.com/hamzaalie/spotlightcircle.git
+cd spotlightcircle
+```
 
-You now have a folder with all the project files inside.
+**Option B: Download as ZIP**
+1. Go to the project repository: **https://github.com/hamzaalie/spotlightcircle**
+2. Click the green **"Code"** button and select **"Download ZIP"**
+3. Right-click the downloaded ZIP file and choose **"Extract All..."**
+4. Choose a place to extract it (e.g. your Desktop or Documents) and click **"Extract"**
+
+You now have a folder with all the project files ready to open.
 
 ---
 
