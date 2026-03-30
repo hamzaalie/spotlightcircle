@@ -198,13 +198,34 @@ export async function POST(req: NextRequest) {
         });
 
         if (existingUser) {
+          // Update existing profile instead of failing
+          await prisma.profile.updateMany({
+            where: { userId: existingUser.id },
+            data: {
+              firstName: validated.firstName,
+              lastName: validated.lastName,
+              ...(validated.company ? { companyName: validated.company } : {}),
+              profession: validated.profession,     // Overwrite with correct profession
+              ...(validated.subProfession ? { subProfession: validated.subProfession } : {}),
+              ...(validated.phone ? { phone: validated.phone } : {}),
+              ...(validated.website ? { website: validated.website } : {}),
+              ...(validated.street ? { street: validated.street } : {}),
+              city: validated.city,
+              ...(validated.state ? { state: validated.state } : {}),
+              zipCode: validated.zipCode,
+            }
+          });
+
           results.push({
-            success: false,
+            success: true,
             email: validated.email,
             name: `${validated.firstName} ${validated.lastName}`,
-            error: 'Email already exists',
+            note: 'Updated existing profile',
+            ...(autoFilledFields.length > 0 && {
+              autoFilled: autoFilledFields,
+            }),
           });
-          failureCount++;
+          successCount++;
           continue;
         }
 
