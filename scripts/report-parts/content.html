@@ -1,0 +1,79 @@
+<!-- COVER PAGE -->
+<div class="cover" style="padding-top: 120px;">
+  <p style="font-size:16pt; letter-spacing: 3px; text-transform: uppercase; color:#64748b; font-weight:700; margin-bottom:80px;">Technical Report</p>
+  
+  <h1 style="font-size: 38pt; color: #0f0f23; margin-bottom: 15px; letter-spacing: -1px;">Spotlight Circles</h1>
+  <div class="subtitle" style="font-size: 18pt; color: #4338ca; font-weight: 500; margin-bottom: 80px;">Professional Referral Network Platform</div>
+  
+  <div class="meta" style="text-align: left; max-width: 450px; margin: 0 auto; line-height: 2.2; border-left: 4px solid #6366f1; padding-left: 24px; color: #334155; font-size: 11.5pt;">
+    <strong>Prepared By:</strong> Hamza Ali<br>
+    <strong>Date:</strong> March 30, 2026<br>
+    <strong>Project Area:</strong> Full-Stack SaaS Web Application<br>
+    <strong>Document Focus:</strong> Technical Architecture & Implementation<br>
+    <strong>Core Technology:</strong> Next.js 14 · PostgreSQL · Prisma · Stripe
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li>Executive Summary</li>
+    <li>Problem Statement</li>
+    <li>Proposed Solution</li>
+    <li>System Architecture
+      <ol><li>Architectural Pattern</li><li>Directory Structure</li><li>Request Lifecycle</li></ol>
+    </li>
+    <li>Database Design
+      <ol><li>Entity Relationship Diagram</li><li>Key Design Decisions</li></ol>
+    </li>
+    <li>Technology Stack</li>
+    <li>Security Implementation
+      <ol><li>Authentication</li><li>Authorization</li><li>Input Validation</li><li>Secrets Management</li></ol>
+    </li>
+    <li>Key Feature Implementation
+      <ol><li>Public Referral Page</li><li>AI Bio Generator</li><li>Stripe Subscription Flow</li><li>Smart Partner Gaps</li><li>Webhook Idempotency</li></ol>
+    </li>
+    <li>API Design</li>
+    <li>Deployment Architecture</li>
+    <li>Testing Strategy</li>
+    <li>Conclusion</li>
+  </ol>
+</div>
+
+<!-- SECTION 1: Executive Summary -->
+<h2>1. Executive Summary</h2>
+<p>Spotlight Circles is a production-grade Software-as-a-Service (SaaS) web platform designed to help service-based professionals build, manage, and monetize their professional referral networks. The platform addresses a significant gap in the market: while professionals routinely exchange referrals through word-of-mouth, there is no dedicated digital infrastructure to organize, track, or grow these relationships.</p>
+<p>The system was built using a modern, enterprise-grade technology stack centered on <strong>Next.js 14</strong>, <strong>PostgreSQL</strong>, <strong>Prisma ORM</strong>, and <strong>NextAuth.js</strong>, with integrations across Stripe (payments), OpenAI (AI), Resend (email), and Mapbox (mapping). It implements role-based access control, automated email workflows, AI-powered analytics, subscription billing, and a publicly accessible professional directory.</p>
+
+<hr>
+
+<!-- SECTION 2: Problem Statement -->
+<h2>2. Problem Statement</h2>
+<p>Service professionals — including dentists, real estate agents, attorneys, financial advisors, and healthcare practitioners — depend on referrals as a primary source of new clients. Despite the critical importance of these referral relationships, there is no purpose-built tool to:</p>
+<ul>
+  <li>Track which partners referred which clients</li>
+  <li>Provide clients with a structured way to request referrals</li>
+  <li>Analyze which partner relationships generate the most business value</li>
+  <li>Identify gaps in a professional's network</li>
+  <li>Grow the network through tracked, automated invitations</li>
+</ul>
+<p>Existing solutions (LinkedIn, spreadsheets, CRM platforms) either lack referral-specific workflows or are too complex and expensive for small professional practices. Spotlight Circles fills this specific niche.</p>
+
+<hr>
+
+<!-- SECTION 3: Proposed Solution -->
+<h2>3. Proposed Solution</h2>
+<p>Spotlight Circles provides each professional with a comprehensive suite of tools for managing their referral ecosystem:</p>
+
+<table>
+  <tr><th style="width:30%">Feature</th><th>Description</th></tr>
+  <tr><td><strong>Personal Referral Page</strong></td><td>A public-facing URL (e.g., <code>spotlightcircles.com/r/hamza-ali</code>) where clients browse trusted partners and request referrals.</td></tr>
+  <tr><td><strong>Partner Dashboard</strong></td><td>Invite, accept, and organize bidirectional partnerships with other professionals.</td></tr>
+  <tr><td><strong>Referral Pipeline</strong></td><td>Structured status system (New → Contacted → In Progress → Completed/Lost) monitoring every referral.</td></tr>
+  <tr><td><strong>AI-Powered Insights</strong></td><td>Automated predictions of future referral volume and suggestions for missing partner categories.</td></tr>
+  <tr><td><strong>Marketing Tools</strong></td><td>QR code generation, downloadable posters, and social sharing links.</td></tr>
+  <tr><td><strong>Subscription Billing</strong></td><td>Managed through Stripe with monthly/annual plans and setup fees.</td></tr>
+  <tr><td><strong>Admin Control Panel</strong></td><td>Platform-level user management, CSV import, analytics, and operations.</td></tr>
+  <tr><td><strong>Professional Directory</strong></td><td>Searchable, map-integrated directory of all platform professionals.</td></tr>
+</table>
