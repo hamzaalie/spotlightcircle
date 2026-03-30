@@ -198,23 +198,29 @@ export async function POST(req: NextRequest) {
         });
 
         if (existingUser) {
-          // Update existing profile instead of failing
-          await prisma.profile.updateMany({
-            where: { userId: existingUser.id },
-            data: {
-              firstName: validated.firstName,
-              lastName: validated.lastName,
-              ...(validated.company ? { companyName: validated.company } : {}),
-              profession: validated.profession,     // Overwrite with correct profession
-              ...(validated.subProfession ? { subProfession: validated.subProfession } : {}),
-              ...(validated.phone ? { phone: validated.phone } : {}),
-              ...(validated.website ? { website: validated.website } : {}),
-              ...(validated.street ? { street: validated.street } : {}),
-              city: validated.city,
-              ...(validated.state ? { state: validated.state } : {}),
-              zipCode: validated.zipCode,
-            }
-          });
+          // Update existing profile and ensure user is flagged as imported
+          await prisma.$transaction([
+            prisma.profile.updateMany({
+              where: { userId: existingUser.id },
+              data: {
+                firstName: validated.firstName,
+                lastName: validated.lastName,
+                ...(validated.company ? { companyName: validated.company } : {}),
+                profession: validated.profession,     // Overwrite with correct profession
+                ...(validated.subProfession ? { subProfession: validated.subProfession } : {}),
+                ...(validated.phone ? { phone: validated.phone } : {}),
+                ...(validated.website ? { website: validated.website } : {}),
+                ...(validated.street ? { street: validated.street } : {}),
+                city: validated.city,
+                ...(validated.state ? { state: validated.state } : {}),
+                zipCode: validated.zipCode,
+              }
+            }),
+            prisma.user.update({
+              where: { id: existingUser.id },
+              data: { isImported: true }
+            })
+          ]);
 
           results.push({
             success: true,
